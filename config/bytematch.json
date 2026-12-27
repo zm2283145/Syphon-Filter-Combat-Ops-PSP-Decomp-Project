@@ -1,4 +1,4 @@
 {
-  "NPUG80114": {"title": "US", "functions": "config/us/functions.tsv", "matched": "config/us/matched.tsv"},
-  "NPEG00004": {"title": "Europe", "functions": "config/eu/functions.tsv", "matched": "config/eu/matched.tsv"}
+  "NPUG80114": {"title": "US", "functions": "config/us/functions.tsv", "matched": "config/us/matched.tsv", "units": "config/us/report_units.tsv"},
+  "NPEG00004": {"title": "Europe", "functions": "config/eu/functions.tsv", "matched": "config/eu/matched.tsv", "units": "config/eu/report_units.tsv"}
 }

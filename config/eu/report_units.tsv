@@ -1,0 +1,1876 @@
+start	end	unit	categories	evidence
+000000	002450	SFGame/unnamed/cSplinedMotion_cVector	animation,game	class name
+002450	002d1c	SFGame/AgentProfile.cc	actors,game	neighbours
+002d1c	003c4c	SFGame/AgentProfile.cc	actors,game	file name
+003c4c	0046cc	SFGame/AgentProfile.cc~areaEffect.cc	game,unclassified	neighbours
+0046cc	004b78	SFGame/AgentProfile.cc~areaEffect.cc	game,weapons	neighbours
+004b78	005044	SFGame/AgentProfile.cc~areaEffect.cc	game,unclassified	neighbours
+005044	005080	SFGame/AgentProfile.cc~areaEffect.cc	game,system	neighbours
+005080	0050a4	SFGame/AgentProfile.cc~areaEffect.cc	game,unclassified	neighbours
+0050a4	0051a4	SFGame/AgentProfile.cc~areaEffect.cc	game,resources	neighbours
+0051a4	0056b4	SFGame/AgentProfile.cc~areaEffect.cc	game,unclassified	neighbours
+0056b4	006200	SFGame/areaEffect.cc	game,weapons	file name
+006200	006498	SFGame/areaEffect.cc	game,weapons	neighbours
+006498	01016c	SFGame/backpack.cc	game,weapons	file name
+01016c	012dac	SFGame/blastMgr.cc	game,weapons	file name
+012dac	015de0	SFGame/BonusSystemPvP.cc	game,mission	file name
+015de0	015e84	SFGame/BufferIO.cc	game,resources	file name
+015e84	015f14	SFGame/BufferIO.cc~bullet.cc	game,unclassified	neighbours
+015f14	016044	SFGame/BufferIO.cc~bullet.cc	game,weapons	neighbours
+016044	016090	SFGame/BufferIO.cc~bullet.cc	game,world	neighbours
+016090	0161a8	SFGame/BufferIO.cc~bullet.cc	game,weapons	neighbours
+0161a8	016378	SFGame/BufferIO.cc~bullet.cc	game,unclassified	neighbours
+016378	019118	SFGame/bullet.cc	game,weapons	file name
+019118	01aefc	SFGame/bullet.cc	game,weapons	neighbours
+01aefc	02115c	SFGame/callouts.cc	game,ui	file name
+02115c	02251c	SFGame/camMgrGame.cc	camera,game	neighbours
+02251c	023da8	SFGame/camMgrGame.cc	camera,game	file name
+023da8	02454c	SFGame/camMgrGame.cc~carryBomb.cc	game,weapons	neighbours
+02454c	024610	SFGame/carryBomb.cc	game,weapons	file name
+024610	024720	SFGame/carryBomb.cc~Checkpoint.cc	game,unclassified	neighbours
+024720	0249b4	SFGame/carryBomb.cc~Checkpoint.cc	game,mission	neighbours
+0249b4	024a48	SFGame/carryBomb.cc~Checkpoint.cc	game,unclassified	neighbours
+024a48	024b30	SFGame/carryBomb.cc~Checkpoint.cc	game,mission	neighbours
+024b30	024b54	SFGame/carryBomb.cc~Checkpoint.cc	game,unclassified	neighbours
+024b54	024c14	SFGame/carryBomb.cc~Checkpoint.cc	game,mission	neighbours
+024c14	024e2c	SFGame/carryBomb.cc~Checkpoint.cc	game,unclassified	neighbours
+024e2c	024ef0	SFGame/carryBomb.cc~Checkpoint.cc	game,mission	neighbours
+024ef0	024f70	SFGame/carryBomb.cc~Checkpoint.cc	game,unclassified	neighbours
+024f70	025058	SFGame/carryBomb.cc~Checkpoint.cc	game,mission	neighbours
+025058	025140	SFGame/carryBomb.cc~Checkpoint.cc	game,unclassified	neighbours
+025140	025210	SFGame/carryBomb.cc~Checkpoint.cc	game,mission	neighbours
+025210	025264	SFGame/carryBomb.cc~Checkpoint.cc	game,unclassified	neighbours
+025264	025498	SFGame/Checkpoint.cc	game,mission	file name
+025498	025760	SFGame/Checkpoint.cc	game,mission	neighbours
+025760	025834	SFGame/Checkpoint.cc	actors,game	neighbours
+025834	02d960	SFGame/Darts.cc	game,weapons	file name
+02d960	02fff8	SFGame/decals.cc	game,graphics	file name
+02fff8	030524	SFGame/unnamed/cSingleton_cDialogBox	game,ui	class name
+030524	0314f0	SFGame/DisplayLvlMap.cc	game,ui	file name
+0314f0	033c70	SFGame/DU_Container.cc	game,mission	file name
+033c70	037abc	SFGame/Elevator.cc	game,world	file name
+037abc	0382a4	SFGame/unnamed/cElevatorQueueMsg	game,world	class name
+0382a4	03a8e4	SFGame/unnamed/cEnvSettings	game,graphics	class name
+03a8e4	03cb70	SFGame/escalator.cc	game,world	file name
+03cb70	03eac8	SFGame/unnamed/cFireEffectTriggerObj	game,graphics	class name
+03eac8	04127c	SFGame/flashlight.cc	game,weapons	file name
+04127c	041844	SFGame/GadgetMgr.cc	game,weapons	neighbours
+041844	0419dc	SFGame/GadgetMgr.cc	game,weapons	file name
+0419dc	041e8c	SFGame/GadgetMgr.cc~gadgetSelect.cc	game,unclassified	neighbours
+041e8c	041f00	SFGame/GadgetMgr.cc~gadgetSelect.cc	game,ui	neighbours
+041f00	041f34	SFGame/GadgetMgr.cc~gadgetSelect.cc	game,unclassified	neighbours
+041f34	041f3c	SFGame/GadgetMgr.cc~gadgetSelect.cc	game,ui	neighbours
+041f3c	041fbc	SFGame/GadgetMgr.cc~gadgetSelect.cc	game,unclassified	neighbours
+041fbc	04242c	SFGame/GadgetMgr.cc~gadgetSelect.cc	game,ui	neighbours
+04242c	042848	SFGame/gadgetSelect.cc	game,ui	file name
+042848	04285c	SFGame/gadgetSelect.cc	game,ui	neighbours
+04285c	04b480	SFGame/game.cc	game,system	file name
+04b480	04f970	SFGame/unnamed/cGameCamera	camera,game	class name
+04f970	050c5c	SFGame/unnamed/Gui.GuiFrontendCanvas	game,ui	class name
+050c5c	0512a0	SFGame/unnamed/Magma.cNode	game,ui	class name
+0512a0	0571b8	SFGame/gameFrontEnd.cc	game,system	file name
+0571b8	0602d4	SFGame/GameGOBJ.cc	game,world	file name
+0602d4	061ec8	SFGame/gameGobjController.cc	game,world	file name
+061ec8	063c5c	SFGame/unnamed/cGameLight	game,graphics	class name
+063c5c	0640e4	SFGame/unnamed/cGameModeGOBJ	game,unclassified	class name
+0640e4	064e24	SFGame/GamePlayJournal.cc	game,mission	neighbours
+064e24	0650a4	SFGame/GamePlayJournal.cc	game,graphics	neighbours
+0650a4	0650d8	SFGame/GamePlayJournal.cc	game,mission	neighbours
+0650d8	065394	SFGame/GamePlayJournal.cc	game,graphics	neighbours
+065394	067f8c	SFGame/GamePlayJournal.cc	game,mission	neighbours
+067f8c	068914	SFGame/GamePlayJournal.cc	game,mission	file name
+068914	0697f4	SFGame/GamePlayJournal.cc~GamePlayManager.cc	game,mission	neighbours
+0697f4	069828	SFGame/GamePlayJournal.cc~GamePlayManager.cc	game,system	neighbours
+069828	069934	SFGame/GamePlayJournal.cc~GamePlayManager.cc	game,mission	neighbours
+069934	06bdd0	SFGame/GamePlayManager.cc	game,mission	file name
+06bdd0	06cfec	SFGame/GamePlayManager.cc	game,mission	neighbours
+06cfec	06ee80	SFGame/GamePlayManagerMultiPlayer.cc	game,mission	file name
+06ee80	073dc4	SFGame/GamePlayManagerPvP.cc	game,mission	file name
+073dc4	0786d8	SFGame/unnamed/cGamePlayMode	game,mission	class name
+0786d8	07b29c	SFGame/unnamed/cGameSky	game,graphics	class name
+07b29c	081400	SFGame/gameSound.cc	audio,game	file name
+081400	085568	SFGame/grenade.cc	game,weapons	file name
+085568	088ab4	SFGame/GuiAdHocGameList.cc	game,online_play	file name
+088ab4	088be8	SFGame/unnamed/Gui.GuiCharacterDisplay	game,ui	class name
+088be8	088fec	SFGame/unnamed/Gui.GuiChatWindow	game,ui	class name
+088fec	089290	SFGame/unnamed/Gui.GuiCompletedMission	game,ui	class name
+089290	089c40	SFGame/unnamed/Gui.GuiConceptArt	game,ui	class name
+089c40	08bbb0	SFGame/unnamed/Gui.GuiControlSelect	game,ui	class name
+08bbb0	08d5f4	SFGame/GuiDudeDisplay.cc	game,ui	file name
+08d5f4	0928c4	SFGame/GuiEquipmentModify.cc	game,ui	file name
+0928c4	094d7c	SFGame/unnamed/Gui.GuiGameOptions	game,ui	class name
+094d7c	09543c	SFGame/unnamed/Gui.GuiGameProfileMenu	game,ui	class name
+09543c	099290	SFGame/GuiGameScreen.cc	game,ui	file name
+099290	09b350	SFGame/GuiItemSelect.cc	game,ui	file name
+09b350	09f4cc	SFGame/GuiKeyboard.cc	game,ui	file name
+09f4cc	0a1598	SFGame/GuiKeypad.cc	game,ui	file name
+0a1598	0a2278	SFGame/unnamed/Gui.GuiLoadingScreen	game,ui	class name
+0a2278	0a7fa0	SFGame/GuiLobbyState.cc	game,online_play	file name
+0a7fa0	0a8a4c	SFGame/unnamed/Gui.GuiMainMenu	game,ui	class name
+0a8a4c	0a9f04	SFGame/GuiCredits.cc	game,ui	file name
+0a9f04	0aa95c	SFGame/unnamed/Gui.GuiMessageBox	game,ui	class name
+0aa95c	0ac9c0	SFGame/unnamed/Gui.GuiNetIssue	game,ui	class name
+0ac9c0	0af088	SFGame/unnamed/Gui.GuiOnlineAccount	game,ui	class name
+0af088	0b08a8	SFGame/unnamed/Gui.GuiOnlineAgencyCell	game,ui	class name
+0b08a8	0b40f8	SFGame/GuiOnlineBase.cc	game,online_play	file name
+0b40f8	0b5bf8	SFGame/unnamed/Gui.GuiOnlineCellOpsMenu	game,ui	class name
+0b5bf8	0b7fd8	SFGame/unnamed/Gui.GuiOnlineCellProfile	game,ui	class name
+0b7fd8	0be6ec	SFGame/GuiOnlineGameBase.cc	game,online_play	file name
+0be6ec	0c0684	SFGame/GuiOnlineHostGame.cc	game,online_play	file name
+0c0684	0c2c20	SFGame/GuiOnlineJoinGame.cc	game,online_play	file name
+0c2c20	0c42b0	SFGame/unnamed/Gui.GuiOnlineNav	game,ui	class name
+0c42b0	0c591c	SFGame/unnamed/Gui.GuiOnlineNPFriendsImport	game,ui	class name
+0c591c	0c62d4	SFGame/unnamed/Gui.GuiOnlineNPLogin	game,ui	class name
+0c62d4	0c6fa0	SFGame/unnamed/Gui.GuiOnlinePolicy	game,ui	class name
+0c6fa0	0c9608	SFGame/unnamed/Gui.GuiOnlineProfile	game,ui	class name
+0c9608	0ca1cc	SFGame/unnamed/Gui.GuiOnlineQuickPlay	game,ui	class name
+0ca1cc	0cb3d8	SFGame/unnamed/Gui.GuiOnlineRewards	game,ui	class name
+0cb3d8	0cb594	SFGame/unnamed/Gui.GuiOnlineSplash	game,ui	class name
+0cb594	0cbf24	SFGame/unnamed/Gui.GuiOnlineType	game,ui	class name
+0cbf24	0cdd94	SFGame/GuiOnlineSlot.cc	game,online_play	file name
+0cdd94	0d212c	SFGame/GuiPattern.cc	game,ui	file name
+0d212c	0d2cc0	SFGame/unnamed/Gui.GuiPlaySelect	game,ui	class name
+0d2cc0	0d4144	SFGame/unnamed/Gui.GuiPostLoad	game,ui	class name
+0d4144	0d82f8	SFGame/GuiReadyScreen.cc	game,ui	file name
+0d82f8	0d9ab4	SFGame/GuiReadyScreenCharacter.cc	game,ui	file name
+0d9ab4	0dc90c	SFGame/GuiScoresEquip.cc	game,ui	file name
+0dc90c	0de5a0	SFGame/GuiStagingArea.cc	game,online_play	neighbours
+0de5a0	0e652c	SFGame/GuiStagingArea.cc	game,online_play	file name
+0e652c	0e65d4	SFGame/GuiStagingArea.cc~GuiStartMenu.cc	game,unclassified	neighbours
+0e65d4	0e683c	SFGame/GuiStagingArea.cc~GuiStartMenu.cc	game,mission	neighbours
+0e683c	0e6bbc	SFGame/GuiStagingArea.cc~GuiStartMenu.cc	game,unclassified	neighbours
+0e6bbc	0e6bc8	SFGame/GuiStagingArea.cc~GuiStartMenu.cc	game,mission	neighbours
+0e6bc8	0e6ca4	SFGame/GuiStartMenu.cc	game,ui	file name
+0e6ca4	0e9c5c	SFGame/GuiStartMenu.cc	game,ui	neighbours
+0e9c5c	0ebda4	SFGame/GuiSubTitleDisplay.cc	game,ui	file name
+0ebda4	0ed7d0	SFGame/GuiTable.cc	game,ui	file name
+0ed7d0	0edb20	SFGame/unnamed/Gui.GuiThrobberWidget	game,ui	class name
+0edb20	0eee1c	SFGame/unnamed/Gui.GuiWeaponDisplay	game,ui	class name
+0eee1c	0f26bc	SFGame/heavyObject.cc	game,physics	file name
+0f26bc	0f8ba0	SFGame/hotbox.cc	actors,game	file name
+0f8ba0	10645c	SFGame/hud.cc	game,ui	file name
+10645c	10a66c	SFGame/hudTargets.cc	game,ui	neighbours
+10a66c	10a678	SFGame/hudTargets.cc	game,online_play	neighbours
+10a678	10cc20	SFGame/hudTargets.cc	game,ui	neighbours
+10cc20	10cc7c	SFGame/hudTargets.cc	game,online_play	neighbours
+10cc7c	10ce10	SFGame/hudTargets.cc	game,ui	neighbours
+10ce10	10cf60	SFGame/hudTargets.cc	game,online_play	neighbours
+10cf60	10d090	SFGame/hudTargets.cc	game,ui	neighbours
+10d090	10d198	SFGame/hudTargets.cc	game,online_play	neighbours
+10d198	10fa8c	SFGame/hudTargets.cc	game,ui	neighbours
+10fa8c	10fa98	SFGame/hudTargets.cc	game,online_play	neighbours
+10fa98	11009c	SFGame/hudTargets.cc	game,ui	neighbours
+11009c	113650	SFGame/hudTargets.cc	game,ui	file name
+113650	113fe8	SFGame/hudTargets.cc~human.cc	game,unclassified	neighbours
+113fe8	113ff0	SFGame/hudTargets.cc~human.cc	actors,game	neighbours
+113ff0	114068	SFGame/hudTargets.cc~human.cc	game,unclassified	neighbours
+114068	1140d8	SFGame/hudTargets.cc~human.cc	actors,game	neighbours
+1140d8	1140fc	SFGame/hudTargets.cc~human.cc	game,unclassified	neighbours
+1140fc	114158	SFGame/hudTargets.cc~human.cc	actors,game	neighbours
+114158	114168	SFGame/hudTargets.cc~human.cc	game,unclassified	neighbours
+114168	114178	SFGame/hudTargets.cc~human.cc	actors,game	neighbours
+114178	1141b8	SFGame/hudTargets.cc~human.cc	game,unclassified	neighbours
+1141b8	1141c0	SFGame/hudTargets.cc~human.cc	actors,game	neighbours
+1141c0	11450c	SFGame/hudTargets.cc~human.cc	game,unclassified	neighbours
+11450c	11467c	SFGame/hudTargets.cc~human.cc	animation,game	neighbours
+11467c	115258	SFGame/hudTargets.cc~human.cc	game,unclassified	neighbours
+115258	115260	SFGame/hudTargets.cc~human.cc	actors,game	neighbours
+115260	115704	SFGame/hudTargets.cc~human.cc	game,unclassified	neighbours
+115704	1161dc	SFGame/hudTargets.cc~human.cc	actors,game	neighbours
+1161dc	116384	SFGame/hudTargets.cc~human.cc	game,unclassified	neighbours
+116384	116474	SFGame/hudTargets.cc~human.cc	actors,game	neighbours
+116474	116560	SFGame/hudTargets.cc~human.cc	game,unclassified	neighbours
+116560	1168a4	SFGame/hudTargets.cc~human.cc	actors,game	neighbours
+1168a4	116a14	SFGame/hudTargets.cc~human.cc	game,unclassified	neighbours
+116a14	116b7c	SFGame/hudTargets.cc~human.cc	actors,game	neighbours
+116b7c	116cec	SFGame/hudTargets.cc~human.cc	game,unclassified	neighbours
+116cec	116e5c	SFGame/hudTargets.cc~human.cc	actors,game	neighbours
+116e5c	116eb4	SFGame/hudTargets.cc~human.cc	game,unclassified	neighbours
+116eb4	116f1c	SFGame/hudTargets.cc~human.cc	actors,game	neighbours
+116f1c	116fb4	SFGame/hudTargets.cc~human.cc	game,unclassified	neighbours
+116fb4	117004	SFGame/hudTargets.cc~human.cc	actors,game	neighbours
+117004	11705c	SFGame/hudTargets.cc~human.cc	game,unclassified	neighbours
+11705c	117254	SFGame/hudTargets.cc~human.cc	actors,game	neighbours
+117254	1172f0	SFGame/hudTargets.cc~human.cc	game,unclassified	neighbours
+1172f0	117398	SFGame/hudTargets.cc~human.cc	actors,game	neighbours
+117398	1173a8	SFGame/hudTargets.cc~human.cc	game,unclassified	neighbours
+1173a8	117498	SFGame/hudTargets.cc~human.cc	actors,game	neighbours
+117498	1174ac	SFGame/hudTargets.cc~human.cc	game,unclassified	neighbours
+1174ac	117684	SFGame/hudTargets.cc~human.cc	actors,game	neighbours
+117684	1177d4	SFGame/hudTargets.cc~human.cc	game,unclassified	neighbours
+1177d4	1179ac	SFGame/hudTargets.cc~human.cc	actors,game	neighbours
+1179ac	12f2cc	SFGame/human.cc	actors,game	file name
+12f2cc	135620	SFGame/human.cc	actors,game	neighbours
+135620	136874	SFGame/unnamed/nProjectSpecific.cHumanCollisionRoutine	actors,game	class name
+136874	14051c	SFGame/humanCombat.cc	actors,game	file name
+14051c	14bda4	SFGame/humanGadgets.cc	actors,game	file name
+14bda4	15b128	SFGame/humanMelee.cc	actors,game	file name
+15b128	15cec4	SFGame/humanMines.cc	actors,game	file name
+15cec4	15ed9c	SFGame/humanScript.cc	actors,game	file name
+15ed9c	15fc54	SFGame/IniUtil.cc	game,resources	file name
+15fc54	16200c	SFGame/InteractManager.cc	actors,game	file name
+16200c	162d40	SFGame/inventory.cc	game,weapons	file name
+162d40	163c34	SFGame/itemSelect.cc	game,ui	file name
+163c34	165f0c	SFGame/LifeTimeStatsPvP.cc	game,mission	neighbours
+165f0c	1662c0	SFGame/LifeTimeStatsPvP.cc	game,mission	file name
+1662c0	1666a0	SFGame/LifeTimeStatsPvP.cc~lineBase.cc	game,mission	neighbours
+1666a0	16677c	SFGame/LifeTimeStatsPvP.cc~lineBase.cc	game,unclassified	neighbours
+16677c	166a50	SFGame/LifeTimeStatsPvP.cc~lineBase.cc	game,mission	neighbours
+166a50	166afc	SFGame/LifeTimeStatsPvP.cc~lineBase.cc	game,unclassified	neighbours
+166afc	166f5c	SFGame/lineBase.cc	game,graphics	file name
+166f5c	1679a0	SFGame/lineBase.cc~Loader.cc	game,graphics	neighbours
+1679a0	168280	SFGame/lineBase.cc~Loader.cc	game,unclassified	neighbours
+168280	1682bc	SFGame/lineBase.cc~Loader.cc	game,resources	neighbours
+1682bc	1683bc	SFGame/lineBase.cc~Loader.cc	game,unclassified	neighbours
+1683bc	168978	SFGame/lineBase.cc~Loader.cc	game,resources	neighbours
+168978	168a74	SFGame/lineBase.cc~Loader.cc	game,unclassified	neighbours
+168a74	16dd84	SFGame/Loader.cc	game,resources	file name
+16dd84	16e800	SFGame/Loader.cc	game,resources	neighbours
+16e800	16edfc	SFGame/Loader.cc	game,ui	neighbours
+16edfc	16ee38	SFGame/Loader.cc	game,resources	neighbours
+16ee38	171cf4	SFGame/machine.cc	game,world	file name
+171cf4	17208c	SFGame/main.cc	game,system	file name
+17208c	1723d8	SFGame/unnamed/cSingleton_cMaterialManager	game,graphics	class name
+1723d8	172688	SFGame/MaterialTemplate.cc	game,graphics	file name
+172688	172ad8	SFGame/meleeData.cc	game,weapons	file name
+172ad8	1752bc	SFGame/unnamed/cMeleeContextMsg	game,weapons	class name
+1752bc	17733c	SFGame/miniMap.cc	game,ui	file name
+17733c	17b1b0	SFGame/MissionServer.cc	game,online_play	file name
+17b1b0	17fc7c	SFGame/MissionServerProxy.cc	game,online_play	file name
+17fc7c	17fd28	SFGame/MultiplayerLevelInfo.cc	game,online_play	neighbours
+17fd28	17fd9c	SFGame/MultiplayerLevelInfo.cc	game,online_play	file name
+17fd9c	180e0c	SFGame/MultiplayerLevelInfo.cc~MultiplayerLevelInfoManager.cc	game,online_play	neighbours
+180e0c	1841dc	SFGame/MultiplayerLevelInfoManager.cc	game,online_play	file name
+1841dc	186090	SFGame/MultiplayerLevelInfoManager.cc~NetCreateCharacterMsg.cc	game,online_play	neighbours
+186090	1864bc	SFGame/NetCreateCharacterMsg.cc	game,online_play	file name
+1864bc	18c440	SFGame/NetCreateCharacterMsg.cc	game,online_play	neighbours
+18c440	18d5a8	SFGame/unnamed/cNetGrenadeMsg	game,online_play	class name
+18d5a8	1900a0	SFGame/unnamed/cNetLabelMsg	game,online_play	class name
+1900a0	1a0af4	SFGame/NIEvent.cc	game,mission	file name
+1a0af4	1a1f7c	SFGame/NIFXKeys.cc	game,mission	file name
+1a1f7c	1a3a48	SFGame/Objective.cc	game,mission	neighbours
+1a3a48	1a4c58	SFGame/Objective.cc	game,mission	file name
+1a4c58	1a4d3c	SFGame/Objective.cc~player.cc	game,mission	neighbours
+1a4d3c	1a4fa0	SFGame/Objective.cc~player.cc	game,unclassified	neighbours
+1a4fa0	1a509c	SFGame/Objective.cc~player.cc	game,mission	neighbours
+1a509c	1a5f18	SFGame/Objective.cc~player.cc	game,unclassified	neighbours
+1a5f18	1a6170	SFGame/Objective.cc~player.cc	actors,game	neighbours
+1a6170	1a6214	SFGame/Objective.cc~player.cc	game,unclassified	neighbours
+1a6214	1a6428	SFGame/Objective.cc~player.cc	actors,game	neighbours
+1a6428	1a6578	SFGame/Objective.cc~player.cc	game,unclassified	neighbours
+1a6578	1a6664	SFGame/Objective.cc~player.cc	actors,game	neighbours
+1a6664	1a68d4	SFGame/Objective.cc~player.cc	game,unclassified	neighbours
+1a68d4	1a68dc	SFGame/Objective.cc~player.cc	actors,game	neighbours
+1a68dc	1a6b4c	SFGame/Objective.cc~player.cc	game,unclassified	neighbours
+1a6b4c	1a83a4	SFGame/Objective.cc~player.cc	actors,game	neighbours
+1a83a4	1a83d0	SFGame/Objective.cc~player.cc	game,unclassified	neighbours
+1a83d0	1a84c0	SFGame/Objective.cc~player.cc	actors,game	neighbours
+1a84c0	1a88d4	SFGame/Objective.cc~player.cc	game,unclassified	neighbours
+1a88d4	1a8af8	SFGame/Objective.cc~player.cc	actors,game	neighbours
+1a8af8	1ac024	SFGame/player.cc	actors,game	file name
+1ac024	1ac9d0	SFGame/player.cc	actors,game	neighbours
+1ac9d0	1b0cf4	SFGame/unnamed/cPlayerCamera	actors,game	class name
+1b0cf4	1d3524	SFGame/unnamed/cPlayerController	actors,game	class name
+1d3524	1d589c	SFGame/PlayerController.cc	actors,game	file name
+1d589c	1e671c	SFGame/playerControls.cc	actors,game	file name
+1e671c	1e7900	SFGame/unnamed/cPlayerControlsBaseListener	actors,game	class name
+1e7900	1f1288	SFGame/PlayerControlsListeners.cc	actors,game	file name
+1f1288	1f1bac	SFGame/unnamed/cPlayerMultiPlayer	actors,game	class name
+1f1bac	1f369c	SFGame/PlayerMultiPlayer.cc	actors,game	neighbours
+1f369c	1f40c4	SFGame/PlayerMultiPlayer.cc	actors,game	file name
+1f40c4	1f6c90	SFGame/PlayerMultiPlayer.cc~PlayerPvP.cc	actors,game	neighbours
+1f6c90	1f9adc	SFGame/PlayerPvP.cc	actors,game	file name
+1f9adc	1f9cd4	SFGame/PlayerPvP.cc	actors,game	neighbours
+1f9cd4	1fb53c	SFGame/unnamed/cPopFluidObj	actors,game	class name
+1fb53c	1fcd6c	SFGame/population.cc	actors,game	file name
+1fcd6c	1fcf4c	SFGame/unnamed/cSingleton_cMemCard	game,resources	class name
+1fcf4c	1fd080	SFGame/unnamed/cRemotePropertyStore	game,unclassified	class name
+1fd080	1fd11c	SFGame/RemotePropertyTagModule.cc	game,online_play	neighbours
+1fd11c	1fd164	SFGame/RemotePropertyTagModule.cc	game,online_play	file name
+1fd164	1fd1fc	SFGame/RemotePropertyTagModule.cc~SaveData.cc	game,unclassified	neighbours
+1fd1fc	1fd5b4	SFGame/RemotePropertyTagModule.cc~SaveData.cc	game,online_play	neighbours
+1fd5b4	1fdc98	SFGame/RemotePropertyTagModule.cc~SaveData.cc	game,unclassified	neighbours
+1fdc98	1fdcd4	SFGame/RemotePropertyTagModule.cc~SaveData.cc	game,resources	neighbours
+1fdcd4	1fde24	SFGame/RemotePropertyTagModule.cc~SaveData.cc	game,unclassified	neighbours
+1fde24	1fdedc	SFGame/RemotePropertyTagModule.cc~SaveData.cc	game,resources	neighbours
+1fdedc	1fe3f0	SFGame/RemotePropertyTagModule.cc~SaveData.cc	game,unclassified	neighbours
+1fe3f0	1fe588	SFGame/SaveData.cc	game,resources	file name
+1fe588	202f44	SFGame/SaveData.cc	game,resources	neighbours
+202f44	202fd8	SFGame/SaveData.cc	game,ui	neighbours
+202fd8	203590	SFGame/SaveData.cc	game,resources	neighbours
+203590	2035c4	SFGame/SaveData.cc	game,ui	neighbours
+2035c4	204608	SFGame/SaveData.cc	game,resources	neighbours
+204608	204afc	SFGame/unnamed/cSingleton_cSceneManager	game,system	class name
+204afc	207a80	SFGame/SKATgame.cc	audio,game	file name
+207a80	209568	SFGame/SKATlevel.cc	audio,game	file name
+209568	2097c0	SFGame/unnamed/cSludgeEffectTriggerObj	game,graphics	class name
+2097c0	20e4f4	SFGame/unnamed/cSnapToWallListener	actors,game	class name
+20e4f4	2123ec	SFGame/SpecFxDefs.cc	game,graphics	file name
+2123ec	215ab4	SFGame/SpectatorCamera.cc	camera,game	file name
+215ab4	215d5c	SFGame/StartRespawnNode.cc	game,unclassified	neighbours
+215d5c	216874	SFGame/StartRespawnNode.cc	game,unclassified	file name
+216874	216b54	SFGame/StartRespawnNode.cc~StickyGrenade.cc	game,unclassified	neighbours
+216b54	217404	SFGame/StickyGrenade.cc	game,unclassified	file name
+217404	2176f4	SFGame/StickyGrenade.cc	game,unclassified	neighbours
+2176f4	2177b4	SFGame/StickyGrenade.cc	game,online_play	neighbours
+2177b4	217bc0	SFGame/unnamed/SVO.cBaseContext	game,online_play	class name
+217bc0	219664	SFGame/svo_browser.cc	game,online_play	file name
+219664	21e858	SFGame/svo_draw.cc	game,online_play	file name
+21e858	21f06c	SFGame/unnamed/SVO.cInputContext	game,online_play	class name
+21f06c	21f47c	SFGame/unnamed/SVO.LobbyNotifyTag	game,online_play	class name
+21f47c	21f520	SFGame/unnamed/SVO.LobbyEnginePlugin	game,online_play	class name
+21f520	21fb44	SFGame/svo_lobby_tag.cc	game,online_play	file name
+21fb44	21fefc	SFGame/unnamed/SVO.LobbyViewCellTag	game,online_play	class name
+21fefc	2201a4	SFGame/unnamed/SVO.LobbyPatchTag	game,online_play	class name
+2201a4	222018	SFGame/svo_memory.cc	game,online_play	neighbours
+222018	2220a8	SFGame/svo_memory.cc	game,online_play	file name
+2220a8	2237d4	SFGame/svo_memory.cc~svo_score_post.cc	game,online_play	neighbours
+2237d4	224bbc	SFGame/svo_score_post.cc	game,online_play	file name
+224bbc	224d98	SFGame/svo_score_post.cc	game,online_play	neighbours
+224d98	225c6c	SFGame/svo_style_tag.cc	game,online_play	file name
+225c6c	226204	SFGame/unnamed/SVO.cSystemContext	game,online_play	class name
+226204	226240	SFGame/svo_tasks.cc	game,online_play	neighbours
+226240	226f5c	SFGame/svo_tasks.cc	game,online_play	file name
+226f5c	2271b8	SFGame/svo_tasks.cc~svo_tdximage_module.cc	game,online_play	neighbours
+2271b8	227200	SFGame/svo_tdximage_module.cc	game,online_play	file name
+227200	227298	SFGame/svo_tdximage_module.cc~targetManager.cc	game,unclassified	neighbours
+227298	22739c	SFGame/svo_tdximage_module.cc~targetManager.cc	game,online_play	neighbours
+22739c	2273ec	SFGame/svo_tdximage_module.cc~targetManager.cc	game,unclassified	neighbours
+2273ec	2274e8	SFGame/svo_tdximage_module.cc~targetManager.cc	game,online_play	neighbours
+2274e8	22753c	SFGame/svo_tdximage_module.cc~targetManager.cc	game,unclassified	neighbours
+22753c	2279fc	SFGame/svo_tdximage_module.cc~targetManager.cc	game,online_play	neighbours
+2279fc	228a94	SFGame/svo_tdximage_module.cc~targetManager.cc	game,unclassified	neighbours
+228a94	228ad0	SFGame/svo_tdximage_module.cc~targetManager.cc	game,weapons	neighbours
+228ad0	228ae4	SFGame/svo_tdximage_module.cc~targetManager.cc	game,unclassified	neighbours
+228ae4	228c90	SFGame/targetManager.cc	game,weapons	file name
+228c90	22c1b0	SFGame/targetManager.cc	game,weapons	neighbours
+22c1b0	22c834	SFGame/taser.cc	game,weapons	neighbours
+22c834	22c860	SFGame/taser.cc	actors,game	neighbours
+22c860	22c90c	SFGame/taser.cc	game,weapons	neighbours
+22c90c	2315ec	SFGame/taser.cc	game,weapons	file name
+2315ec	231600	SFGame/taser.cc~team.cc	game,unclassified	neighbours
+231600	23163c	SFGame/taser.cc~team.cc	actors,game	neighbours
+23163c	231b08	SFGame/team.cc	actors,game	file name
+231b08	231d08	SFGame/team.cc~TrailMan.cc	game,unclassified	neighbours
+231d08	231d9c	SFGame/team.cc~TrailMan.cc	actors,game	neighbours
+231d9c	232eb8	SFGame/team.cc~TrailMan.cc	game,unclassified	neighbours
+232eb8	232ef4	SFGame/team.cc~TrailMan.cc	game,graphics	neighbours
+232ef4	234dfc	SFGame/TrailMan.cc	game,graphics	file name
+234dfc	234e10	SFGame/TrailMan.cc~tremor.cc	game,graphics	neighbours
+234e10	235554	SFGame/tremor.cc	game,graphics	file name
+235554	235bc4	SFGame/tremor.cc~turret.cc	game,unclassified	neighbours
+235bc4	23ced4	SFGame/turret.cc	game,weapons	file name
+23ced4	23d580	SFGame/turretData.cc	game,weapons	file name
+23d580	23ea7c	SFGame/UiLighting.cc	game,ui	file name
+23ea7c	2463f0	SFGame/unnamed/cSyncBar	game,ui	class name
+2463f0	2472ec	SFGame/unnamed/cVirtualMissionServer	game,unclassified	class name
+2472ec	24bb94	SFGame/WaterFx.cc	game,graphics	file name
+24bb94	24cbcc	SFGame/weaponData.cc	game,weapons	file name
+24cbcc	24f0d4	SFGame/WeaponDatabase.cc	game,weapons	file name
+24f0d4	255ca8	SFGame/WeaponManager.cc	game,weapons	file name
+255ca8	25752c	SFGame/weaponSelect.cc	game,weapons	file name
+25752c	2579b8	SFGame/WeatherFXGame.cc	game,graphics	neighbours
+2579b8	2598d4	SFGame/WeatherFXGame.cc	game,graphics	file name
+2598d4	25994c	SFGame/WeatherFXGame.cc~wpnCombo.cc	game,unclassified	neighbours
+25994c	2599c8	SFGame/WeatherFXGame.cc~wpnCombo.cc	game,weapons	neighbours
+2599c8	259a10	SFGame/WeatherFXGame.cc~wpnCombo.cc	game,unclassified	neighbours
+259a10	259e80	SFGame/WeatherFXGame.cc~wpnCombo.cc	game,weapons	neighbours
+259e80	259f50	SFGame/WeatherFXGame.cc~wpnCombo.cc	game,unclassified	neighbours
+259f50	25a028	SFGame/WeatherFXGame.cc~wpnCombo.cc	game,weapons	neighbours
+25a028	25a034	SFGame/WeatherFXGame.cc~wpnCombo.cc	game,online_play	neighbours
+25a034	25a064	SFGame/WeatherFXGame.cc~wpnCombo.cc	game,weapons	neighbours
+25a064	25a19c	SFGame/wpnCombo.cc	game,weapons	file name
+25a19c	25a65c	SFGame/wpnCombo.cc~WpnDTU.cc	game,weapons	neighbours
+25a65c	25a6b8	SFGame/wpnCombo.cc~WpnDTU.cc	game,online_play	neighbours
+25a6b8	25b1f8	SFGame/wpnCombo.cc~WpnDTU.cc	game,weapons	neighbours
+25b1f8	25b368	SFGame/wpnCombo.cc~WpnDTU.cc	game,online_play	neighbours
+25b368	25b4f0	SFGame/wpnCombo.cc~WpnDTU.cc	game,weapons	neighbours
+25b4f0	25b5c0	SFGame/wpnCombo.cc~WpnDTU.cc	game,online_play	neighbours
+25b5c0	25c49c	SFGame/wpnCombo.cc~WpnDTU.cc	game,weapons	neighbours
+25c49c	2609b4	SFGame/WpnDTU.cc	game,weapons	file name
+2609b4	2613ac	SFGame/WpnDTU.cc~wpnFlameThrower.cc	game,weapons	neighbours
+2613ac	2616dc	SFGame/wpnFlameThrower.cc	game,weapons	file name
+2616dc	261bbc	SFGame/wpnFlameThrower.cc	game,weapons	neighbours
+261bbc	266bf0	SFGame/WpnGun.cc	game,weapons	file name
+266bf0	268c44	SFGame/WpnMedKit.cc	game,weapons	file name
+268c44	269404	SFGame/WpnMelee.cc	game,weapons	neighbours
+269404	2698d4	SFGame/WpnMelee.cc	game,weapons	file name
+2698d4	26ad44	SFGame/WpnMelee.cc~WpnMine.cc	game,weapons	neighbours
+26ad44	26b528	SFGame/WpnMine.cc	game,weapons	file name
+26b528	26d1b0	SFGame/WpnMine.cc~WpnMineAP.cc	game,weapons	neighbours
+26d1b0	26fa54	SFGame/WpnMineAP.cc	game,weapons	file name
+26fa54	26fc00	SFGame/WpnMineAP.cc	game,weapons	neighbours
+26fc00	2736c4	SFGame/WpnMineBB.cc	game,weapons	file name
+2736c4	277694	SFGame/WpnMineClay.cc	game,weapons	file name
+277694	2788bc	SFGame/unnamed/cStickyMine	game,weapons	class name
+2788bc	28031c	SFGame/WpnMineTrip.cc	game,weapons	file name
+28031c	288960	SFGame/WpnRadarSensor.cc	game,weapons	file name
+288960	28e324	SFGame/WpnRTL.cc	game,weapons	file name
+28e324	295118	SFGame/WpnSoundDecoy.cc	game,weapons	file name
+295118	296b74	SFGame/wpnSpeargun.cc	game,weapons	file name
+296b74	296cdc	SFGame/WpnTaser.cc	game,weapons	file name
+296cdc	297a88	SFGame/WpnTaser.cc~WpnThrown.cc	game,weapons	neighbours
+297a88	299480	SFGame/WpnThrown.cc	game,weapons	file name
+299480	29949c	SFGame/WpnThrown.cc	game,weapons	neighbours
+29949c	29b2e4	SFGame/wpnUberRifle.cc	game,weapons	file name
+29b2e4	29e184	SFGame/WpnZipline.cc	game,weapons	file name
+29e184	2a032c	CosmosLib/Beacon.cc	engine,world	file name
+2a032c	2a1ef4	CosmosLib/BombSite.cc	engine,weapons	file name
+2a1ef4	2a4558	CosmosLib/CarryObject.cc	engine,world	file name
+2a4558	2a6d14	CosmosLib/unnamed/cDetCode	engine,weapons	class name
+2a6d14	2abb50	CosmosLib/EditorListener.cc	engine,mission	neighbours
+2abb50	2ac438	CosmosLib/EditorListener.cc	engine,mission	file name
+2ac438	2aca9c	CosmosLib/EditorListener.cc~FeedbackHandler_Multiplayer.cc	engine,mission	neighbours
+2aca9c	2acaac	CosmosLib/EditorListener.cc~FeedbackHandler_Multiplayer.cc	engine,input	neighbours
+2acaac	2acae0	CosmosLib/EditorListener.cc~FeedbackHandler_Multiplayer.cc	engine,unclassified	neighbours
+2acae0	2acf58	CosmosLib/EditorListener.cc~FeedbackHandler_Multiplayer.cc	engine,input	neighbours
+2acf58	2acf78	CosmosLib/EditorListener.cc~FeedbackHandler_Multiplayer.cc	engine,unclassified	neighbours
+2acf78	2acff8	CosmosLib/EditorListener.cc~FeedbackHandler_Multiplayer.cc	engine,input	neighbours
+2acff8	2ad170	CosmosLib/EditorListener.cc~FeedbackHandler_Multiplayer.cc	engine,unclassified	neighbours
+2ad170	2ad24c	CosmosLib/FeedbackHandler_Multiplayer.cc	engine,input	file name
+2ad24c	2ad988	CosmosLib/FeedbackHandler_Multiplayer.cc	engine,input	neighbours
+2ad988	2af400	CosmosLib/FeedbackTemplate.cc	engine,input	neighbours
+2af400	2af5f8	CosmosLib/FeedbackTemplate.cc	engine,input	file name
+2af5f8	2af624	CosmosLib/FeedbackTemplate.cc~GamePlayManagerEditor.cc	engine,unclassified	neighbours
+2af624	2af7d8	CosmosLib/FeedbackTemplate.cc~GamePlayManagerEditor.cc	engine,mission	neighbours
+2af7d8	2b359c	CosmosLib/GamePlayManagerEditor.cc	engine,mission	file name
+2b359c	2b3808	CosmosLib/GamePlayManagerFactory.cc	engine,mission	file name
+2b3808	2b3b50	CosmosLib/GamePlayManagerFactory.cc~GamePlayMode_Deathmatch.cc	engine,mission	neighbours
+2b3b50	2b3ce0	CosmosLib/GamePlayMode_Deathmatch.cc	engine,mission	file name
+2b3ce0	2b47ec	CosmosLib/GamePlayMode_Deathmatch.cc~GamePlayMode_Factory.cc	engine,mission	neighbours
+2b47ec	2b49f4	CosmosLib/GamePlayMode_Factory.cc	engine,mission	file name
+2b49f4	2b5a68	CosmosLib/GamePlayMode_Factory.cc~GamePlayMode_Multiplayer.cc	engine,mission	neighbours
+2b5a68	2b799c	CosmosLib/GamePlayMode_Multiplayer.cc	engine,mission	file name
+2b799c	2b7da8	CosmosLib/GamePlayMode_Multiplayer.cc	engine,mission	neighbours
+2b7da8	2b7e54	CosmosLib/GamePlayMode_Retrieval.cc	engine,mission	file name
+2b7e54	2b92f0	CosmosLib/GamePlayMode_Retrieval.cc~GamePlayMode_RogueAgent.cc	engine,mission	neighbours
+2b92f0	2b94ec	CosmosLib/GamePlayMode_RogueAgent.cc	engine,mission	file name
+2b94ec	2ba71c	CosmosLib/GamePlayMode_RogueAgent.cc~GamePlayMode_Sabotage.cc	engine,mission	neighbours
+2ba71c	2ba724	CosmosLib/GamePlayMode_RogueAgent.cc~GamePlayMode_Sabotage.cc	engine,weapons	neighbours
+2ba724	2ba748	CosmosLib/GamePlayMode_RogueAgent.cc~GamePlayMode_Sabotage.cc	engine,mission	neighbours
+2ba748	2bbb40	CosmosLib/GamePlayMode_Sabotage.cc	engine,mission	file name
+2bbb40	2bc37c	CosmosLib/GamePlayMode_Sabotage.cc	engine,mission	neighbours
+2bc37c	2bc45c	CosmosLib/GamePlayMode_TeamDeathmatch.cc	engine,mission	file name
+2bc45c	2bc86c	CosmosLib/GamePlayMode_TeamDeathmatch.cc~NetSharedLock.cc	engine,mission	neighbours
+2bc86c	2bc920	CosmosLib/GamePlayMode_TeamDeathmatch.cc~NetSharedLock.cc	engine,unclassified	neighbours
+2bc920	2bcd98	CosmosLib/GamePlayMode_TeamDeathmatch.cc~NetSharedLock.cc	engine,mission	neighbours
+2bcd98	2bd038	CosmosLib/GamePlayMode_TeamDeathmatch.cc~NetSharedLock.cc	engine,online_play	neighbours
+2bd038	2bd0fc	CosmosLib/GamePlayMode_TeamDeathmatch.cc~NetSharedLock.cc	engine,unclassified	neighbours
+2bd0fc	2bd158	CosmosLib/GamePlayMode_TeamDeathmatch.cc~NetSharedLock.cc	engine,online_play	neighbours
+2bd158	2bd160	CosmosLib/GamePlayMode_TeamDeathmatch.cc~NetSharedLock.cc	engine,unclassified	neighbours
+2bd160	2bd2a8	CosmosLib/GamePlayMode_TeamDeathmatch.cc~NetSharedLock.cc	engine,online_play	neighbours
+2bd2a8	2bd324	CosmosLib/GamePlayMode_TeamDeathmatch.cc~NetSharedLock.cc	engine,unclassified	neighbours
+2bd324	2bd464	CosmosLib/GamePlayMode_TeamDeathmatch.cc~NetSharedLock.cc	engine,online_play	neighbours
+2bd464	2bd46c	CosmosLib/GamePlayMode_TeamDeathmatch.cc~NetSharedLock.cc	engine,unclassified	neighbours
+2bd46c	2bd5e8	CosmosLib/GamePlayMode_TeamDeathmatch.cc~NetSharedLock.cc	engine,online_play	neighbours
+2bd5e8	2bd5f0	CosmosLib/GamePlayMode_TeamDeathmatch.cc~NetSharedLock.cc	engine,unclassified	neighbours
+2bd5f0	2bd7c4	CosmosLib/GamePlayMode_TeamDeathmatch.cc~NetSharedLock.cc	engine,online_play	neighbours
+2bd7c4	2bd918	CosmosLib/NetSharedLock.cc	engine,online_play	file name
+2bd918	2be134	CosmosLib/NetSharedLock.cc	engine,online_play	neighbours
+2be134	2be210	CosmosLib/NetSharedLock.cc	engine,mission	neighbours
+2be210	2be98c	CosmosLib/Player_Factory.cc	engine,mission	neighbours
+2be98c	2be99c	CosmosLib/Player_Factory.cc	actors,engine	neighbours
+2be99c	2bef04	CosmosLib/Player_Factory.cc	engine,mission	neighbours
+2bef04	2bf0ac	CosmosLib/Player_Factory.cc	actors,engine	neighbours
+2bf0ac	2bf37c	CosmosLib/Player_Factory.cc	engine,mission	neighbours
+2bf37c	2bf388	CosmosLib/Player_Factory.cc	engine,online_play	neighbours
+2bf388	2bf6f8	CosmosLib/Player_Factory.cc	actors,engine	neighbours
+2bf6f8	2bfc88	CosmosLib/Player_Factory.cc	engine,online_play	neighbours
+2bfc88	2c02a0	CosmosLib/Player_Factory.cc	actors,engine	neighbours
+2c02a0	2c03ac	CosmosLib/Player_Factory.cc	engine,online_play	neighbours
+2c03ac	2c227c	CosmosLib/Player_Factory.cc	actors,engine	neighbours
+2c227c	2c28f0	CosmosLib/Player_Factory.cc	actors,engine	file name
+2c28f0	2c2c50	CosmosLib/Player_Factory.cc~PVPPopulationManager.cc	actors,engine	neighbours
+2c2c50	2c2c5c	CosmosLib/Player_Factory.cc~PVPPopulationManager.cc	engine,online_play	neighbours
+2c2c5c	2c64f4	CosmosLib/Player_Factory.cc~PVPPopulationManager.cc	actors,engine	neighbours
+2c64f4	2c6894	CosmosLib/Player_Factory.cc~PVPPopulationManager.cc	engine,online_play	neighbours
+2c6894	2c7400	CosmosLib/PVPPopulationManager.cc	actors,engine	file name
+2c7400	2c799c	CosmosLib/PVPPopulationManager.cc	actors,engine	neighbours
+2c799c	2c7aa4	CosmosLib/PVPPopulationManager.cc	engine,online_play	neighbours
+2c7aa4	2c8294	CosmosLib/PVPPopulationManager.cc	actors,engine	neighbours
+2c8294	2c8ecc	CosmosLib/unnamed/cRogueCredentials	engine,unclassified	class name
+2c8ecc	2cc294	CosmosLib/ScoringTemplate.cc	engine,resources	file name
+2cc294	2ce858	CosmosLib/GuiMisModEnviro.cc	engine,ui	file name
+2ce858	2cec78	CosmosLib/unnamed/Gui.GuiMisModIGGameObj	engine,ui	class name
+2cec78	2d05d4	CosmosLib/GuiMisModIGGameType.cc	engine,ui	file name
+2d05d4	2d2e38	CosmosLib/GuiMisModIGInteractList.cc	engine,ui	file name
+2d2e38	2d4c54	CosmosLib/GuiMisModIGMissionReview.cc	engine,ui	file name
+2d4c54	2d793c	CosmosLib/GuiMisModIGOverviewMap.cc	engine,ui	file name
+2d793c	2d8698	CosmosLib/unnamed/Gui.GuiMisModIGSpawn	engine,ui	class name
+2d8698	2d8924	CosmosLib/unnamed/Gui.GuiMisModIGWelcome	engine,ui	class name
+2d8924	2db750	CosmosLib/GuiMisModSlot.cc	engine,ui	file name
+2db750	2dd614	CosmosLib/GuiMisModIGSlot.cc	engine,ui	file name
+2dd614	2e1440	CosmosLib/GuiMisModMapBuilder.cc	engine,ui	file name
+2e1440	2e42a8	CosmosLib/GuiMisModTeam.cc	engine,ui	file name
+2e42a8	2e5930	CosmosLib/GuiMisModTheme.cc	engine,ui	file name
+2e5930	2e5b48	CosmosLib/unnamed/Gui.GuiMModSplash	engine,ui	class name
+2e5b48	2e64bc	CosmosLib/unnamed/Gui.GuiMModNew	engine,ui	class name
+2e64bc	2e7300	CosmosLib/GuiOnlineFavorites.cc	engine,online_play	file name
+2e7300	2e8628	CosmosLib/GuiOnlineMapProfile.cc	engine,online_play	file name
+2e8628	2eb0c4	CosmosLib/GuiOnlineMissionList.cc	engine,online_play	file name
+2eb0c4	2ebe00	CosmosLib/unnamed/Gui.GuiOnlineMemstickProfile	engine,ui	class name
+2ebe00	2ed05c	CosmosLib/unnamed/Gui.GuiOnlinePlayerList	engine,ui	class name
+2ed05c	2f0ae0	CosmosLib/unnamed/Gui.GuiOnlineScores	engine,ui	class name
+2f0ae0	2f0ecc	CosmosLib/unnamed/Gui.GuiOnlineSearch	engine,ui	class name
+2f0ecc	2f2520	CosmosLib/GuiOnlineVoting.cc	engine,online_play	file name
+2f2520	2f36a4	989snd/Skat.cpp	audio,middleware,sound_lib	neighbours
+2f36a4	2f3708	989snd/Skat.cpp	audio,middleware,sound_lib	file name
+2f3708	2f371c	Unknown/Skat.cpp~AdHocGameManager.cc	audio,unclassified	neighbours
+2f371c	2f3e50	Unknown/Skat.cpp~AdHocGameManager.cc	unclassified	neighbours
+2f3e50	2f426c	Unknown/Skat.cpp~AdHocGameManager.cc	audio,unclassified	neighbours
+2f426c	2f6310	Unknown/Skat.cpp~AdHocGameManager.cc	unclassified	neighbours
+2f6310	2f6320	Unknown/Skat.cpp~AdHocGameManager.cc	audio,unclassified	neighbours
+2f6320	2f649c	Unknown/Skat.cpp~AdHocGameManager.cc	unclassified	neighbours
+2f649c	2f64ac	Unknown/Skat.cpp~AdHocGameManager.cc	audio,unclassified	neighbours
+2f64ac	2f739c	Unknown/Skat.cpp~AdHocGameManager.cc	unclassified	neighbours
+2f739c	2f7418	Unknown/Skat.cpp~AdHocGameManager.cc	audio,unclassified	neighbours
+2f7418	2f75c8	Unknown/Skat.cpp~AdHocGameManager.cc	unclassified	neighbours
+2f75c8	2f7ae0	Unknown/Skat.cpp~AdHocGameManager.cc	audio,unclassified	neighbours
+2f7ae0	2f800c	Unknown/Skat.cpp~AdHocGameManager.cc	unclassified	neighbours
+2f800c	2f8044	Unknown/Skat.cpp~AdHocGameManager.cc	audio,unclassified	neighbours
+2f8044	2f840c	Unknown/Skat.cpp~AdHocGameManager.cc	unclassified	neighbours
+2f840c	2f84f4	Unknown/Skat.cpp~AdHocGameManager.cc	audio,unclassified	neighbours
+2f84f4	2f9438	Unknown/Skat.cpp~AdHocGameManager.cc	unclassified	neighbours
+2f9438	2f9520	CosmosLib/AdHocGameManager.cc	engine,online_play	file name
+2f9520	2fade8	CosmosLib/AdHocGameManager.cc	engine,online_play	neighbours
+2fade8	2fb1fc	CosmosLib/animSoundCsv.cc	animation,engine	file name
+2fb1fc	2ff45c	CosmosLib/unnamed/cBlendingStack_cBone.cIkTarget_cHash	animation,engine	class name
+2ff45c	2ff7b4	CosmosLib/BPMmodel.cc	animation,engine	neighbours
+2ff7b4	300ca0	CosmosLib/BPMmodel.cc	animation,engine	file name
+300ca0	3020a4	CosmosLib/BPMmodel.cc~callback.cc	engine,unclassified	neighbours
+3020a4	302278	CosmosLib/callback.cc	engine,system	file name
+302278	3024ac	CosmosLib/callback.cc	engine,system	neighbours
+3024ac	302a0c	CosmosLib/callback.cc	camera,engine	neighbours
+302a0c	303088	CosmosLib/callback.cc	engine,system	neighbours
+303088	3030dc	CosmosLib/callback.cc	camera,engine	neighbours
+3030dc	3031c0	CosmosLib/callback.cc	engine,system	neighbours
+3031c0	303cb8	CosmosLib/callback.cc	camera,engine	neighbours
+303cb8	3046ac	CosmosLib/callback.cc	engine,system	neighbours
+3046ac	304764	CosmosLib/callback.cc	camera,engine	neighbours
+304764	307580	CosmosLib/callback.cc	engine,system	neighbours
+307580	307680	CosmosLib/callback.cc	camera,engine	neighbours
+307680	308148	CosmosLib/callback.cc	engine,system	neighbours
+308148	308210	CosmosLib/callback.cc	camera,engine	neighbours
+308210	30a9c4	CosmosLib/callback.cc	engine,system	neighbours
+30a9c4	30ad44	CosmosLib/callback.cc	camera,engine	neighbours
+30ad44	30d900	CosmosLib/callback.cc	engine,system	neighbours
+30d900	30df24	CosmosLib/callback.cc	camera,engine	neighbours
+30df24	30f3cc	CosmosLib/callback.cc	engine,system	neighbours
+30f3cc	30f3d4	CosmosLib/callback.cc	camera,engine	neighbours
+30f3d4	312200	CosmosLib/callback.cc	engine,system	neighbours
+312200	312244	CosmosLib/callback.cc	camera,engine	neighbours
+312244	312824	CosmosLib/callback.cc	engine,system	neighbours
+312824	312890	CosmosLib/callback.cc	camera,engine	neighbours
+312890	312a74	CosmosLib/callback.cc	engine,system	neighbours
+312a74	312b18	CosmosLib/callback.cc	camera,engine	neighbours
+312b18	312d90	CosmosLib/callback.cc	engine,system	neighbours
+312d90	313088	CosmosLib/callback.cc	camera,engine	neighbours
+313088	313178	CosmosLib/callback.cc	engine,system	neighbours
+313178	316c0c	CosmosLib/character.cc	actors,engine	file name
+316c0c	319f3c	CosmosLib/unnamed/cCharacterProxy	actors,engine	class name
+319f3c	320038	CosmosLib/collision.cc	engine,physics	file name
+320038	321100	CosmosLib/unnamed/cRefCountObj_cCollisionFace	engine,physics	class name
+321100	3214ac	CosmosLib/CollisionModel.cc	engine,physics	neighbours
+3214ac	322648	CosmosLib/CollisionModel.cc	engine,physics	file name
+322648	322d58	CosmosLib/CollisionModel.cc~CollisionOctree.cc	engine,physics	neighbours
+322d58	32491c	CosmosLib/CollisionOctree.cc	engine,physics	file name
+32491c	32589c	CosmosLib/CollisionOctree.cc~CollisionProbeSphereSweptRay.cc	engine,physics	neighbours
+32589c	325b8c	CosmosLib/CollisionProbeSphereSweptRay.cc	engine,physics	file name
+325b8c	3287d8	CosmosLib/CollisionProbeSphereSweptRay.cc	engine,physics	neighbours
+3287d8	32880c	CosmosLib/unnamed/object_218	engine,unclassified	position
+32880c	329b64	CosmosLib/CsvTemplate.cc	engine,resources	file name
+329b64	32a9d8	CosmosLib/unnamed/nMSGLIB.cDamageMsg	engine,unclassified	class name
+32a9d8	32af24	CosmosLib/DispListPSP.cc	engine,graphics	neighbours
+32af24	32b0c8	CosmosLib/DispListPSP.cc	engine,graphics	file name
+32b0c8	32c014	CosmosLib/DispListPSP.cc~encodedBuffer.cc	engine,unclassified	neighbours
+32c014	32c7a8	CosmosLib/encodedBuffer.cc	engine,unclassified	file name
+32c7a8	32c824	CosmosLib/encodedBuffer.cc	engine,unclassified	neighbours
+32c824	32cfb4	CosmosLib/face_psp.cc	actors,engine	file name
+32cfb4	32df80	CosmosLib/face_psp.cc~FileHalPSP.cc	engine,unclassified	neighbours
+32df80	32e26c	CosmosLib/FileHalPSP.cc	engine,resources	file name
+32e26c	32e8d4	CosmosLib/FileHalPSP.cc~fileman.cc	engine,resources	neighbours
+32e8d4	32f2e0	CosmosLib/fileman.cc	engine,resources	file name
+32f2e0	32f878	CosmosLib/fileman.cc~fluidObj.cc	engine,unclassified	neighbours
+32f878	32f8ac	CosmosLib/fileman.cc~fluidObj.cc	engine,physics	neighbours
+32f8ac	32f8e0	CosmosLib/fileman.cc~fluidObj.cc	engine,system	neighbours
+32f8e0	32f8e8	CosmosLib/fileman.cc~fluidObj.cc	engine,unclassified	neighbours
+32f8e8	330e0c	CosmosLib/fluidObj.cc	engine,physics	file name
+330e0c	3316d4	CosmosLib/fluidObj.cc~fluidSurfaceRenderer.cc	engine,unclassified	neighbours
+3316d4	331bc8	CosmosLib/fluidObj.cc~fluidSurfaceRenderer.cc	engine,physics	neighbours
+331bc8	332894	CosmosLib/fluidObj.cc~fluidSurfaceRenderer.cc	engine,unclassified	neighbours
+332894	332be4	CosmosLib/fluidObj.cc~fluidSurfaceRenderer.cc	engine,physics	neighbours
+332be4	3351bc	CosmosLib/fluidObj.cc~fluidSurfaceRenderer.cc	engine,unclassified	neighbours
+3351bc	338b58	CosmosLib/fluidSurfaceRenderer.cc	engine,graphics	file name
+338b58	3392fc	CosmosLib/fluidSurfaceRenderer.cc~font.cc	engine,unclassified	neighbours
+3392fc	339ec8	CosmosLib/font.cc	engine,ui	file name
+339ec8	33afa4	CosmosLib/font.cc~fstream.cc	engine,unclassified	neighbours
+33afa4	33c010	CosmosLib/fstream.cc	engine,resources	file name
+33c010	33c400	CosmosLib/fstream.cc~gameobj.cc	engine,unclassified	neighbours
+33c400	33c6bc	CosmosLib/fstream.cc~gameobj.cc	camera,engine	neighbours
+33c6bc	33cc28	CosmosLib/fstream.cc~gameobj.cc	engine,unclassified	neighbours
+33cc28	33cc5c	CosmosLib/fstream.cc~gameobj.cc	engine,system	neighbours
+33cc5c	33d6b0	CosmosLib/fstream.cc~gameobj.cc	engine,unclassified	neighbours
+33d6b0	33d6f4	CosmosLib/fstream.cc~gameobj.cc	engine,physics	neighbours
+33d6f4	33d704	CosmosLib/fstream.cc~gameobj.cc	engine,unclassified	neighbours
+33d704	33d824	CosmosLib/fstream.cc~gameobj.cc	engine,physics	neighbours
+33d824	33d82c	CosmosLib/fstream.cc~gameobj.cc	engine,unclassified	neighbours
+33d82c	33d93c	CosmosLib/fstream.cc~gameobj.cc	engine,physics	neighbours
+33d93c	33d948	CosmosLib/fstream.cc~gameobj.cc	engine,unclassified	neighbours
+33d948	33ee74	CosmosLib/gameobj.cc	engine,world	file name
+33ee74	33f3b4	CosmosLib/gameobj.cc~GamePlayMessenger.cc	engine,unclassified	neighbours
+33f3b4	33f64c	CosmosLib/gameobj.cc~GamePlayMessenger.cc	engine,physics	neighbours
+33f64c	33f744	CosmosLib/gameobj.cc~GamePlayMessenger.cc	engine,unclassified	neighbours
+33f744	33f958	CosmosLib/GamePlayMessenger.cc	engine,mission	file name
+33f958	33fb24	CosmosLib/GamePlayMessenger.cc	engine,mission	neighbours
+33fb24	3418b0	CosmosLib/globalization.cc	engine,ui	file name
+3418b0	344cc0	CosmosLib/gobj.cc	engine,world	file name
+344cc0	346ed0	CosmosLib/GobjMan.cc	engine,world	file name
+346ed0	3496d4	CosmosLib/gui.cc	engine,ui	file name
+3496d4	349ec8	CosmosLib/unnamed/Gui.GuiBitmapWidget	engine,ui	class name
+349ec8	34a428	CosmosLib/unnamed/Gui.GuiButtonWidget	engine,ui	class name
+34a428	34bf08	CosmosLib/GuiCommandConsoleWidget.cc	engine,ui	neighbours
+34bf08	34c350	CosmosLib/GuiCommandConsoleWidget.cc	engine,ui	file name
+34c350	34d8bc	CosmosLib/GuiCommandConsoleWidget.cc~guiInterfaceDecorator.cc	engine,ui	neighbours
+34d8bc	34e9c0	CosmosLib/guiInterfaceDecorator.cc	engine,ui	file name
+34e9c0	34ea98	CosmosLib/guiInterfaceDecorator.cc~guiManager.cc	engine,ui	neighbours
+34ea98	34eb60	CosmosLib/guiInterfaceDecorator.cc~guiManager.cc	engine,system	neighbours
+34eb60	34ecd4	CosmosLib/guiInterfaceDecorator.cc~guiManager.cc	engine,ui	neighbours
+34ecd4	34fce8	CosmosLib/guiManager.cc	engine,ui	file name
+34fce8	34ffd0	CosmosLib/guiManager.cc	engine,ui	neighbours
+34ffd0	3510e0	CosmosLib/guiMLTextWidget.cc	engine,ui	file name
+3510e0	3516e4	CosmosLib/unnamed/Gui.GuiSliderWidget	engine,ui	class name
+3516e4	3531d8	CosmosLib/guiTextArrayWidget.cc	engine,ui	file name
+3531d8	353304	CosmosLib/guiTextListWidget.cc	engine,ui	neighbours
+353304	3536dc	CosmosLib/guiTextListWidget.cc	engine,ui	file name
+3536dc	353d3c	CosmosLib/guiTextListWidget.cc~guiTextWidget.cc	engine,ui	neighbours
+353d3c	354360	CosmosLib/guiTextWidget.cc	engine,ui	file name
+354360	354ae8	CosmosLib/guiTextWidget.cc~guiWidget.cc	engine,ui	neighbours
+354ae8	356730	CosmosLib/guiWidget.cc	engine,ui	file name
+356730	356990	CosmosLib/guiWidget.cc~HeadSetPSP.cc	engine,ui	neighbours
+356990	356bc0	CosmosLib/guiWidget.cc~HeadSetPSP.cc	engine,unclassified	neighbours
+356bc0	356ffc	CosmosLib/guiWidget.cc~HeadSetPSP.cc	engine,ui	neighbours
+356ffc	35730c	CosmosLib/guiWidget.cc~HeadSetPSP.cc	engine,unclassified	neighbours
+35730c	35736c	CosmosLib/guiWidget.cc~HeadSetPSP.cc	engine,ui	neighbours
+35736c	3573c0	CosmosLib/guiWidget.cc~HeadSetPSP.cc	engine,unclassified	neighbours
+3573c0	359214	CosmosLib/HeadSetPSP.cc	engine,online_play	file name
+359214	3598b0	CosmosLib/HeadSetPSP.cc~hog.cc	engine,unclassified	neighbours
+3598b0	35a8c0	CosmosLib/hog.cc	engine,resources	file name
+35a8c0	35ad4c	CosmosLib/hog.cc	engine,resources	neighbours
+35ad4c	35b4fc	CosmosLib/hoglist.cc	engine,resources	file name
+35b4fc	390998	CosmosLib/humanBase.cc	actors,engine	file name
+390998	392284	CosmosLib/unnamed/cHumanBase	actors,engine	class name
+392284	3a9d34	CosmosLib/humanCollision.cc	actors,engine	file name
+3a9d34	3ac788	CosmosLib/humanGeometricContextDetection.cc	actors,engine	file name
+3ac788	3bcf28	CosmosLib/humanIk_Lib.cc	actors,engine	file name
+3bcf28	3bda4c	CosmosLib/humanInteractionEvent.cc	actors,engine	file name
+3bda4c	3cd468	CosmosLib/humanRagDoll.cc	actors,engine	file name
+3cd468	3cf46c	CosmosLib/humanSkeletonData.cc	actors,engine	file name
+3cf46c	3d01bc	CosmosLib/unnamed/object_243	engine,unclassified	position
+3d01bc	3d0dc0	CosmosLib/unnamed/object_244	engine,unclassified	position
+3d0dc0	3d20ac	CosmosLib/Ini.cc	engine,resources	file name
+3d20ac	3d484c	CosmosLib/inputsys.cc	engine,input	file name
+3d484c	3d4ae4	CosmosLib/interface.cc	engine,ui	neighbours
+3d4ae4	3d4c90	CosmosLib/interface.cc	engine,ui	file name
+3d4c90	3d551c	CosmosLib/interface.cc~interface_element_psp.cc	engine,ui	neighbours
+3d551c	3d58fc	CosmosLib/interface_element_psp.cc	engine,ui	file name
+3d58fc	3d7138	CosmosLib/interface_element_psp.cc	engine,ui	neighbours
+3d7138	3d7528	CosmosLib/interface_manager.cc	engine,ui	neighbours
+3d7528	3d7e08	CosmosLib/interface_manager.cc	engine,ui	file name
+3d7e08	3da650	CosmosLib/interface_manager.cc~interface_model_psp.cc	engine,ui	neighbours
+3da650	3db5d0	CosmosLib/interface_model_psp.cc	engine,ui	file name
+3db5d0	3db720	CosmosLib/interface_model_psp.cc	engine,ui	neighbours
+3db720	3db7f0	CosmosLib/interface_model_psp.cc	engine,mission	neighbours
+3db7f0	3dbf08	CosmosLib/interface_model_psp.cc	engine,ui	neighbours
+3dbf08	3dc0c8	CosmosLib/libinit_psp.cc	engine,system	neighbours
+3dc0c8	3dc130	CosmosLib/libinit_psp.cc	engine,system	file name
+3dc130	3dc1dc	CosmosLib/libinit_psp.cc~lightman.cc	engine,unclassified	neighbours
+3dc1dc	3dd2a4	CosmosLib/lightman.cc	engine,graphics	file name
+3dd2a4	3deaf8	CosmosLib/lightman.cc~lights.cc	engine,graphics	neighbours
+3deaf8	3df084	CosmosLib/lights.cc	engine,graphics	file name
+3df084	3df150	CosmosLib/lights.cc~ManSKL.cc	engine,graphics	neighbours
+3df150	3df354	CosmosLib/lights.cc~ManSKL.cc	engine,unclassified	neighbours
+3df354	3df688	CosmosLib/lights.cc~ManSKL.cc	engine,graphics	neighbours
+3df688	3e10fc	CosmosLib/lights.cc~ManSKL.cc	engine,unclassified	neighbours
+3e10fc	3e1138	CosmosLib/lights.cc~ManSKL.cc	actors,engine	neighbours
+3e1138	3e119c	CosmosLib/lights.cc~ManSKL.cc	engine,unclassified	neighbours
+3e119c	3e11d8	CosmosLib/lights.cc~ManSKL.cc	actors,engine	neighbours
+3e11d8	3e12d0	CosmosLib/lights.cc~ManSKL.cc	engine,unclassified	neighbours
+3e12d0	3e1f9c	CosmosLib/ManSKL.cc	actors,engine	file name
+3e1f9c	3e2130	CosmosLib/ManSKL.cc	actors,engine	neighbours
+3e2130	3e2374	CosmosLib/ManMonster.cc	actors,engine	neighbours
+3e2374	3e2508	CosmosLib/ManMonster.cc	actors,engine	file name
+3e2508	3e2d44	CosmosLib/ManMonster.cc~ManMonster_PSP.cc	actors,engine	neighbours
+3e2d44	3e2fc0	CosmosLib/ManMonster_PSP.cc	actors,engine	file name
+3e2fc0	3e3a8c	CosmosLib/ManMonster_PSP.cc~ManGun_PSP.cc	engine,unclassified	neighbours
+3e3a8c	3e3d08	CosmosLib/ManGun_PSP.cc	engine,weapons	file name
+3e3d08	3e4248	CosmosLib/ManGun_PSP.cc~ManParts_PSP.cc	engine,unclassified	neighbours
+3e4248	3e47e4	CosmosLib/ManParts_PSP.cc	actors,engine	file name
+3e47e4	3e4e14	CosmosLib/ManParts_PSP.cc~Man.cc	engine,unclassified	neighbours
+3e4e14	3e5b80	CosmosLib/Man.cc	engine,unclassified	file name
+3e5b80	3e6160	CosmosLib/Man.cc~materialProperties.cc	engine,unclassified	neighbours
+3e6160	3e61fc	CosmosLib/Man.cc~materialProperties.cc	actors,engine	neighbours
+3e61fc	3e6bd4	CosmosLib/Man.cc~materialProperties.cc	engine,unclassified	neighbours
+3e6bd4	3e6c10	CosmosLib/Man.cc~materialProperties.cc	engine,graphics	neighbours
+3e6c10	3e774c	CosmosLib/materialProperties.cc	engine,physics	file name
+3e774c	3e7ba0	CosmosLib/materialProperties.cc	engine,physics	neighbours
+3e7ba0	3e7c68	CosmosLib/materialProperties.cc	engine,system	neighbours
+3e7c68	3e827c	CosmosLib/materialProperties.cc	engine,physics	neighbours
+3e827c	3e8344	CosmosLib/materialProperties.cc	engine,system	neighbours
+3e8344	3e83ec	CosmosLib/materialProperties.cc	engine,physics	neighbours
+3e83ec	3eb1a0	CosmosLib/unnamed/cSingleton_cMediaMissing	engine,ui	class name
+3eb1a0	3eb364	CosmosLib/mem.cc	engine,system	neighbours
+3eb364	3eb488	CosmosLib/mem.cc	engine,system	file name
+3eb488	3ebf50	CosmosLib/mem.cc~motionManager.cc	engine,unclassified	neighbours
+3ebf50	3ebf8c	CosmosLib/mem.cc~motionManager.cc	animation,engine	neighbours
+3ebf8c	3ec694	CosmosLib/motionManager.cc	animation,engine	file name
+3ec694	3ec920	CosmosLib/motionManager.cc~MovieSubtitles.cc	actors,engine	neighbours
+3ec920	3ec964	CosmosLib/motionManager.cc~MovieSubtitles.cc	engine,unclassified	neighbours
+3ec964	3eca10	CosmosLib/motionManager.cc~MovieSubtitles.cc	actors,engine	neighbours
+3eca10	3eca34	CosmosLib/motionManager.cc~MovieSubtitles.cc	engine,unclassified	neighbours
+3eca34	3eca70	CosmosLib/motionManager.cc~MovieSubtitles.cc	engine,movie	neighbours
+3eca70	3ece44	CosmosLib/motionManager.cc~MovieSubtitles.cc	engine,unclassified	neighbours
+3ece44	3ecec8	CosmosLib/motionManager.cc~MovieSubtitles.cc	engine,movie	neighbours
+3ecec8	3ed6a4	CosmosLib/motionManager.cc~MovieSubtitles.cc	engine,unclassified	neighbours
+3ed6a4	3ee1c8	CosmosLib/MovieSubtitles.cc	engine,movie	file name
+3ee1c8	3ee88c	CosmosLib/MovieSubtitles.cc~NellyMoserWrapperPSP.cc	engine,unclassified	neighbours
+3ee88c	3eeca0	CosmosLib/NellyMoserWrapperPSP.cc	engine,online_play	file name
+3eeca0	3efc10	CosmosLib/NellyMoserWrapperPSP.cc~NetFileTransfer.cc	engine,online_play	neighbours
+3efc10	3f13ac	CosmosLib/NetFileTransfer.cc	engine,online_play	file name
+3f13ac	3f1594	CosmosLib/NetFileTransfer.cc	engine,online_play	neighbours
+3f1594	3f22f8	CosmosLib/unnamed/cAssocArray_unsigned_int_cSystem	engine,unclassified	class name
+3f22f8	3f9248	CosmosLib/NetGameManager.cc	engine,online_play	file name
+3f9248	3fcfb0	CosmosLib/unnamed/cNetMsg	engine,online_play	class name
+3fcfb0	3feb54	CosmosLib/NetObjectMgr.cc	engine,online_play	file name
+3feb54	4012fc	CosmosLib/NetTeam.cc	engine,online_play	file name
+4012fc	402368	CosmosLib/NetworkEncryption.cc	engine,online_play	neighbours
+402368	40239c	CosmosLib/NetworkEncryption.cc	engine,system	neighbours
+40239c	402444	CosmosLib/NetworkEncryption.cc	engine,online_play	neighbours
+402444	402460	CosmosLib/NetworkEncryption.cc	engine,system	neighbours
+402460	403340	CosmosLib/NetworkEncryption.cc	engine,online_play	neighbours
+403340	403424	CosmosLib/NetworkEncryption.cc	engine,online_play	file name
+403424	403c50	CosmosLib/NetworkEncryption.cc~NetworkLayerPSP.cc	engine,online_play	neighbours
+403c50	406528	CosmosLib/NetworkLayerPSP.cc	engine,online_play	file name
+406528	406a6c	CosmosLib/NetworkLayerPSP.cc	engine,online_play	neighbours
+406a6c	406cec	CosmosLib/NetworkLayerPSP.cc	engine,physics	neighbours
+406cec	406dd0	CosmosLib/NetworkLayerPSP.cc	engine,online_play	neighbours
+406dd0	406efc	CosmosLib/NetworkLayerPSP.cc	engine,physics	neighbours
+406efc	406f24	CosmosLib/NetworkLayerPSP.cc	engine,online_play	neighbours
+406f24	406fe0	CosmosLib/NetworkLayerPSP.cc	engine,physics	neighbours
+406fe0	407020	CosmosLib/NetworkLayerPSP.cc	engine,online_play	neighbours
+407020	407c38	CosmosLib/Octree.cc	engine,physics	neighbours
+407c38	408400	CosmosLib/Octree.cc	engine,physics	file name
+408400	408b60	CosmosLib/Octree.cc~particleGroup.cc	engine,unclassified	neighbours
+408b60	408b94	CosmosLib/Octree.cc~particleGroup.cc	engine,graphics	neighbours
+408b94	408ed0	CosmosLib/Octree.cc~particleGroup.cc	engine,unclassified	neighbours
+408ed0	40a3f0	CosmosLib/particleGroup.cc	engine,graphics	file name
+40a3f0	40a4cc	CosmosLib/particleGroup.cc	engine,graphics	neighbours
+40a4cc	40a6b0	CosmosLib/particleSphere.cc	engine,graphics	neighbours
+40a6b0	40ae60	CosmosLib/particleSphere.cc	engine,graphics	file name
+40ae60	40cea4	CosmosLib/particleSphere.cc~particleSystem.cc	engine,graphics	neighbours
+40cea4	40dd74	CosmosLib/particleSystem.cc	engine,graphics	file name
+40dd74	40df04	CosmosLib/particleSystem.cc	engine,graphics	neighbours
+40df04	40f780	CosmosLib/performActionLookup.cc	actors,engine	file name
+40f780	41e6c0	CosmosLib/physics.cc	engine,physics	file name
+41e6c0	42024c	CosmosLib/unnamed/cPhysicsFluidMultiPiece	engine,physics	class name
+42024c	422c68	CosmosLib/physicsFluidWater.cc	engine,physics	file name
+422c68	423c44	CosmosLib/PropertyStore.cc	engine,unclassified	file name
+423c44	423ca4	CosmosLib/pspmovie_display.cc	engine,resources	neighbours
+423ca4	423e54	CosmosLib/pspmovie_display.cc	engine,movie	neighbours
+423e54	4243ec	CosmosLib/pspmovie_display.cc	engine,movie	file name
+4243ec	425340	CosmosLib/pspmovie_main.cc	engine,movie	file name
+425340	425390	CosmosLib/pspmovie_main.cc~pspmovie_sound.cc	engine,movie	neighbours
+425390	425ba4	CosmosLib/pspmovie_sound.cc	engine,movie	file name
+425ba4	42636c	CosmosLib/pspmovie_sound.cc	engine,movie	neighbours
+42636c	426408	CosmosLib/pspmovie_sound.cc	engine,ui	neighbours
+426408	42644c	CosmosLib/pspmovie_sound.cc	engine,movie	neighbours
+42644c	426a0c	CosmosLib/pspmovie_sound.cc	engine,ui	neighbours
+426a0c	426d0c	CosmosLib/pspmovie_sound.cc	engine,movie	neighbours
+426d0c	426fbc	CosmosLib/pspmovie_sound.cc	engine,ui	neighbours
+426fbc	4272d0	CosmosLib/pspmovie_sound.cc	engine,movie	neighbours
+4272d0	4274a0	CosmosLib/pspmovie_sound.cc	engine,ui	neighbours
+4274a0	42752c	CosmosLib/pspmovie_sound.cc	engine,movie	neighbours
+42752c	427c80	CosmosLib/pspmovie_sound.cc	engine,ui	neighbours
+427c80	427d00	CosmosLib/pspmovie_sound.cc	engine,movie	neighbours
+427d00	42c820	CosmosLib/unnamed/cSingleton_cProjTexMan	engine,graphics	class name
+42c820	44b198	CosmosLib/ska.cc	animation,engine	file name
+44b198	44e120	CosmosLib/unnamed/object_269	animation,engine	position
+44e120	45372c	CosmosLib/skeleton.cc	animation,engine	file name
+45372c	4564b4	CosmosLib/SkinModel.cc	engine,graphics	file name
+4564b4	4566fc	CosmosLib/skmGobj.cc	engine,graphics	neighbours
+4566fc	457138	CosmosLib/skmGobj.cc	engine,graphics	file name
+457138	45794c	CosmosLib/skmGobj.cc~skybox.cc	engine,graphics	neighbours
+45794c	458a68	CosmosLib/skybox.cc	engine,graphics	file name
+458a68	459044	CosmosLib/skybox.cc~specfx.cc	engine,graphics	neighbours
+459044	4591e0	CosmosLib/skybox.cc~specfx.cc	engine,unclassified	neighbours
+4591e0	4591e8	CosmosLib/skybox.cc~specfx.cc	actors,engine	neighbours
+4591e8	4593a0	CosmosLib/skybox.cc~specfx.cc	engine,unclassified	neighbours
+4593a0	459564	CosmosLib/skybox.cc~specfx.cc	actors,engine	neighbours
+459564	45a18c	CosmosLib/skybox.cc~specfx.cc	engine,unclassified	neighbours
+45a18c	45a344	CosmosLib/skybox.cc~specfx.cc	actors,engine	neighbours
+45a344	45a42c	CosmosLib/skybox.cc~specfx.cc	engine,unclassified	neighbours
+45a42c	45ab24	CosmosLib/skybox.cc~specfx.cc	actors,engine	neighbours
+45ab24	45abf0	CosmosLib/skybox.cc~specfx.cc	engine,unclassified	neighbours
+45abf0	45ba4c	CosmosLib/skybox.cc~specfx.cc	actors,engine	neighbours
+45ba4c	45c03c	CosmosLib/skybox.cc~specfx.cc	engine,unclassified	neighbours
+45c03c	45c734	CosmosLib/specfx.cc	engine,unclassified	file name
+45c734	45cc0c	CosmosLib/specfx.cc~string.cc	engine,unclassified	neighbours
+45cc0c	45cea0	CosmosLib/specfx.cc~string.cc	animation,engine	neighbours
+45cea0	45cf44	CosmosLib/specfx.cc~string.cc	engine,unclassified	neighbours
+45cf44	45d01c	CosmosLib/specfx.cc~string.cc	animation,engine	neighbours
+45d01c	45d18c	CosmosLib/specfx.cc~string.cc	engine,unclassified	neighbours
+45d18c	45d440	CosmosLib/specfx.cc~string.cc	engine,system	neighbours
+45d440	45d840	CosmosLib/specfx.cc~string.cc	engine,unclassified	neighbours
+45d840	45dcec	CosmosLib/string.cc	engine,system	file name
+45dcec	45e9ec	CosmosLib/string.cc~system.cc	engine,system	neighbours
+45e9ec	45ea60	CosmosLib/system.cc	engine,system	file name
+45ea60	45ec5c	CosmosLib/system.cc	engine,system	neighbours
+45ec5c	45ed14	CosmosLib/TexHalPSP.cc	engine,graphics	neighbours
+45ed14	45f3b8	CosmosLib/TexHalPSP.cc	engine,graphics	file name
+45f3b8	45ffd8	CosmosLib/TexHalPSP.cc~texman.cc	engine,graphics	neighbours
+45ffd8	461e34	CosmosLib/texman.cc	engine,graphics	file name
+461e34	463f00	CosmosLib/texman.cc	engine,graphics	neighbours
+463f00	4648f8	CosmosLib/texture.cc	engine,graphics	file name
+4648f8	464e50	CosmosLib/UiFrame.cc	engine,unclassified	neighbours
+464e50	46502c	CosmosLib/UiFrame.cc	engine,unclassified	file name
+46502c	465be0	CosmosLib/UiFrame.cc~UiFrameMan.cc	engine,unclassified	neighbours
+465be0	465f3c	CosmosLib/UiFrameMan.cc	engine,unclassified	file name
+465f3c	4669d8	CosmosLib/UiFrameMan.cc~updateScheduler.cc	engine,unclassified	neighbours
+4669d8	466f78	CosmosLib/updateScheduler.cc	engine,system	file name
+466f78	467518	CosmosLib/updateScheduler.cc	engine,system	neighbours
+467518	468c58	CosmosLib/volatileMemMan.cc	engine,system	file name
+468c58	469a18	CosmosLib/WeatherFX.cc	engine,graphics	file name
+469a18	469c38	CosmosLib/xform.cc	engine,system	neighbours
+469c38	46aafc	CosmosLib/xform.cc	engine,system	file name
+46aafc	46b5a4	CosmosLib/xform.cc~XHalPSP.cc	engine,unclassified	neighbours
+46b5a4	46ba84	CosmosLib/XHalPSP.cc	engine,graphics	file name
+46ba84	46e8a8	CosmosLib/XHalPSP.cc	engine,graphics	neighbours
+46e8a8	472180	CosmosLib/xlib.cc	engine,system	file name
+472180	472a24	CosmosLib/XModel.cc	engine,graphics	file name
+472a24	473af4	CosmosLib/XModel.cc~crypt.cc	engine,unclassified	neighbours
+473af4	473c3c	CosmosLib/crypt.cc	engine,online_play	file name
+473c3c	474e18	CosmosLib/crypt.cc~unicode.cc	engine,unclassified	neighbours
+474e18	475378	CosmosLib/unicode.cc	engine,ui	file name
+475378	475748	CosmosLib/unicode.cc~zlib.cc	engine,unclassified	neighbours
+475748	4757a8	CosmosLib/zlib.cc	engine,system	file name
+4757a8	476cd0	CosmosLib/zlib.cc~animtexman.cc	engine,unclassified	neighbours
+476cd0	476dac	CosmosLib/zlib.cc~animtexman.cc	animation,engine	neighbours
+476dac	476f70	CosmosLib/zlib.cc~animtexman.cc	engine,unclassified	neighbours
+476f70	476fa4	CosmosLib/zlib.cc~animtexman.cc	animation,engine	neighbours
+476fa4	477078	CosmosLib/zlib.cc~animtexman.cc	engine,unclassified	neighbours
+477078	4770f4	CosmosLib/animtexman.cc	animation,engine	file name
+4770f4	4775c0	CosmosLib/animtexman.cc~BloodModelPSP.cc	engine,unclassified	neighbours
+4775c0	47765c	CosmosLib/animtexman.cc~BloodModelPSP.cc	actors,engine	neighbours
+47765c	478e04	CosmosLib/BloodModelPSP.cc	actors,engine	file name
+478e04	479d20	CosmosLib/BloodModelPSP.cc	actors,engine	neighbours
+479d20	47b470	CosmosLib/unnamed/cCollisionOctree	engine,physics	class name
+47b470	47b994	CosmosLib/unnamed/cCurrent	engine,physics	class name
+47b994	47c9e8	CosmosLib/currentSphere.cc	engine,physics	file name
+47c9e8	47cb10	CosmosLib/Filter.cc	engine,graphics	neighbours
+47cb10	47ce18	CosmosLib/Filter.cc	engine,graphics	file name
+47ce18	47e4e4	CosmosLib/Filter.cc~geometricContextDetection.cc	engine,unclassified	neighbours
+47e4e4	47eb5c	CosmosLib/Filter.cc~geometricContextDetection.cc	engine,graphics	neighbours
+47eb5c	480ce4	CosmosLib/Filter.cc~geometricContextDetection.cc	engine,unclassified	neighbours
+480ce4	480e04	CosmosLib/Filter.cc~geometricContextDetection.cc	engine,physics	neighbours
+480e04	4826b4	CosmosLib/Filter.cc~geometricContextDetection.cc	engine,unclassified	neighbours
+4826b4	482780	CosmosLib/Filter.cc~geometricContextDetection.cc	engine,online_play	neighbours
+482780	482a30	CosmosLib/Filter.cc~geometricContextDetection.cc	engine,unclassified	neighbours
+482a30	482af0	CosmosLib/geometricContextDetection.cc	actors,engine	file name
+482af0	482e64	CosmosLib/geometricContextDetection.cc	actors,engine	neighbours
+482e64	499db4	CosmosLib/Hgz.cc	engine,graphics	file name
+499db4	49b088	CosmosLib/unnamed/object_286	engine,unclassified	position
+49b088	49d7a0	CosmosLib/Man_PSP.cc	actors,engine	file name
+49d7a0	49d808	CosmosLib/particle.cc	engine,online_play	neighbours
+49d808	49d858	CosmosLib/particle.cc	engine,graphics	neighbours
+49d858	49d9d0	CosmosLib/particle.cc	engine,online_play	neighbours
+49d9d0	49db68	CosmosLib/particle.cc	engine,graphics	neighbours
+49db68	49db74	CosmosLib/particle.cc	engine,online_play	neighbours
+49db74	49dccc	CosmosLib/particle.cc	engine,graphics	neighbours
+49dccc	49e234	CosmosLib/particle.cc	engine,online_play	neighbours
+49e234	49ed44	CosmosLib/particle.cc	engine,graphics	neighbours
+49ed44	49ed50	CosmosLib/particle.cc	engine,online_play	neighbours
+49ed50	49ef00	CosmosLib/particle.cc	engine,graphics	neighbours
+49ef00	49f0c0	CosmosLib/particle.cc	engine,online_play	neighbours
+49f0c0	49f4fc	CosmosLib/particle.cc	engine,graphics	neighbours
+49f4fc	4a6848	CosmosLib/particle.cc	engine,graphics	file name
+4a6848	4a7034	CosmosLib/particle.cc~pspmovie_avsync.cc	engine,graphics	neighbours
+4a7034	4a7ce4	CosmosLib/particle.cc~pspmovie_avsync.cc	engine,unclassified	neighbours
+4a7ce4	4a7df8	CosmosLib/pspmovie_avsync.cc	engine,movie	file name
+4a7df8	4a9168	CosmosLib/pspmovie_avsync.cc~current.cc	engine,unclassified	neighbours
+4a9168	4a9178	CosmosLib/pspmovie_avsync.cc~current.cc	engine,physics	neighbours
+4a9178	4a9204	CosmosLib/pspmovie_avsync.cc~current.cc	engine,unclassified	neighbours
+4a9204	4a921c	CosmosLib/pspmovie_avsync.cc~current.cc	engine,physics	neighbours
+4a921c	4a94c4	CosmosLib/pspmovie_avsync.cc~current.cc	engine,unclassified	neighbours
+4a94c4	4a95cc	CosmosLib/pspmovie_avsync.cc~current.cc	engine,physics	neighbours
+4a95cc	4a9704	CosmosLib/pspmovie_avsync.cc~current.cc	engine,unclassified	neighbours
+4a9704	4a9bcc	CosmosLib/pspmovie_avsync.cc~current.cc	engine,physics	neighbours
+4a9bcc	4a9c28	CosmosLib/current.cc	engine,physics	file name
+4a9c28	4aa3bc	CosmosLib/current.cc	engine,physics	neighbours
+4aa3bc	4aa648	Unknown/unnamed/std.bad_alloc	system,unclassified	class name
+4aa648	4d76b4	SFOLobby/Lobby_DataCache.cc	lobby,online_play	file name
+4d76b4	4da318	SFOLobby/Lobby_Event.cc	lobby,online_play	file name
+4da318	4dc280	SFOLobby/Lobby_Event.cc~Lobby_EventBuddy.cc	lobby,online_play	neighbours
+4dc280	4ddb7c	SFOLobby/Lobby_EventBuddy.cc	lobby,online_play	file name
+4ddb7c	4dff8c	SFOLobby/Lobby_EventBuddy.cc~Lobby_EventCell.cc	lobby,online_play	neighbours
+4dff8c	4e4064	SFOLobby/Lobby_EventCell.cc	lobby,online_play	file name
+4e4064	4e5fe8	SFOLobby/Lobby_EventCell.cc~Lobby_EventChat.cc	lobby,online_play	neighbours
+4e5fe8	4e7f84	SFOLobby/Lobby_EventChat.cc	lobby,online_play	file name
+4e7f84	4ea430	SFOLobby/Lobby_EventChat.cc~Lobby_EventConnect.cc	lobby,online_play	neighbours
+4ea430	4ec6a4	SFOLobby/Lobby_EventConnect.cc	lobby,online_play	file name
+4ec6a4	4ec6b4	SFOLobby/Lobby_EventConnect.cc	lobby,online_play	neighbours
+4ec6b4	4ee7c0	SFOLobby/Lobby_EventFileServices.cc	lobby,online_play	neighbours
+4ee7c0	4eee8c	SFOLobby/Lobby_EventFileServices.cc	lobby,online_play	file name
+4eee8c	4f1214	SFOLobby/Lobby_EventFileServices.cc~Lobby_EventGame.cc	lobby,online_play	neighbours
+4f1214	4f3854	SFOLobby/Lobby_EventGame.cc	lobby,online_play	file name
+4f3854	4f3874	SFOLobby/Lobby_EventGame.cc	lobby,online_play	neighbours
+4f3874	4f5898	SFOLobby/Lobby_EventIgnore.cc	lobby,online_play	neighbours
+4f5898	4f6578	SFOLobby/Lobby_EventIgnore.cc	lobby,online_play	file name
+4f6578	4f8514	SFOLobby/Lobby_EventIgnore.cc~Lobby_EventMisc.cc	lobby,online_play	neighbours
+4f8514	4f8718	SFOLobby/Lobby_EventMisc.cc	lobby,online_play	file name
+4f8718	4f88b4	SFOLobby/Lobby_EventMisc.cc~Lobby_Interface.cc	lobby,online_play	neighbours
+4f88b4	4f91d8	SFOLobby/Lobby_Interface.cc	lobby,online_play	file name
+4f91d8	4f92f8	SFOLobby/Lobby_Interface.cc~Lobby_Main.cc	lobby,online_play	neighbours
+4f92f8	4faac4	SFOLobby/Lobby_Main.cc	lobby,online_play	file name
+4faac4	5018bc	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+5018bc	501cac	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+501cac	501cc8	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+501cc8	50232c	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+50232c	502350	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+502350	502878	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+502878	502898	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+502898	502e4c	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+502e4c	502e94	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+502e94	5042d8	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+5042d8	504344	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+504344	504548	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+504548	504560	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+504560	504794	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+504794	5047a4	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+5047a4	5047cc	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+5047cc	5047f8	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+5047f8	504bac	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+504bac	504bf8	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+504bf8	504cc0	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+504cc0	504d18	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+504d18	5086c8	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+5086c8	5086e8	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+5086e8	5097d8	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+5097d8	5097e0	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+5097e0	509ad8	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+509ad8	509b1c	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+509b1c	509f14	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+509f14	509f38	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+509f38	509fac	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+509fac	50a028	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+50a028	50a12c	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+50a12c	50a154	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+50a154	50a5c8	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+50a5c8	50a604	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+50a604	50a700	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+50a700	50a710	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+50a710	50ac00	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+50ac00	50ae80	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+50ae80	50c1f4	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+50c1f4	50c200	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+50c200	50c29c	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+50c29c	50c32c	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+50c32c	50c3f8	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+50c3f8	50c428	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+50c428	50ccc4	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+50ccc4	50cd14	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+50cd14	50d804	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+50d804	50d810	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+50d810	50da7c	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+50da7c	50db34	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+50db34	50dc30	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+50dc30	50dc60	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+50dc60	50dd8c	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+50dd8c	50de60	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+50de60	50dfcc	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+50dfcc	50e000	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+50e000	50e5ac	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+50e5ac	50e5f0	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+50e5f0	50e614	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+50e614	50e630	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+50e630	50e654	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+50e654	50e678	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+50e678	50e6ac	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+50e6ac	50e6d0	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+50e6d0	50e704	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+50e704	50e73c	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+50e73c	50e798	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+50e798	50e7d0	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+50e7d0	50e8e8	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+50e8e8	50e90c	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+50e90c	50e940	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+50e940	50e978	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+50e978	50e9d4	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+50e9d4	50ea80	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+50ea80	50ec84	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+50ec84	50edfc	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+50ee00	50fbb0	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+50fbb0	50fbd0	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+50fbd0	50fbf4	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+50fbf4	50fc10	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+50fc10	510458	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+510458	510474	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+510474	510a3c	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+510a3c	510a58	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+510a58	510ab0	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+510ab0	510b04	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+510b04	510bc0	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+510bc0	510cfc	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+510cfc	510e24	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+510e24	510e48	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+510e48	510f10	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+510f10	510f2c	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+510f2c	511128	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+511128	511144	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+511144	51118c	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+51118c	5111f4	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+5111f4	5113f8	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+5113f8	511450	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+511450	5114ec	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+5114ec	5114fc	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+5114fc	512034	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+512034	51206c	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+51206c	5123ac	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+5123ac	5123ec	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+5123ec	512708	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+512708	512728	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+512728	512808	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+512808	512824	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+512824	512998	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+512998	5129d0	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+5129d0	512a14	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+512a14	512a30	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+512a30	512c48	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+512c48	512c64	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+512c64	512d60	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+512d60	512d7c	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+512d7c	512f10	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+512f10	512ff4	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+512ff4	513150	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+513150	51315c	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+51315c	513240	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+513240	51325c	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+51325c	5132a8	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+5132a8	5132c8	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+5132c8	513368	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+513368	513384	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+513384	51341c	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+51341c	5134fc	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+5134fc	513528	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+513528	51358c	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+51358c	513678	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+513678	513898	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+513898	513988	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+513988	5139c0	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+5139c0	5139f8	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+5139f8	513a44	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+513a44	513b58	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+513b58	513b64	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+513b64	514bb4	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+514bb4	514bf0	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+514bf0	515908	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+515908	5159d4	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+5159d4	515b5c	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+515b5c	515b78	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+515b78	516dd8	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+516dd8	516de0	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+516de0	51710c	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+51710c	517114	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+517114	517198	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+5171a0	517458	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+517460	517da0	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+517da0	519680	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+519680	5196dc	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+5196dc	519714	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+519714	519a74	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+519a74	519ab0	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+519ab0	51a450	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+51a450	51a48c	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+51a48c	51a6dc	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+51a6e0	51b2fc	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+51b300	51b330	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+51b330	51b3b8	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+51b3b8	51b4a0	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+51b4a0	51b738	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+51b740	51b910	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+51b910	51b920	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+51b920	51b9dc	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+51b9dc	51bae0	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+51bae0	51c974	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+51c974	51d234	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+51d234	51ea94	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+51ea94	51eac0	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+51eac0	51eda0	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+51eda0	51edc4	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+51edc4	51ef1c	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+51ef1c	51ef3c	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+51ef3c	51f9fc	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+51f9fc	51fa3c	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+51fa3c	51fa78	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+51fa78	51fa98	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+51fa98	51fe80	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+51fe80	51ff74	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+51ff74	52011c	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+52011c	520160	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+520160	520284	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+520284	52032c	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+52032c	520658	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+520658	520690	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+520690	521b1c	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+521b1c	521b7c	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+521b7c	5223e0	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+5223e0	5223e8	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+5223e8	522450	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+522450	522474	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+522474	5229e4	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+5229e4	522a18	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+522a18	5231f0	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+5231f0	523230	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+523230	523298	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+523298	5232a8	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+5232a8	523524	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+523524	523610	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+523610	52374c	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+52374c	5237f8	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+5237f8	523e28	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+523e28	523e5c	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+523e5c	524170	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+524170	5241b0	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+5241b0	5243d0	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+5243d0	5243d8	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+5243d8	5268dc	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+5268dc	5268f8	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+5268f8	526c54	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+526c54	526c70	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+526c70	526cbc	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+526cbc	526d34	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+526d34	526f30	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+526f30	526f84	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+526f84	52710c	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+52710c	527158	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+527158	527434	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+527434	527464	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+527464	5278a0	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+5278a0	5278ec	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+5278ec	52835c	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+52835c	52836c	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+52836c	528c58	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+528c58	528ccc	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+528ccc	5295c4	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+5295c4	52966c	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+52966c	529754	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+529754	5297a8	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+5297a8	52989c	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+52989c	529900	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+529900	529b84	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+529b84	529ba0	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+529ba0	52b628	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+52b628	52b630	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+52b630	52be5c	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+52be5c	52be64	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+52be64	52c094	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+52c094	52c09c	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+52c09c	52c124	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+52c124	52c12c	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+52c12c	52c3a4	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+52c3a4	52c3ac	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+52c3ac	52c4fc	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+52c4fc	52c504	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+52c504	52c53c	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+52c53c	52c544	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+52c544	52c5b4	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+52c5b4	52c5bc	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+52c5bc	52d2bc	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+52d2bc	52d2c4	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+52d2c4	52d7b4	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+52d7b4	52d7bc	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+52d7bc	52ec14	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+52ec14	52ec34	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+52ec34	52f520	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+52f520	52f540	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+52f540	5308f0	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+5308f0	530910	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+530910	530acc	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+530acc	530aec	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+530aec	530b80	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+530b80	530ba0	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+530ba0	531ea8	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+531ea8	531ec8	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+531ec8	536258	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+536258	536410	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+536410	53645c	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+53645c	5364d0	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+5364d0	5392a0	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+5392a0	5392e4	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+5392e4	539734	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+539734	539764	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+539764	5397bc	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+5397bc	5398b8	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+5398b8	53a8f8	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+53a8f8	53a900	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+53a900	53acc8	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+53acc8	53ace4	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+53ace4	53ccd8	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+53ccd8	53cd78	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+53cd78	53d938	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+53d938	53d990	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+53d990	53db08	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+53db08	53dbac	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+53dbac	53dfa8	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+53dfa8	53dfb0	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+53dfb0	53e9f4	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+53e9f4	53ea00	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+53ea00	53f418	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+53f418	53f420	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+53f420	53f478	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+53f478	53f480	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+53f480	53f5c8	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+53f5c8	53f5e8	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+53f5e8	53fbc4	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+53fbc4	53fbd8	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+53fbd8	53fcec	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+53fcec	53fd08	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+53fd08	542dd4	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+542dd4	542dec	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+542dec	543348	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+543348	543690	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+543690	5444c8	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+5444c8	5444ec	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+5444ec	546898	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+546898	546930	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+546930	5469bc	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+5469bc	546a00	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+546a00	546acc	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+546acc	546aec	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+546aec	546cc8	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+546cc8	546f04	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+546f04	547944	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+547944	547968	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+547968	547e60	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+547e60	547e6c	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+547e6c	547f44	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+547f44	547fc8	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+547fc8	548144	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+548144	5481d8	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+5481d8	54a798	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+54a798	54a7cc	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+54a7cc	54ae70	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+54ae70	54aea0	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+54aea0	54b240	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+54b240	54b294	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+54b294	54c4b4	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+54c4b4	54c4e8	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+54c4e8	54c6c8	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+54c6c8	54c6d0	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+54c6d0	54c734	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+54c734	54c830	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+54c830	54c974	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+54c974	54c9c8	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+54c9c8	54d47c	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+54d47c	54d494	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+54d494	54d4b8	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+54d4b8	54d4d4	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+54d4d4	54dca8	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+54dca8	54df38	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+54df38	54e0f0	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+54e0f0	54e138	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+54e138	550038	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+550038	550048	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+550048	551800	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+551800	55186c	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+55186c	551b44	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+551b44	551b5c	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+551b5c	5521e8	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+5521e8	552218	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+552218	552270	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+552270	552280	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+552280	552fa0	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+552fa0	552fb8	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+552fb8	55353c	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+55353c	55358c	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+55358c	553850	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+553850	5538d4	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+5538d4	553fe0	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+553fe0	554000	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+554000	554060	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+554060	554140	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+554140	554214	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+554214	554300	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+554300	5544a8	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+5544a8	5544f4	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+5544f4	557bbc	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+557bbc	557be8	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+557be8	55a058	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+55a058	55a30c	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+55a30c	55b538	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+55b538	55b550	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+55b550	55d098	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+55d098	55d0bc	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+55d0bc	55d2a8	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+55d2a8	55d350	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+55d350	55e1c4	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+55e1c4	55e1ec	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+55e1ec	55f17c	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+55f17c	55f1f0	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+55f1f0	55f25c	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+55f25c	55f264	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+55f264	55fb24	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+55fb24	55fb2c	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+55fb2c	55ffdc	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+55ffdc	560038	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+560038	561b44	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+561b44	561b5c	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+561b5c	5643f8	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+5643f8	564408	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+564408	5645b0	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+5645b0	5645b8	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+5645b8	5647e4	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+5647e4	564808	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+564808	565904	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+565904	565954	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+565954	5685c8	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+5685c8	5685d0	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+5685d0	568930	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+568930	568940	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+568940	5689f0	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+5689f0	568a20	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+568a20	568a6c	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+568a6c	568a90	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+568a90	568b00	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+568b00	568b38	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+568b38	569294	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+569294	569394	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+569394	569710	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+569710	569728	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+569728	56b0ec	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+56b0ec	56b108	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+56b108	56c1a8	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+56c1a8	56c1c8	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+56c1c8	56d60c	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+56d60c	56d754	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+56d754	56d7ec	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+56d7ec	56d800	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+56d800	56dfa4	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+56dfa4	56dfac	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+56dfac	56f920	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+56f920	56f93c	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+56f93c	56fd14	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+56fd14	56fd2c	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+56fd2c	56fe9c	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+56fe9c	56fec0	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+56fec0	570794	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+570794	5707a0	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+5707a0	57097c	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+57097c	5709b8	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+5709b8	570d28	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+570d28	570e48	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+570e48	570eb8	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+570eb8	570edc	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+570edc	570f14	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+570f14	571010	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+571010	571044	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+571044	57108c	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+57108c	5710cc	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+5710cc	571144	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+571144	571174	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+571174	5711a8	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+5711a8	571710	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+571710	571770	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+571770	571f60	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+571f60	571f74	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+571f74	5726fc	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+5726fc	572704	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+572704	57389c	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+57389c	573908	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+573908	573a64	Libraries/Lobby_Main.cc~SVBase.cpp	middleware,system_libs	neighbours
+573a64	575b3c	Unknown/Lobby_Main.cc~SVBase.cpp	online_play,unclassified	neighbours
+575b3c	575cac	Network/SVBase.cpp	middleware,online_libs,online_play	file name
+575cac	576824	Network/SVBase.cpp~URISchemeMgr.cpp	middleware,online_libs,online_play	neighbours
+576824	577484	Network/URISchemeMgr.cpp	middleware,online_libs,online_play	file name
+577484	577880	Network/URISchemeMgr.cpp~CCookie.cpp	middleware,online_libs,online_play	neighbours
+577880	5780ac	Network/CCookie.cpp	middleware,online_libs,online_play	file name
+5780ac	578894	Network/CCookie.cpp~CQueryParams.cpp	middleware,online_libs,online_play	neighbours
+578894	578b68	Network/CQueryParams.cpp	middleware,online_libs,online_play	file name
+578b68	57903c	Network/CQueryParams.cpp~HttpUtils.cpp	middleware,online_libs,online_play	neighbours
+57903c	5792e0	Network/HttpUtils.cpp	middleware,online_libs,online_play	file name
+5792e0	5795c8	Network/HttpUtils.cpp~CPage.cpp	middleware,online_libs,online_play	neighbours
+5795c8	57ba28	Network/CPage.cpp	middleware,online_libs,online_play	file name
+57ba28	57d57c	Network/CPage.cpp	middleware,online_libs,online_play	neighbours
+57d57c	57dddc	Network/SVBrowser.cpp	middleware,online_libs,online_play	neighbours
+57dddc	57fc30	Network/SVBrowser.cpp	middleware,online_libs,online_play	file name
+57fc30	580c00	Network/SVBrowser.cpp~SVTagModuleList.cpp	middleware,online_libs,online_play	neighbours
+580c00	580c48	Network/SVTagModuleList.cpp	middleware,online_libs,online_play	file name
+580c48	580d80	Network/SVTagModuleList.cpp~TagLinkData.cpp	middleware,online_libs,online_play	neighbours
+580d80	580dd4	Network/TagLinkData.cpp	middleware,online_libs,online_play	file name
+580dd4	5824c4	Network/TagLinkData.cpp~SVTag.cpp	middleware,online_libs,online_play	neighbours
+5824c4	582c34	Network/SVTag.cpp	middleware,online_libs,online_play	file name
+582c34	584450	Network/SVTag.cpp~ButtonTagModule.cpp	middleware,online_libs,online_play	neighbours
+584450	584498	Network/ButtonTagModule.cpp	middleware,online_libs,online_play	file name
+584498	584688	Network/ButtonTagModule.cpp~LineTagModule.cpp	middleware,online_libs,online_play	neighbours
+584688	5846d0	Network/LineTagModule.cpp	middleware,online_libs,online_play	file name
+5846d0	5848b8	Network/LineTagModule.cpp~SetVariableTagModule.cpp	middleware,online_libs,online_play	neighbours
+5848b8	584900	Network/SetVariableTagModule.cpp	middleware,online_libs,online_play	file name
+584900	584ae8	Network/SetVariableTagModule.cpp~RectangleTagModule.cpp	middleware,online_libs,online_play	neighbours
+584ae8	584b30	Network/RectangleTagModule.cpp	middleware,online_libs,online_play	file name
+584b30	584ee0	Network/RectangleTagModule.cpp~QuickLinkTagModule.cpp	middleware,online_libs,online_play	neighbours
+584ee0	584f28	Network/QuickLinkTagModule.cpp	middleware,online_libs,online_play	file name
+584f28	585110	Network/QuickLinkTagModule.cpp~SelectTagModule.cpp	middleware,online_libs,online_play	neighbours
+585110	585158	Network/SelectTagModule.cpp	middleware,online_libs,online_play	file name
+585158	585350	Network/SelectTagModule.cpp~ImageTagModule.cpp	middleware,online_libs,online_play	neighbours
+585350	585398	Network/ImageTagModule.cpp	middleware,online_libs,online_play	file name
+585398	585f94	Network/ImageTagModule.cpp~StaticImageTagModule.cpp	middleware,online_libs,online_play	neighbours
+585f94	585fdc	Network/StaticImageTagModule.cpp	middleware,online_libs,online_play	file name
+585fdc	5865ac	Network/StaticImageTagModule.cpp~StaticImageTag.cpp	middleware,online_libs,online_play	neighbours
+5865ac	586624	Network/StaticImageTag.cpp	middleware,online_libs,online_play	file name
+586624	58673c	Network/StaticImageTag.cpp~TextAreaTagModule.cpp	middleware,online_libs,online_play	neighbours
+58673c	586784	Network/TextAreaTagModule.cpp	middleware,online_libs,online_play	file name
+586784	58697c	Network/TextAreaTagModule.cpp~TextInputTagModule.cpp	middleware,online_libs,online_play	neighbours
+58697c	5869c4	Network/TextInputTagModule.cpp	middleware,online_libs,online_play	file name
+5869c4	587268	Network/TextInputTagModule.cpp~PasswordInputTagModule.cpp	middleware,online_libs,online_play	neighbours
+587268	5872b0	Network/PasswordInputTagModule.cpp	middleware,online_libs,online_play	file name
+5872b0	5874fc	Network/PasswordInputTagModule.cpp~RadioInputTagModule.cpp	middleware,online_libs,online_play	neighbours
+5874fc	587544	Network/RadioInputTagModule.cpp	middleware,online_libs,online_play	file name
+587544	587790	Network/RadioInputTagModule.cpp~CheckboxInputTagModule.cpp	middleware,online_libs,online_play	neighbours
+587790	5877d8	Network/CheckboxInputTagModule.cpp	middleware,online_libs,online_play	file name
+5877d8	587a24	Network/CheckboxInputTagModule.cpp~FormTagModule.cpp	middleware,online_libs,online_play	neighbours
+587a24	587a6c	Network/FormTagModule.cpp	middleware,online_libs,online_play	file name
+587a6c	587d80	Network/FormTagModule.cpp~SubmitInputTagModule.cpp	middleware,online_libs,online_play	neighbours
+587d80	587dc8	Network/SubmitInputTagModule.cpp	middleware,online_libs,online_play	file name
+587dc8	588014	Network/SubmitInputTagModule.cpp~LogoutTagModule.cpp	middleware,online_libs,online_play	neighbours
+588014	58805c	Network/LogoutTagModule.cpp	middleware,online_libs,online_play	file name
+58805c	588dcc	Network/LogoutTagModule.cpp~GridTag.cpp	middleware,online_libs,online_play	neighbours
+588dcc	589df4	Network/GridTag.cpp	middleware,online_libs,online_play	file name
+589df4	58bbc0	Network/GridTag.cpp~GridTagModule.cpp	middleware,online_libs,online_play	neighbours
+58bbc0	58bc08	Network/GridTagModule.cpp	middleware,online_libs,online_play	file name
+58bc08	58bdf0	Network/GridTagModule.cpp~URLListTagModule.cpp	middleware,online_libs,online_play	neighbours
+58bdf0	58be38	Network/URLListTagModule.cpp	middleware,online_libs,online_play	file name
+58be38	58c1cc	Network/URLListTagModule.cpp~GroupTagModule.cpp	middleware,online_libs,online_play	neighbours
+58c1cc	58c214	Network/GroupTagModule.cpp	middleware,online_libs,online_play	file name
+58c214	58c4e8	Network/GroupTagModule.cpp~PopupTagModule.cpp	middleware,online_libs,online_play	neighbours
+58c4e8	58c530	Network/PopupTagModule.cpp	middleware,online_libs,online_play	file name
+58c530	58c718	Network/PopupTagModule.cpp~HiddenInputTagModule.cpp	middleware,online_libs,online_play	neighbours
+58c718	58c760	Network/HiddenInputTagModule.cpp	middleware,online_libs,online_play	file name
+58c760	58ca10	Network/HiddenInputTagModule.cpp	middleware,online_libs,online_play	neighbours
+58ca10	58cae0	Network/RedirectTagModule.cpp	middleware,online_libs,online_play	neighbours
+58cae0	58cb28	Network/RedirectTagModule.cpp	middleware,online_libs,online_play	file name
+58cb28	58ccc4	Network/RedirectTagModule.cpp~SVURIStore.cpp	middleware,online_libs,online_play	neighbours
+58ccc4	58cee8	Network/SVURIStore.cpp	middleware,online_libs,online_play	file name
+58cee8	58d858	Network/SVURIStore.cpp~DataTagModule.cpp	middleware,online_libs,online_play	neighbours
+58d858	58dda0	Network/DataTagModule.cpp	middleware,online_libs,online_play	file name
+58dda0	58e01c	Network/DataTagModule.cpp~CPluginBase.cpp	middleware,online_libs,online_play	neighbours
+58e01c	58e0bc	Network/CPluginBase.cpp	middleware,online_libs,online_play	file name
+58e0bc	58e99c	Network/CPluginBase.cpp~ListBoxTagModule.cpp	middleware,online_libs,online_play	neighbours
+58e99c	58e9e4	Network/ListBoxTagModule.cpp	middleware,online_libs,online_play	file name
+58e9e4	58ebcc	Network/ListBoxTagModule.cpp~PageIDTagModule.cpp	middleware,online_libs,online_play	neighbours
+58ebcc	58ec14	Network/PageIDTagModule.cpp	middleware,online_libs,online_play	file name
+58ec14	58efcc	Network/PageIDTagModule.cpp~DownloadBinaryQueue.cpp	middleware,online_libs,online_play	neighbours
+58efcc	58f3a4	Network/DownloadBinaryQueue.cpp	middleware,online_libs,online_play	file name
+58f3a4	58f56c	Network/DownloadBinaryQueue.cpp~LoginTagModule.cpp	middleware,online_libs,online_play	neighbours
+58f56c	58f5b4	Network/LoginTagModule.cpp	middleware,online_libs,online_play	file name
+58f5b4	58fa50	Network/LoginTagModule.cpp~TicketUpdateModule.cpp	middleware,online_libs,online_play	neighbours
+58fa50	58fa98	Network/TicketUpdateModule.cpp	middleware,online_libs,online_play	file name
+58fa98	59075c	Network/TicketUpdateModule.cpp~SVDownloadManager.cpp	middleware,online_libs,online_play	neighbours
+59075c	590b10	Network/SVDownloadManager.cpp	middleware,online_libs,online_play	file name
+590b10	591a64	Network/SVDownloadManager.cpp~SVFileDownloadQueue.cpp	middleware,online_libs,online_play	neighbours
+591a64	591aac	Network/SVFileDownloadQueue.cpp	middleware,online_libs,online_play	file name
+591aac	591f2c	Network/SVFileDownloadQueue.cpp~CreateGameTagModule.cpp	middleware,online_libs,online_play	neighbours
+591f2c	592c40	Network/CreateGameTagModule.cpp	middleware,online_libs,online_play	file name
+592c40	593214	Network/CreateGameTagModule.cpp~GenericListBoxTagModule.cpp	middleware,online_libs,online_play	neighbours
+593214	59325c	Network/GenericListBoxTagModule.cpp	middleware,online_libs,online_play	file name
+59325c	59344c	Network/GenericListBoxTagModule.cpp~TickerTagModule.cpp	middleware,online_libs,online_play	neighbours
+59344c	593494	Network/TickerTagModule.cpp	middleware,online_libs,online_play	file name
+593494	5939c8	Network/TickerTagModule.cpp~BrowserInitTagModule.cpp	middleware,online_libs,online_play	neighbours
+5939c8	593a10	Network/BrowserInitTagModule.cpp	middleware,online_libs,online_play	file name
+593a10	593c1c	Network/BrowserInitTagModule.cpp~PageRequestListener.cpp	middleware,online_libs,online_play	neighbours
+593c1c	594124	Network/PageRequestListener.cpp	middleware,online_libs,online_play	file name
+594124	594444	Network/PageRequestListener.cpp~FormDataPlugin.cpp	middleware,online_libs,online_play	neighbours
+594444	595a68	Network/FormDataPlugin.cpp	middleware,online_libs,online_play	file name
+595a68	596198	Network/FormDataPlugin.cpp	middleware,online_libs,online_play	neighbours
+596198	596268	Network/FormDataPluginTagModule.cpp	middleware,online_libs,online_play	neighbours
+596268	5962b0	Network/FormDataPluginTagModule.cpp	middleware,online_libs,online_play	file name
+5962b0	5964d4	Network/FormDataPluginTagModule.cpp~MultiScreenPluginTagModule.cpp	middleware,online_libs,online_play	neighbours
+5964d4	59651c	Network/MultiScreenPluginTagModule.cpp	middleware,online_libs,online_play	file name
+59651c	596994	Network/MultiScreenPluginTagModule.cpp~MultiScreenPlugin.cpp	middleware,online_libs,online_play	neighbours
+596994	5969dc	Network/MultiScreenPlugin.cpp	middleware,online_libs,online_play	file name
+5969dc	5981ec	Network/MultiScreenPlugin.cpp~ErrorResourceURIProvider.cpp	middleware,online_libs,online_play	neighbours
+5981ec	598234	Network/ErrorResourceURIProvider.cpp	middleware,online_libs,online_play	file name
+598234	5989b4	Network/ErrorResourceURIProvider.cpp~BuddyIgnoreListTagModule.cpp	middleware,online_libs,online_play	neighbours
+5989b4	5989fc	Network/BuddyIgnoreListTagModule.cpp	middleware,online_libs,online_play	file name
+5989fc	598bfc	Network/BuddyIgnoreListTagModule.cpp~ImageDownloadManager.cpp	middleware,online_libs,online_play	neighbours
+598bfc	599dcc	Network/ImageDownloadManager.cpp	middleware,online_libs,online_play	file name
+599dcc	599efc	Network/ImageDownloadManager.cpp~SVLinkedList.cpp	middleware,online_libs,online_play	neighbours
+599efc	59a250	Network/SVLinkedList.cpp	middleware,online_libs,online_play	file name
+59a250	59a360	Network/SVLinkedList.cpp~TextTagModule.cpp	middleware,online_libs,online_play	neighbours
+59a360	59a3a8	Network/TextTagModule.cpp	middleware,online_libs,online_play	file name
+59a3a8	59bc44	Network/TextTagModule.cpp~SelectTag.cpp	middleware,online_libs,online_play	neighbours
+59bc44	59bed8	Network/SelectTag.cpp	middleware,online_libs,online_play	file name
+59bed8	59d73c	Network/SelectTag.cpp~TextAreaTag.cpp	middleware,online_libs,online_play	neighbours
+59d73c	59daf0	Network/TextAreaTag.cpp	middleware,online_libs,online_play	file name
+59daf0	5a10dc	Network/TextAreaTag.cpp~FormTag.cpp	middleware,online_libs,online_play	neighbours
+5a10dc	5a1c5c	Network/FormTag.cpp	middleware,online_libs,online_play	file name
+5a1c5c	5a25e8	Network/FormTag.cpp~GroupTag.cpp	middleware,online_libs,online_play	neighbours
+5a25e8	5a2af8	Network/GroupTag.cpp	middleware,online_libs,online_play	file name
+5a2af8	5a34a8	Network/GroupTag.cpp~SVURIServerParams.cpp	middleware,online_libs,online_play	neighbours
+5a34a8	5a3580	Network/SVURIServerParams.cpp	middleware,online_libs,online_play	file name
+5a3580	5a4400	Network/SVURIServerParams.cpp~ListBoxTag.cpp	middleware,online_libs,online_play	neighbours
+5a4400	5a49c0	Network/ListBoxTag.cpp	middleware,online_libs,online_play	file name
+5a49c0	5a4da4	Network/ListBoxTag.cpp~GenericListBoxTag.cpp	middleware,online_libs,online_play	neighbours
+5a4da4	5a4ef4	Network/GenericListBoxTag.cpp	middleware,online_libs,online_play	file name
+5a4ef4	5a5b00	Network/GenericListBoxTag.cpp~TextTag.cpp	middleware,online_libs,online_play	neighbours
+5a5b00	5a5c7c	Network/TextTag.cpp	middleware,online_libs,online_play	file name
+5a5c7c	5a61dc	Network/TextTag.cpp~FinishScoreFormat.cpp	middleware,online_libs,online_play	neighbours
+5a61dc	5a623c	Network/FinishScoreFormat.cpp	middleware,online_libs,online_play	file name
+5a623c	5a6650	Network/FinishScoreFormat.cpp~SVOScorePost.cpp	middleware,online_libs,online_play	neighbours
+5a6650	5a6698	Network/SVOScorePost.cpp	middleware,online_libs,online_play	file name
+5a6698	5a673c	Network/SVOScorePost.cpp~SVOInGame.cpp	middleware,online_libs,online_play	neighbours
+5a673c	5a6980	Network/SVOInGame.cpp	middleware,online_libs,online_play	file name
+5a6980	5a6d08	Network/SVOInGame.cpp~CHttp.cpp	middleware,online_libs,online_play	neighbours
+5a6d08	5a8f0c	Network/CHttp.cpp	middleware,online_libs,online_play	file name
+5a8f0c	5a9590	Network/CHttp.cpp~RTCommSock.cpp	middleware,online_libs,online_play	neighbours
+5a9590	5a9ad0	Network/RTCommSock.cpp	middleware,online_libs,online_play	file name
+5a9ad0	5a9dc4	Network/RTCommSock.cpp~SSLSocket.cpp	middleware,online_libs,online_play	neighbours
+5a9dc4	5a9ea0	Network/SSLSocket.cpp	middleware,online_libs,online_play	file name
+5a9ea0	5aacb4	Network/SSLSocket.cpp~HostURIProvider.cpp	middleware,online_libs,online_play	neighbours
+5aacb4	5aacfc	Network/HostURIProvider.cpp	middleware,online_libs,online_play	file name
+5aacfc	5ab5f8	Network/HostURIProvider.cpp	middleware,online_libs,online_play	neighbours
+5ab5f8	5ba904	Network/SVChronograph.cpp	middleware,online_libs,online_play	file name
+5ba904	5bbb88	SFGame/unnamed/cSplinedMotion_cVector	animation,game	class name
+5bbb88	5bbd7c	SFGame/areaEffect.cc	game,weapons	neighbours
+5bbd7c	5bbfd8	SFGame/backpack.cc	game,weapons	file name
+5bbfd8	5bc034	SFGame/blastMgr.cc	game,weapons	file name
+5bc034	5bc158	SFGame/BonusSystemPvP.cc	game,mission	file name
+5bc158	5bc228	SFGame/bullet.cc	game,weapons	neighbours
+5bc228	5bc284	SFGame/bullet.cc	game,world	neighbours
+5bc284	5bc558	SFGame/callouts.cc	game,ui	file name
+5bc558	5bc66c	SFGame/Checkpoint.cc	game,mission	neighbours
+5bc66c	5bca34	SFGame/Darts.cc	game,weapons	file name
+5bca34	5bcd08	SFGame/decals.cc	game,graphics	file name
+5bcd08	5bcd44	SFGame/unnamed/cSingleton_cDialogBox	game,ui	class name
+5bcd44	5bce10	SFGame/DisplayLvlMap.cc	game,ui	file name
+5bce10	5bce6c	SFGame/DU_Container.cc	game,mission	file name
+5bce6c	5bd9a0	SFGame/Elevator.cc	game,world	file name
+5bd9a0	5bd9fc	SFGame/unnamed/cElevatorQueueMsg	game,world	class name
+5bd9fc	5bda58	SFGame/escalator.cc	game,world	file name
+5bda58	5bdab4	SFGame/unnamed/cFireEffectTriggerObj	game,graphics	class name
+5bdab4	5bdc6c	SFGame/flashlight.cc	game,weapons	file name
+5bdc6c	5bdcfc	SFGame/gadgetSelect.cc	game,ui	neighbours
+5bdcfc	5be3f4	SFGame/game.cc	game,system	file name
+5be3f4	5bf05c	SFGame/unnamed/cGameCamera	camera,game	class name
+5bf05c	5bf114	SFGame/unnamed/Gui.GuiFrontendCanvas	game,ui	class name
+5bf114	5bf48c	SFGame/unnamed/Magma.cNode	game,ui	class name
+5bf48c	5bf7c0	SFGame/gameFrontEnd.cc	game,system	file name
+5bf7c0	5bf9cc	SFGame/GameGOBJ.cc	game,world	file name
+5bf9cc	5bfbfc	SFGame/unnamed/cGameLight	game,graphics	class name
+5bfbfc	5bfc58	SFGame/unnamed/cGameModeGOBJ	game,unclassified	class name
+5bfc58	5bfdd0	SFGame/GamePlayManager.cc	game,mission	neighbours
+5bfdd0	5bfe68	SFGame/GamePlayManagerMultiPlayer.cc	game,mission	file name
+5bfe68	5c0004	SFGame/GamePlayManagerPvP.cc	game,mission	file name
+5c0004	5c0cac	SFGame/unnamed/cGamePlayMode	game,mission	class name
+5c0cac	5c0d14	SFGame/unnamed/cGameSky	game,graphics	class name
+5c0d14	5c0e74	SFGame/gameSound.cc	audio,game	file name
+5c0e74	5c0fa0	SFGame/grenade.cc	game,weapons	file name
+5c0fa0	5c10c0	SFGame/GuiAdHocGameList.cc	game,online_play	file name
+5c10c0	5c111c	SFGame/unnamed/Gui.GuiCharacterDisplay	game,ui	class name
+5c111c	5c1178	SFGame/unnamed/Gui.GuiChatWindow	game,ui	class name
+5c1178	5c11d4	SFGame/unnamed/Gui.GuiCompletedMission	game,ui	class name
+5c11d4	5c1230	SFGame/unnamed/Gui.GuiConceptArt	game,ui	class name
+5c1230	5c13b0	SFGame/unnamed/Gui.GuiControlSelect	game,ui	class name
+5c13b0	5c16b8	SFGame/GuiDudeDisplay.cc	game,ui	file name
+5c16b8	5c1714	SFGame/GuiEquipmentModify.cc	game,ui	file name
+5c1714	5c17fc	SFGame/unnamed/Gui.GuiGameOptions	game,ui	class name
+5c17fc	5c1858	SFGame/unnamed/Gui.GuiGameProfileMenu	game,ui	class name
+5c1858	5c1958	SFGame/GuiGameScreen.cc	game,ui	file name
+5c1958	5c1a10	SFGame/GuiItemSelect.cc	game,ui	file name
+5c1a10	5c1ff4	SFGame/GuiKeyboard.cc	game,ui	file name
+5c1ff4	5c2050	SFGame/GuiKeypad.cc	game,ui	file name
+5c2050	5c20ac	SFGame/unnamed/Gui.GuiLoadingScreen	game,ui	class name
+5c20ac	5c29e8	SFGame/GuiLobbyState.cc	game,online_play	file name
+5c29e8	5c2a44	SFGame/unnamed/Gui.GuiMainMenu	game,ui	class name
+5c2a44	5c2aa0	SFGame/GuiCredits.cc	game,ui	file name
+5c2aa0	5c2afc	SFGame/unnamed/Gui.GuiMessageBox	game,ui	class name
+5c2afc	5c2b58	SFGame/unnamed/Gui.GuiNetIssue	game,ui	class name
+5c2b58	5c2df4	SFGame/unnamed/Gui.GuiOnlineAccount	game,ui	class name
+5c2df4	5c2fe0	SFGame/unnamed/Gui.GuiOnlineAgencyCell	game,ui	class name
+5c2fe0	5c30a8	SFGame/GuiOnlineBase.cc	game,online_play	file name
+5c30a8	5c32f4	SFGame/unnamed/Gui.GuiOnlineCellOpsMenu	game,ui	class name
+5c32f4	5c3450	SFGame/unnamed/Gui.GuiOnlineCellProfile	game,ui	class name
+5c3450	5c350c	SFGame/GuiOnlineGameBase.cc	game,online_play	file name
+5c350c	5c3598	SFGame/GuiOnlineHostGame.cc	game,online_play	file name
+5c3598	5c3734	SFGame/GuiOnlineJoinGame.cc	game,online_play	file name
+5c3734	5c389c	SFGame/unnamed/Gui.GuiOnlineNav	game,ui	class name
+5c389c	5c3a60	SFGame/unnamed/Gui.GuiOnlineNPFriendsImport	game,ui	class name
+5c3a60	5c3af8	SFGame/unnamed/Gui.GuiOnlineNPLogin	game,ui	class name
+5c3af8	5c3d08	SFGame/unnamed/Gui.GuiOnlinePolicy	game,ui	class name
+5c3d08	5c3d70	SFGame/unnamed/Gui.GuiOnlineProfile	game,ui	class name
+5c3d70	5c3e1c	SFGame/unnamed/Gui.GuiOnlineQuickPlay	game,ui	class name
+5c3e1c	5c3e90	SFGame/unnamed/Gui.GuiOnlineRewards	game,ui	class name
+5c3e90	5c3eec	SFGame/unnamed/Gui.GuiOnlineSplash	game,ui	class name
+5c3eec	5c3f48	SFGame/unnamed/Gui.GuiOnlineType	game,ui	class name
+5c3f48	5c4018	SFGame/GuiOnlineSlot.cc	game,online_play	file name
+5c4018	5c4074	SFGame/GuiPattern.cc	game,ui	file name
+5c4074	5c40d0	SFGame/unnamed/Gui.GuiPlaySelect	game,ui	class name
+5c40d0	5c412c	SFGame/unnamed/Gui.GuiPostLoad	game,ui	class name
+5c412c	5c44ec	SFGame/GuiReadyScreen.cc	game,ui	file name
+5c44ec	5c4548	SFGame/GuiReadyScreenCharacter.cc	game,ui	file name
+5c4548	5c4600	SFGame/GuiScoresEquip.cc	game,ui	file name
+5c4600	5c465c	SFGame/GuiStartMenu.cc	game,mission	neighbours
+5c465c	5c47cc	SFGame/GuiStartMenu.cc	game,ui	neighbours
+5c47cc	5c4854	SFGame/GuiSubTitleDisplay.cc	game,ui	file name
+5c4854	5c48bc	SFGame/GuiTable.cc	game,ui	file name
+5c48bc	5c4918	SFGame/unnamed/Gui.GuiThrobberWidget	game,ui	class name
+5c4918	5c4974	SFGame/unnamed/Gui.GuiWeaponDisplay	game,ui	class name
+5c4974	5c4a44	SFGame/heavyObject.cc	game,physics	file name
+5c4a44	5c4c50	SFGame/hotbox.cc	actors,game	file name
+5c4c50	5c5570	SFGame/human.cc	actors,game	neighbours
+5c5570	5c5664	SFGame/unnamed/nProjectSpecific.cHumanCollisionRoutine	actors,game	class name
+5c5664	5c5808	SFGame/humanCombat.cc	actors,game	file name
+5c5808	5c5a70	SFGame/humanGadgets.cc	actors,game	file name
+5c5a70	5c5b84	SFGame/humanMelee.cc	actors,game	file name
+5c5b84	5c5c70	SFGame/humanScript.cc	actors,game	file name
+5c5c70	5c5d0c	SFGame/IniUtil.cc	game,resources	file name
+5c5d0c	5c5d68	SFGame/InteractManager.cc	actors,game	file name
+5c5d68	5c5e04	SFGame/inventory.cc	game,weapons	file name
+5c5e04	5c5e74	SFGame/itemSelect.cc	game,ui	file name
+5c5e74	5c6084	SFGame/Loader.cc	game,ui	neighbours
+5c6084	5c6348	SFGame/Loader.cc	game,resources	neighbours
+5c6348	5c6ca0	SFGame/machine.cc	game,world	file name
+5c6ca0	5c6d44	SFGame/unnamed/cSingleton_cMaterialManager	game,graphics	class name
+5c6d44	5c6da0	SFGame/MaterialTemplate.cc	game,graphics	file name
+5c6da0	5c6dfc	SFGame/meleeData.cc	game,weapons	file name
+5c6dfc	5c6e58	SFGame/miniMap.cc	game,ui	file name
+5c6e58	5c7198	SFGame/MissionServer.cc	game,online_play	file name
+5c7198	5c7610	SFGame/MissionServerProxy.cc	game,online_play	file name
+5c7610	5c76c8	SFGame/NetCreateCharacterMsg.cc	game,online_play	neighbours
+5c76c8	5c791c	SFGame/unnamed/cNetGrenadeMsg	game,online_play	class name
+5c791c	5c7a50	SFGame/unnamed/cNetLabelMsg	game,online_play	class name
+5c7a50	5c7c64	SFGame/NIEvent.cc	game,mission	file name
+5c7c64	5c7dd0	SFGame/NIFXKeys.cc	game,mission	file name
+5c7dd0	5c7e2c	SFGame/player.cc	game,online_play	neighbours
+5c7e2c	5c7e88	SFGame/player.cc	actors,game	neighbours
+5c7e88	5c7ee4	SFGame/player.cc	game,mission	neighbours
+5c7ee4	5c7f18	SFGame/player.cc	actors,game	neighbours
+5c7f18	5c7f74	SFGame/player.cc	game,online_play	neighbours
+5c7f74	5c7fa8	SFGame/player.cc	actors,game	neighbours
+5c7fa8	5c84c4	SFGame/unnamed/cPlayerCamera	actors,game	class name
+5c84c4	5c9424	SFGame/unnamed/cPlayerController	actors,game	class name
+5c9424	5c94e0	SFGame/PlayerController.cc	actors,game	file name
+5c94e0	5cacc8	SFGame/playerControls.cc	actors,game	file name
+5cacc8	5cadc0	SFGame/unnamed/cPlayerControlsBaseListener	actors,game	class name
+5cadc0	5cb680	SFGame/PlayerControlsListeners.cc	actors,game	file name
+5cb680	5cb72c	SFGame/unnamed/cPlayerMultiPlayer	actors,game	class name
+5cb72c	5cb788	SFGame/PlayerPvP.cc	game,weapons	neighbours
+5cb788	5cb7e4	SFGame/PlayerPvP.cc	actors,game	neighbours
+5cb7e4	5cbdcc	SFGame/unnamed/cPopFluidObj	actors,game	class name
+5cbdcc	5cc3b8	SFGame/population.cc	actors,game	file name
+5cc3b8	5cc440	SFGame/unnamed/cRemotePropertyStore	game,unclassified	class name
+5cc440	5cc56c	SFGame/SaveData.cc	game,ui	neighbours
+5cc56c	5cc670	SFGame/unnamed/cSingleton_cSceneManager	game,system	class name
+5cc670	5ccd1c	SFGame/SKATgame.cc	audio,game	file name
+5ccd1c	5cd198	SFGame/SKATlevel.cc	audio,game	file name
+5cd198	5cd1f4	SFGame/unnamed/cSludgeEffectTriggerObj	game,graphics	class name
+5cd1f4	5cd250	SFGame/unnamed/cSnapToWallListener	actors,game	class name
+5cd250	5cd2ac	SFGame/SpecFxDefs.cc	game,graphics	file name
+5cd2ac	5cd2e0	SFGame/SpectatorCamera.cc	camera,game	file name
+5cd2e0	5cd33c	SFGame/StickyGrenade.cc	game,online_play	neighbours
+5cd33c	5cd3c4	SFGame/unnamed/SVO.cBaseContext	game,online_play	class name
+5cd3c4	5cd488	SFGame/svo_browser.cc	game,online_play	file name
+5cd488	5cd5ec	SFGame/svo_draw.cc	game,online_play	file name
+5cd5ec	5cd6e8	SFGame/unnamed/SVO.cInputContext	game,online_play	class name
+5cd6e8	5cd7a0	SFGame/unnamed/SVO.LobbyNotifyTag	game,online_play	class name
+5cd7a0	5cd9a8	SFGame/unnamed/SVO.LobbyEnginePlugin	game,online_play	class name
+5cd9a8	5cda04	SFGame/svo_lobby_tag.cc	game,online_play	file name
+5cda04	5cda84	SFGame/unnamed/SVO.LobbyViewCellTag	game,online_play	class name
+5cda84	5cdb04	SFGame/unnamed/SVO.LobbyPatchTag	game,online_play	class name
+5cdb04	5cdbd4	SFGame/svo_score_post.cc	game,online_play	neighbours
+5cdbd4	5cdc30	SFGame/svo_style_tag.cc	game,online_play	file name
+5cdc30	5cdc70	SFGame/unnamed/SVO.cSystemContext	game,online_play	class name
+5cdc70	5cdf8c	SFGame/targetManager.cc	game,weapons	neighbours
+5cdf8c	5cdfe8	SFGame/turret.cc	game,weapons	neighbours
+5cdfe8	5ce044	SFGame/turretData.cc	game,weapons	file name
+5ce044	5ce158	SFGame/UiLighting.cc	game,ui	file name
+5ce158	5ce1b4	SFGame/unnamed/cSyncBar	game,ui	class name
+5ce1b4	5ce2e4	SFGame/unnamed/cVirtualMissionServer	game,unclassified	class name
+5ce2e4	5ce460	SFGame/WaterFx.cc	game,graphics	file name
+5ce460	5ce4bc	SFGame/weaponData.cc	game,weapons	file name
+5ce4bc	5ce574	SFGame/WeaponDatabase.cc	game,weapons	file name
+5ce574	5ce7dc	SFGame/WeaponManager.cc	game,weapons	file name
+5ce7dc	5ce86c	SFGame/weaponSelect.cc	game,weapons	file name
+5ce86c	5ce8c8	SFGame/wpnFlameThrower.cc	game,weapons	neighbours
+5ce8c8	5cea94	SFGame/WpnGun.cc	game,weapons	file name
+5cea94	5ceb08	SFGame/WpnRadarSensor.cc	game,weapons	file name
+5ceb08	5cebc0	SFGame/WpnRTL.cc	game,weapons	file name
+5cebc0	5cecec	SFGame/wpnSpeargun.cc	game,weapons	file name
+5cecec	5cedbc	SFGame/WpnThrown.cc	game,weapons	neighbours
+5cedbc	5cee18	SFGame/WpnZipline.cc	game,weapons	file name
+5cee18	5ceed0	CosmosLib/Beacon.cc	engine,world	file name
+5ceed0	5cefbc	CosmosLib/BombSite.cc	engine,weapons	file name
+5cefbc	5ceff0	CosmosLib/CarryObject.cc	engine,world	file name
+5ceff0	5cf0a8	CosmosLib/unnamed/cDetCode	engine,weapons	class name
+5cf0a8	5cf0dc	CosmosLib/FeedbackHandler_Multiplayer.cc	engine,input	neighbours
+5cf0dc	5cf1ac	CosmosLib/GamePlayMode_Multiplayer.cc	engine,mission	neighbours
+5cf1ac	5cf1e0	CosmosLib/GamePlayMode_Sabotage.cc	engine,weapons	neighbours
+5cf1e0	5cf2b0	CosmosLib/NetSharedLock.cc	engine,online_play	neighbours
+5cf2b0	5cf87c	CosmosLib/PVPPopulationManager.cc	actors,engine	neighbours
+5cf87c	5cf934	CosmosLib/unnamed/cRogueCredentials	engine,unclassified	class name
+5cf934	5cf990	CosmosLib/ScoringTemplate.cc	engine,resources	file name
+5cf990	5cfa80	CosmosLib/GuiMisModEnviro.cc	engine,ui	file name
+5cfa80	5cfb2c	CosmosLib/unnamed/Gui.GuiMisModIGGameObj	engine,ui	class name
+5cfb2c	5cfbd8	CosmosLib/GuiMisModIGGameType.cc	engine,ui	file name
+5cfbd8	5cfd20	CosmosLib/GuiMisModIGInteractList.cc	engine,ui	file name
+5cfd20	5cfd7c	CosmosLib/GuiMisModIGMissionReview.cc	engine,ui	file name
+5cfd7c	5cfdd8	CosmosLib/GuiMisModIGOverviewMap.cc	engine,ui	file name
+5cfdd8	5cfe34	CosmosLib/unnamed/Gui.GuiMisModIGSpawn	engine,ui	class name
+5cfe34	5cfe90	CosmosLib/unnamed/Gui.GuiMisModIGWelcome	engine,ui	class name
+5cfe90	5cff60	CosmosLib/GuiMisModSlot.cc	engine,ui	file name
+5cff60	5d0030	CosmosLib/GuiMisModIGSlot.cc	engine,ui	file name
+5d0030	5d0140	CosmosLib/GuiMisModMapBuilder.cc	engine,ui	file name
+5d0140	5d025c	CosmosLib/GuiMisModTeam.cc	engine,ui	file name
+5d025c	5d0314	CosmosLib/GuiMisModTheme.cc	engine,ui	file name
+5d0314	5d0370	CosmosLib/unnamed/Gui.GuiMModSplash	engine,ui	class name
+5d0370	5d03cc	CosmosLib/unnamed/Gui.GuiMModNew	engine,ui	class name
+5d03cc	5d0428	CosmosLib/GuiOnlineFavorites.cc	engine,online_play	file name
+5d0428	5d0484	CosmosLib/GuiOnlineMapProfile.cc	engine,online_play	file name
+5d0484	5d059c	CosmosLib/GuiOnlineMissionList.cc	engine,online_play	file name
+5d059c	5d05f8	CosmosLib/unnamed/Gui.GuiOnlineMemstickProfile	engine,ui	class name
+5d05f8	5d0678	CosmosLib/unnamed/Gui.GuiOnlinePlayerList	engine,ui	class name
+5d0678	5d06d4	CosmosLib/unnamed/Gui.GuiOnlineScores	engine,ui	class name
+5d06d4	5d0730	CosmosLib/unnamed/Gui.GuiOnlineSearch	engine,ui	class name
+5d0730	5d078c	CosmosLib/GuiOnlineVoting.cc	engine,online_play	file name
+5d078c	5d0ef4	CosmosLib/AdHocGameManager.cc	engine,online_play	neighbours
+5d0ef4	5d0f7c	CosmosLib/animSoundCsv.cc	animation,engine	file name
+5d0f7c	5d1500	CosmosLib/unnamed/cBlendingStack_cBone.cIkTarget_cHash	animation,engine	class name
+5d1500	5d23a8	CosmosLib/callback.cc	engine,system	neighbours
+5d23a8	5d24bc	CosmosLib/character.cc	actors,engine	file name
+5d24bc	5d2518	CosmosLib/unnamed/cCharacterProxy	actors,engine	class name
+5d2518	5d2bd8	CosmosLib/collision.cc	engine,physics	file name
+5d2bd8	5d3150	CosmosLib/unnamed/cRefCountObj_cCollisionFace	engine,physics	class name
+5d3150	5d44e8	CosmosLib/CollisionProbeSphereSweptRay.cc	engine,physics	neighbours
+5d44e8	5d4584	CosmosLib/unnamed/object_218	engine,unclassified	position
+5d4584	5d4654	CosmosLib/CsvTemplate.cc	engine,resources	file name
+5d4654	5d470c	CosmosLib/unnamed/nMSGLIB.cDamageMsg	engine,unclassified	class name
+5d470c	5d4774	CosmosLib/encodedBuffer.cc	engine,unclassified	neighbours
+5d4774	5d49cc	CosmosLib/GamePlayMessenger.cc	engine,mission	neighbours
+5d49cc	5d4d24	CosmosLib/globalization.cc	engine,ui	file name
+5d4d24	5d4ddc	CosmosLib/gobj.cc	engine,world	file name
+5d4ddc	5d5234	CosmosLib/GobjMan.cc	engine,world	file name
+5d5234	5d534c	CosmosLib/gui.cc	engine,ui	file name
+5d534c	5d53b4	CosmosLib/unnamed/Gui.GuiBitmapWidget	engine,ui	class name
+5d53b4	5d5410	CosmosLib/unnamed/Gui.GuiButtonWidget	engine,ui	class name
+5d5410	5d5830	CosmosLib/guiManager.cc	engine,ui	neighbours
+5d5830	5d588c	CosmosLib/guiMLTextWidget.cc	engine,ui	file name
+5d588c	5d58e8	CosmosLib/unnamed/Gui.GuiSliderWidget	engine,ui	class name
+5d58e8	5d596c	CosmosLib/guiTextArrayWidget.cc	engine,ui	file name
+5d596c	5d5a50	CosmosLib/hog.cc	engine,resources	neighbours
+5d5a50	5d5b54	CosmosLib/hoglist.cc	engine,resources	file name
+5d5b54	5d6b04	CosmosLib/humanBase.cc	actors,engine	file name
+5d6b04	5d6b60	CosmosLib/unnamed/cHumanBase	actors,engine	class name
+5d6b60	5d6d68	CosmosLib/humanCollision.cc	actors,engine	file name
+5d6d68	5d7644	CosmosLib/humanGeometricContextDetection.cc	actors,engine	file name
+5d7644	5d7c2c	CosmosLib/humanIk_Lib.cc	actors,engine	file name
+5d7c2c	5d8034	CosmosLib/humanInteractionEvent.cc	actors,engine	file name
+5d8034	5d8428	CosmosLib/humanRagDoll.cc	actors,engine	file name
+5d8428	5d84c4	CosmosLib/humanSkeletonData.cc	actors,engine	file name
+5d84c4	5d8524	CosmosLib/unnamed/object_244	engine,unclassified	position
+5d8524	5d8bf4	CosmosLib/Ini.cc	engine,resources	file name
+5d8bf4	5d8cb8	CosmosLib/inputsys.cc	engine,input	file name
+5d8cb8	5d8d14	CosmosLib/interface_element_psp.cc	engine,ui	neighbours
+5d8d14	5d8d50	CosmosLib/interface_model_psp.cc	engine,ui	neighbours
+5d8d50	5d8d8c	CosmosLib/ManSKL.cc	actors,engine	neighbours
+5d8d8c	5d9514	CosmosLib/materialProperties.cc	engine,physics	neighbours
+5d9514	5d9550	CosmosLib/unnamed/cSingleton_cMediaMissing	engine,ui	class name
+5d9550	5d95ac	CosmosLib/NetFileTransfer.cc	engine,online_play	neighbours
+5d95ac	5d98e4	CosmosLib/unnamed/cAssocArray_unsigned_int_cSystem	engine,unclassified	class name
+5d98e4	5d9f14	CosmosLib/NetGameManager.cc	engine,online_play	file name
+5d9f14	5dadc4	CosmosLib/unnamed/cNetMsg	engine,online_play	class name
+5dadc4	5db2c4	CosmosLib/NetObjectMgr.cc	engine,online_play	file name
+5db2c4	5db980	CosmosLib/NetTeam.cc	engine,online_play	file name
+5db980	5dba0c	CosmosLib/NetworkLayerPSP.cc	engine,physics	neighbours
+5dba0c	5dba40	CosmosLib/particleGroup.cc	engine,graphics	neighbours
+5dba40	5dbb44	CosmosLib/particleSystem.cc	engine,graphics	neighbours
+5dbb44	5dbbcc	CosmosLib/performActionLookup.cc	actors,engine	file name
+5dbbcc	5df918	CosmosLib/physics.cc	engine,physics	file name
+5df918	5df9ac	CosmosLib/unnamed/cPhysicsFluidMultiPiece	engine,physics	class name
+5df9ac	5e2a78	CosmosLib/physicsFluidWater.cc	engine,physics	file name
+5e2a78	5e2ad4	CosmosLib/PropertyStore.cc	engine,unclassified	file name
+5e2ad4	5e2b70	CosmosLib/pspmovie_sound.cc	engine,movie	neighbours
+5e2b70	5e2bf8	CosmosLib/unnamed/cSingleton_cProjTexMan	engine,graphics	class name
+5e2bf8	5e8e94	CosmosLib/ska.cc	animation,engine	file name
+5e8e94	5e96f4	CosmosLib/unnamed/object_269	animation,engine	position
+5e96f4	5e9890	CosmosLib/skeleton.cc	animation,engine	file name
+5e9890	5e9928	CosmosLib/SkinModel.cc	engine,graphics	file name
+5e9928	5e99d0	CosmosLib/system.cc	engine,system	neighbours
+5e99d0	5e9b7c	CosmosLib/texman.cc	engine,graphics	neighbours
+5e9b7c	5e9bb8	CosmosLib/texture.cc	engine,graphics	file name
+5e9bb8	5ea0bc	CosmosLib/updateScheduler.cc	engine,system	neighbours
+5ea0bc	5ea0f8	CosmosLib/volatileMemMan.cc	engine,system	file name
+5ea0f8	5ea33c	CosmosLib/WeatherFX.cc	engine,graphics	file name
+5ea33c	5ea5ec	CosmosLib/XHalPSP.cc	engine,graphics	neighbours
+5ea5ec	5ea7a8	CosmosLib/xlib.cc	engine,system	file name
+5ea7a8	5ea844	CosmosLib/BloodModelPSP.cc	actors,engine	neighbours
+5ea844	5ea95c	CosmosLib/unnamed/cCollisionOctree	engine,physics	class name
+5ea95c	5eafa8	CosmosLib/unnamed/cCurrent	engine,physics	class name
+5eafa8	5eb2c4	CosmosLib/currentSphere.cc	engine,physics	file name
+5eb2c4	5ec620	CosmosLib/geometricContextDetection.cc	actors,engine	neighbours
+5ec620	5ec688	CosmosLib/geometricContextDetection.cc	engine,online_play	neighbours
+5ec688	5ecbb4	CosmosLib/Hgz.cc	engine,graphics	file name
+5ecbb4	5ecd48	CosmosLib/unnamed/object_286	engine,unclassified	position
+5ecd48	5ed760	CosmosLib/Man_PSP.cc	actors,engine	file name
+5ed760	5ed974	CosmosLib/current.cc	engine,physics	neighbours
+5ed974	5eda84	CosmosLib/current.cc	engine,resources	neighbours
+5eda84	5edb60	Unknown/unnamed/std.bad_alloc	system,unclassified	class name
+5edb60	5edbdc	SFOLobby/unnamed/object_293	lobby,online_play	position
+5edbdc	5edd54	SFOLobby/Lobby_EventConnect.cc	lobby,online_play	neighbours
+5edd54	5ee018	SFOLobby/Lobby_EventGame.cc	lobby,online_play	neighbours
+5ee018	5ee068	Network/CPage.cpp	middleware,online_libs,online_play	neighbours
+5ee068	5ee0c4	Network/HiddenInputTagModule.cpp	middleware,online_libs,online_play	neighbours
+5ee0c4	5ee120	Network/FormDataPlugin.cpp	middleware,online_libs,online_play	neighbours
+5ee120	5ee17c	Network/HostURIProvider.cpp	middleware,online_libs,online_play	neighbours
+5ee1fc	5ee22c	SFGame/areaEffect.cc	game,weapons	neighbours
+5ee260	5ee278	SFGame/backpack.cc	game,weapons	file name
+5ee4ac	5ee5f0	SFGame/BonusSystemPvP.cc	game,mission	file name
+5ee63c	5ee654	SFGame/callouts.cc	game,ui	file name
+5ee778	5ee7e4	SFGame/Darts.cc	game,weapons	file name
+5eec98	5eee78	SFGame/unnamed/cEnvSettings	game,graphics	class name
+5eee78	5eee84	SFGame/flashlight.cc	game,weapons	file name
+5ef160	5ef250	SFGame/gameGobjController.cc	game,world	file name
+5ef250	5ef28c	SFGame/gameSound.cc	audio,game	file name
+5ef530	5ef644	SFGame/grenade.cc	game,weapons	file name
+5ef660	5ef66c	SFGame/hotbox.cc	actors,game	file name
+5ef6bc	5ef6e0	SFGame/hud.cc	game,ui	file name
+5ef880	5ef934	SFGame/humanCombat.cc	actors,game	file name
+5efa4c	5efadc	SFGame/humanGadgets.cc	actors,game	file name
+5efc0c	5efcb4	SFGame/humanMelee.cc	actors,game	file name
+5efcb4	5efcc0	SFGame/humanMines.cc	actors,game	file name
+5efcc0	5efcfc	SFGame/main.cc	game,system	file name
+5efd10	5efd1c	SFGame/unnamed/cMeleeContextMsg	game,weapons	class name
+5efd30	5efd54	SFGame/player.cc	actors,game	neighbours
+5efdf8	5efe40	SFGame/unnamed/cPlayerCamera	actors,game	class name
+5fb6c4	604b60	SFGame/unnamed/cPlayerController	actors,game	class name
+604bd8	604c20	SFGame/playerControls.cc	actors,game	file name
+604eb0	605000	SFGame/unnamed/cPlayerControlsBaseListener	actors,game	class name
+605060	605078	SFGame/PlayerControlsListeners.cc	actors,game	file name
+605078	6050f8	SFGame/unnamed/cSingleton_cMemCard	game,resources	class name
+605218	605284	SFGame/SaveData.cc	game,resources	neighbours
+605284	605290	SFGame/unnamed/cSnapToWallListener	actors,game	class name
+6052d0	6052e8	SFGame/unnamed/cSyncBar	game,ui	class name
+6052e8	605300	SFGame/WaterFx.cc	game,graphics	file name
+605338	605350	SFGame/WeaponManager.cc	game,weapons	file name
+6055e0	6056c4	SFGame/WpnGun.cc	game,weapons	file name
+6056c4	6056d0	SFGame/WpnMedKit.cc	game,weapons	file name
+605784	6057c0	SFGame/WpnMineAP.cc	game,weapons	neighbours
+6058fc	605968	SFGame/WpnMineBB.cc	game,weapons	file name
+605a10	605a40	SFGame/WpnMineClay.cc	game,weapons	file name
+605a40	605a4c	SFGame/unnamed/cStickyMine	game,weapons	class name
+605a4c	605a88	SFGame/WpnMineTrip.cc	game,weapons	file name
+605a88	605ac4	SFGame/WpnRadarSensor.cc	game,weapons	file name
+605bcc	605c50	SFGame/WpnRTL.cc	game,weapons	file name
+605d40	605d88	SFGame/WpnSoundDecoy.cc	game,weapons	file name
+605f2c	605fe0	SFGame/wpnUberRifle.cc	game,weapons	file name
+606010	606028	SFGame/WpnZipline.cc	game,weapons	file name
+606028	606034	CosmosLib/GamePlayMode_Multiplayer.cc	engine,mission	neighbours
+606034	606040	CosmosLib/callback.cc	engine,system	neighbours
+606098	6060c8	CosmosLib/humanRagDoll.cc	actors,engine	file name
+606428	606530	CosmosLib/unnamed/object_243	engine,unclassified	position
