@@ -11,6 +11,11 @@ address that config/<version>/symbols.txt (or, for US, the name itself) gives
 the symbol. Code that refers to constants the compiler created is reported as
 unsupported and never counts.
 
+EU has one more outcome. A function is "US only so far" when it has no EU address
+yet, or when the function map does not list it as identical in EU. That is
+reported and is not an error. A function that the map lists as identical and
+that still fails in EU is an error.
+
 --save writes config/<version>/matched.tsv, which tools/progress.py checks.
 """
 import argparse
@@ -44,6 +49,23 @@ class Version:
                 m = re.match(r'(\w+)\s*=\s*0x([0-9A-Fa-f]+);', line)
                 if m:
                     self.symbols[m[1]] = int(m[2], 16)
+
+        self.expected = None
+        if name != 'us':                # US addresses with identical code here
+            table = ROOT / 'config' / 'function_map_us_eu.tsv'
+            rows = [x.split('\t') for x in table.read_text().splitlines()[1:]]
+            self.expected = {int(x[0], 16) for x in rows
+                             if x[0] and x[2] == 'identical'}
+
+    def us_only(self, symbol, rel):
+        """Say why a function cannot be compared with this version yet."""
+        if self.expected is None:
+            return None
+        if int(symbol.split('_')[1], 16) not in self.expected:
+            return 'the map does not list it as identical'
+        lost = [s for s in [symbol] + [s for _, s in rel.values()]
+                if NAME.match(s) and self.address(s) is None]
+        return 'no address for ' + ', '.join(sorted(set(lost))) if lost else None
 
     def address(self, symbol):
         if symbol in self.symbols:
@@ -138,11 +160,16 @@ def main():
     failed = False
     for name in args.version or VERSIONS:
         v = Version(name)
-        good, bad = [], []
+        good, bad, later = [], [], []
         for unit in units:
             for symbol, (words, rel) in compile_unit(unit, name, args.flags).items():
                 if not NAME.match(symbol):
                     continue            # own copy of an inline function
+                reason = v.us_only(symbol, rel)
+                if reason:
+                    later.append(symbol)
+                    print(f'{name} {symbol}: US only so far, {reason}')
+                    continue
                 diff = v.compare(symbol, words, rel)
                 (bad if diff else good).append(symbol)
                 if diff:
@@ -151,7 +178,8 @@ def main():
                             args.show == 'all' or args.show.upper() in symbol):
                         show(v, symbol, words, rel)
         size = sum(v.by_addr[v.address(s)].size for s in good)
-        print(f'{name}: {len(good)} match ({size} bytes), {len(bad)} do not')
+        print(f'{name}: {len(good)} match ({size} bytes), {len(bad)} do not'
+              + (f', {len(later)} US only so far' if later else ''))
         failed |= bool(bad)
         if args.save:
             rows = sorted((v.address(s), s) for s in good)

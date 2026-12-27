@@ -186,11 +186,20 @@ extern char D_006E4AF0[];
 void func_000436C8(void *, s32);
 void func_0006A050(void) { func_000436C8(D_006E4AF0, 0x14); }
 
-/* 0x06B37C */
+/* 0x06B37C, 0x06B3D4: the second keeps a value in $t0 across its call to the
+   first, so both must be compiled together. */
 extern s32 D_0065304C;
+s32 func_00068864(S6787F0 *, s16);
 bool func_0006B37C(void) {
     return D_0065304C == 0 || D_0065304C == 1 || D_0065304C == 7 || D_0065304C == 8 ||
            D_0065304C == 2 || D_0065304C == 9 || D_0065304C == 10;
+}
+
+s32 func_0006B3D4(void *self, s16 a) {
+    if (func_0006B37C()) {
+        return func_00068864(D_006787F0, a);
+    }
+    return 0;
 }
 
 /* 0x06D310 */
