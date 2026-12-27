@@ -174,6 +174,14 @@ class PairMap:
         return good, bad
 
 
+def open_module(name, path):
+    """us and eu use their committed function lists; others are searched."""
+    if name in ('us', 'eu'):
+        from inventory import load
+        return load(name)
+    return Program(path)
+
+
 def total(p):
     return len(p.functions), sum(f.size for f in p.functions)
 
@@ -229,7 +237,7 @@ def main():
     args = ap.parse_args()
     if args.cmd == 'pair':
         (na, a), (nb, b) = args.a.split('=', 1), args.b.split('=', 1)
-        pm = PairMap(Program(a), Program(b))
+        pm = PairMap(open_module(na, a), open_module(nb, b))
         print_summary(na, nb, pm)
         if args.tsv:
             write_tsv(pm, args.tsv, na, nb)
@@ -237,7 +245,7 @@ def main():
     progs = {}
     for spec in args.modules:
         name, path = spec.split('=', 1)
-        progs[name] = Program(path)
+        progs[name] = open_module(name, path)
     for na, nb in itertools.combinations(progs, 2):
         print_summary(na, nb, PairMap(progs[na], progs[nb]))
         print(flush=True)

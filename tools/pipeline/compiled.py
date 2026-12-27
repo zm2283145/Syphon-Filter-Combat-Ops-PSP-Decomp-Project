@@ -6,6 +6,9 @@ in a copy of the .s file. The copy holds the compiler's words and relocations,
 each relocation pointing at the address that the symbol has in this version. The
 linker and the final comparison then treat it like any other code, so a wrong
 word or a wrong symbol makes the whole module differ.
+
+Only code is taken from the object. Strings, constants and tables that belong to
+it stay in the split data, after match.py has compared them byte for byte.
 """
 import json
 import os
@@ -21,27 +24,6 @@ FIELD = {2: 0, 4: 0xFC000000, 5: 0xFFFF0000, 6: 0xFFFF0000}
 START = re.compile(r'\n/\* size 0x([0-9A-F]+) \*/\n\.type (\w+), @function\n')
 
 
-def targets(version, words, rel):
-    """Return {offset: address} from the object's own fields and symbols."""
-    out, high, waiting = {}, {}, {}
-    for off in sorted(rel):
-        kind, sym = rel[off]
-        base, w = version.address(sym), words[off // 4]
-        if kind == 5:
-            high[sym] = (w & 0xFFFF) << 16
-            waiting.setdefault(sym, []).append(off)
-        elif kind == 6:
-            low = ((w & 0xFFFF) ^ 0x8000) - 0x8000
-            out[off] = base + high[sym] + low
-            for h in waiting.pop(sym, ()):
-                out[h] = out[off]
-        else:
-            out[off] = base + ((w & 0x3FFFFFF) << 2 if kind == 4 else w)
-    if waiting:
-        raise ValueError('HI16 without LO16')
-    return out
-
-
 def replace(m, layout):
     """Return {piece: path of its copy with compiled functions}."""
     from match import Version, compile_unit
@@ -51,9 +33,12 @@ def replace(m, layout):
     code = {}
     with open(os.path.join(ROOT, 'config', 'units.json')) as fh:
         for unit in json.load(fh):
-            for name, (words, rel) in compile_unit(unit, m.name).items():
+            for name, item in compile_unit(unit, m.name).items():
                 if name in want:
-                    code[version.address(name)] = name, words, rel
+                    problems = version.compare(name, item)
+                    if problems:
+                        sys.exit(f'{name} is listed as matched: ' + '; '.join(problems))
+                    code[version.address(name)] = name, item
     if len(code) != len(want):
         sys.exit(f'{len(want) - len(code)} functions in matched.tsv have no source')
 
@@ -80,7 +65,7 @@ def replace(m, layout):
             addr = int(name[-8:], 16)
             if addr in code:
                 body = compiled_body(name, int(size, 16), body, code[addr],
-                                     version, label)
+                                     label)
                 changed, used = True, used + 1
             done.append(body)
         if changed:
@@ -101,8 +86,9 @@ def replace(m, layout):
     return out
 
 
-def compiled_body(name, size, body, item, version, label):
-    source, words, rel = item
+def compiled_body(name, size, body, item, label):
+    source, code = item
+    words, rel, where = code.words, code.rel, code.targets
     lines = body.split('\n')
     if lines[:2] != [f'.globl {name}', f'{name}:']:
         raise ValueError(f'{name}: unexpected start of assembly')
@@ -114,12 +100,11 @@ def compiled_body(name, size, body, item, version, label):
         if line.startswith('    ') and not line.startswith('    .reloc'):
             left -= 1
         at += 1
-    where = targets(version, words, rel)
     out = lines[:2] + [f'/* compiled from {source} */']
     for i in range(size // 4):
         off, w = i * 4, words[i]
         if off in rel:
-            kind = rel[off][0]
+            kind = rel[off].type
             if where[off] not in label:
                 raise ValueError(f'{name}: no label at {where[off]:#x}')
             out.append(f'    .reloc ., {RELOC[kind]}, {label[where[off]]}')

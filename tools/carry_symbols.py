@@ -18,8 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'tools'))
 from funcmap import SAME, PairMap  # noqa: E402
-from functions import Program  # noqa: E402
-from inventory import target_path  # noqa: E402
+from inventory import load  # noqa: E402
 
 
 def main():
@@ -27,7 +26,7 @@ def main():
     for unit in json.loads((ROOT / 'config' / 'units.json').read_text()):
         text = (ROOT / unit['source']).read_text()
         names.update(re.findall(r'\b(?:func|D)_[0-9A-F]{8}\b', text))
-    us, eu = Program(target_path('us')), Program(target_path('eu'))
+    us, eu = load('us'), load('eu')
     pm = PairMap(us, eu)
     index = {f.addr: i for i, f in enumerate(us.functions)}
     votes = collections.defaultdict(collections.Counter)
