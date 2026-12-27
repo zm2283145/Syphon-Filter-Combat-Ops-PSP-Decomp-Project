@@ -1,0 +1,20 @@
+# Game data - never commit (copyrighted). Keep your own dump here locally.
+*.iso
+*.zip
+*.cso
+*.pbp
+*.PBP
+*.ELF
+*.elf
+*.PRX
+*.prx
+*.BIN
+*.bin
+*.SFO
+/local/
+/disc/
+/extracted/
+/baserom/
+/build/
+/asm/
+__pycache__/
