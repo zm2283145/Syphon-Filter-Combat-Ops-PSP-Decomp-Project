@@ -1,0 +1,4 @@
+{
+  "NPUG80114": {"title": "US", "functions": "config/us/functions.tsv", "matched": "config/us/matched.tsv"},
+  "NPEG00004": {"title": "Europe", "functions": "config/eu/functions.tsv", "matched": "config/eu/matched.tsv"}
+}
