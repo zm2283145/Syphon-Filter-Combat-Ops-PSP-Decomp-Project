@@ -1,0 +1,8 @@
+{
+  "name": "us",
+  "iso": "local/CombatOps-USA.iso",
+  "disc_path": "PSP_GAME/SYSDIR/EBOOT.BIN",
+  "encrypted": true,
+  "decrypted": "local/dec-USA/EBOOT.elf",
+  "sha1": "a17bdad46733b3ff0997c2e6a669007dacc29058"
+}

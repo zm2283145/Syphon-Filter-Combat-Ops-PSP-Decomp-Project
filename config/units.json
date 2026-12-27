@@ -1,0 +1,4 @@
+[
+  {"source": "src/unsorted/shared_a.cpp", "flags": "-O2 -Xretpts=1"},
+  {"source": "src/unsorted/shared_b.cpp", "flags": "-O2 -Xretpts=1"}
+]

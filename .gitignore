@@ -18,3 +18,4 @@
 /build/
 /asm/
 __pycache__/
+*.o

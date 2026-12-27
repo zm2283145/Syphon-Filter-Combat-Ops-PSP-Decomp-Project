@@ -72,7 +72,9 @@ class Function:
 
 
 class Program:
-    def __init__(self, path):
+    def __init__(self, path, known=None):
+        """Read a module. known is an optional [(address, size)] list, which
+        skips the search; call resolve() on the functions you need."""
         self.module = m = Module(path)
         self.text = t = m.by_name['.text']
         self.words = [w for (w,) in struct.iter_unpack('<I', m.bytes_of(t))]
@@ -100,15 +102,20 @@ class Program:
                 self.data_refs[addr] = target
                 if kind == R_32 and t.addr <= target < t.addr + t.size:
                     self.tables[addr] = target
+        self.unpaired = []      # LO16 fields whose HI16 could not be traced
+        self._high_targets = collections.defaultdict(set)
+        self.high_of = {}       # LO16 address -> HI16 addresses that reach it
         self.pointed = set(self.tables.values())
+        if known is not None:
+            self.embedded = []
+            self.functions = [Function(a, n) for a, n in known]
+            self.starts = [a for a, _ in known]
+            return
         found = self._discover()
         self.embedded = [f for f in found if self._is_text_pool(f)]
         skip = {f.addr for f in self.embedded}
         self.functions = [f for f in found if f.addr not in skip]
         self.starts = [f.addr for f in self.functions]      # used by at()
-        self.unpaired = []      # LO16 fields whose HI16 could not be traced
-        self._high_targets = collections.defaultdict(set)
-        self.high_of = {}       # LO16 address -> HI16 addresses that reach it
         for f in self.functions:
             self._pair_halves(f)
         for h, targets in self._high_targets.items():
@@ -201,6 +208,16 @@ class Program:
             f.flags = flags
             out.append(f)
         return out
+
+    def resolve(self, f):
+        """Pair and fingerprint one function of a module opened with known."""
+        if f.hash is None:
+            self._pair_halves(f)
+            for a in range(f.addr, f.addr + f.size, 4):
+                if a in self._high_targets:
+                    self.reloc[a] = R_HI16, min(self._high_targets[a])
+            self._fingerprint(f)
+        return f
 
     def at(self, addr):
         i = bisect_right(self.starts, addr) - 1
