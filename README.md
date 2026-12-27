@@ -48,6 +48,7 @@ US ISO MD5: `e4059fb75f5d6e2074cf4b246457c88d`
 
 - [docs/executable.md](docs/executable.md): layout, module information and imports
 - [docs/function-map.md](docs/function-map.md): what the builds and sibling games share
+- [docs/matching.md](docs/matching.md): compiler, checks, full rebuild and source patterns
 - [docs/HANDOFF.md](docs/HANDOFF.md): current state and next steps
 
 Sibling projects: Dark Mirror (`UCUS-98641`) and Logan's Shadow (`NPUG-80173`).
