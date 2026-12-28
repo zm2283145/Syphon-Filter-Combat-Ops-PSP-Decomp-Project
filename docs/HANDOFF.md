@@ -9,14 +9,14 @@ only code that is the same as US until a separate EU pass.
 |---|---|---|
 | Decrypted module | `a17bdad4...c29058` | `310ab035...a46f00` |
 | Split and rebuild identical | yes | yes |
-| Functions matched from C++ | 8,451 of 31,620 | 8,402 of 31,639 |
-| Code bytes matched | 323,436 of 6,257,128 (5.169%) | 320,148 of 6,260,448 (5.114%) |
+| Functions matched from C++ | 8,931 of 31,620 | 8,853 of 31,639 |
+| Code bytes matched | 352,248 of 6,257,128 (5.630%) | 348,072 of 6,260,448 (5.560%) |
 | Matched functions linked into the rebuild | all | all |
 
 Do not add the two columns. They are the same source built twice.
 
-49 of the US functions have no confirmed place in EU: the function map does not list them as
-identical. They count in US only.
+78 of the US functions have no confirmed place in EU: the function map does not list them as
+identical, or an address they use is not known there. They count in US only.
 
 Most of these functions are small. They come from `tools/propose.py` (see "Draft tool" in
 [matching.md](matching.md)), one file for each original source file or object file. Names and
@@ -53,10 +53,12 @@ and columns.
 
 ## Next steps
 
-1. Run `tools/propose.py` over the rest: 0x0B4000 to 0x250000 and 0x32A000 to the end were
-   last searched with an older version of the tool or not at all.
-2. Find the source form that leaves the unused stack slot (see "Open patterns"). It blocks
-   the array code in about 160 functions, and script argument readers.
+1. Run `tools/propose.py` over the rest. Finished files are listed in
+   `local/propose/finished/`. Searches before 0x180000 used older versions of the tool, so
+   `--again` finds more there.
+2. 161 of the 498 functions with growing arrays, and about 70 others, leave an unused stack
+   slot. No source form or option of SNC 1.2.7503.0 does that. Logan's Shadow found the same
+   (its `docs/compiler-evidence.md`). It looks like a difference between compiler builds.
 3. Vector code needs inline assembly. Whether that may count as C++ is not decided.
 4. Clean up files that share code with The Omega Strain: backpack, grenade, taser, inventory,
    objective, checkpoint, hud.

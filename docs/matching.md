@@ -146,7 +146,8 @@ information in `config/<version>/classes.tsv` and `virtuals.tsv`.
 - `include/array.hh` is the growing array of `CosmosLib/Include/array.hh`. 498 functions
   (about 520 KB) contain its code for more space. The draft in the header gives the right
   instructions for `0x081A94` and `0x0F284C`, but retail has one more unused stack slot of
-  4 bytes. `min` is `__builtin_allegrex_min`.
+  4 bytes. About 30 ways to write it were tried. Logan's Shadow has the same difference in
+  hundreds of functions, so the original compiler is probably another build. `min` is `__builtin_allegrex_min`.
 
 These drafts do not match, and are not in `src/`.
 
