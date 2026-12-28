@@ -13,7 +13,7 @@ void func_0035A6F0(S35A6F0 *self, s32 arg1) {
     if (self) {
         self->unk0 = D_006C94C0;
         D_00672DE0 = 0;
-        if ((arg1 & 1)) {
+        if (arg1 & 1) {
             func_003EAF08(self);
         }
     }

@@ -30,6 +30,7 @@ void func_004AB258(void *, s32, s32, void *, s32, s32);
 void func_004C0D44(s32, s32);
 void func_004C0F08(s32, s32);
 s32 func_004CF1E4(void);
+void func_004CF25C(s32);
 void func_005017B0(s32, s32, void *);
 void func_00605BD0(s32, s32);
 
@@ -38,7 +39,7 @@ void func_00356FC4(S356FC4 *self, s32 arg1) {
     if (self) {
         self->unk0 = D_006C949C;
         D_006767D0 = 0;
-        if ((arg1 & 1)) {
+        if (arg1 & 1) {
             func_003EAF08(self);
         }
     }
@@ -77,7 +78,7 @@ void func_003574F0(S3574F0 *self, s32 arg1) {
     if (self) {
         self->unk4 = D_006A40B8;
         func_00401CEC(self, 0);
-        if ((arg1 & 1)) {
+        if (arg1 & 1) {
             func_003EAF08(self);
         }
     }
@@ -88,6 +89,15 @@ void func_0035754C(S35754C *self) {
     func_00605BD0(self->unk448, 2);
 }
 
+struct S35756C { PAD(0, 0x30); s32 unk30; };
+void func_0035756C(S35756C *self) {
+    if (self->unk30 != -1) {
+        func_004C0F08(self->unk30, 0);
+        func_004CF25C(self->unk30);
+        self->unk30 = -1;
+    }
+}
+
 struct S35775C { void *unk0; };
 void func_0035775C(S35775C *self, s32 arg1) {
     if (self) {
@@ -96,7 +106,7 @@ void func_0035775C(S35775C *self, s32 arg1) {
         func_004AB258((char *)self + 0x42C, 1, 0xC, (void *)func_003574F0, 0, 0);
         self->unk0 = D_006C949C;
         D_006767D0 = 0;
-        if ((arg1 & 1)) {
+        if (arg1 & 1) {
             func_003EAF08(self);
         }
     }
@@ -152,6 +162,17 @@ s32 func_00357A14(S357A14 *self) {
         return local.unkC;
     }
     return 0;
+}
+
+struct S357C58 { PAD(0, 4); s32 unk4; s32 unk8; s32 unkC; };
+s32 func_00357C58(S357C58 *self) {
+    s32 result;
+    if (self->unk8 < self->unkC) {
+        result = self->unk8 + self->unk4 - self->unkC;
+    } else {
+        result = self->unk8 - self->unkC;
+    }
+    return result;
 }
 
 struct S358018 { PAD(0, 0x41); u8 unk41; };

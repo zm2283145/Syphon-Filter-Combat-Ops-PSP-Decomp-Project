@@ -12,6 +12,19 @@ extern char D_006315B8[];
 extern char D_006315C4[];
 extern char D_006315D0[];
 void func_0034D478(void *, void *);
+void func_003D52C0(void *, s32);
+void func_003D5444(void *, s32);
+
+struct S34D884_4 : Virtuals<void, 10> { virtual void v11(s32, s32); };
+struct S34D884 { PAD(0, 4); S34D884_4 *unk4; PAD(8, 0x6C); void *unk6C; };
+void func_0034D884(S34D884 *self, s32 arg1, s32 arg2) {
+    if (self->unk6C) {
+        func_003D52C0(self->unk6C, 1);
+        func_003D5444(self->unk6C, 0);
+        func_003D52C0(self->unk6C, 0);
+    }
+    self->unk4->v11(arg1, arg2);
+}
 
 struct S34D908_4 : Virtuals<void, 5> { virtual void v6(); };
 struct S34D908 { PAD(0, 4); S34D908_4 *unk4; };

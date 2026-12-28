@@ -9,14 +9,14 @@ void func_0032F528(void *);
 void func_0032F608(void *);
 void func_0032F65C(void *);
 void func_0032F6B4(void *);
-void func_0032F70C(void *, s32);
+void func_0032F70C(void *, void *);
 void func_00333BA8(void *, void *, f32);
 
 void func_0032F520(s32 arg0) {}
 
 struct S32F818 { PAD(0, 0x20); void *unk20; PAD(0x24, 0x30); s8 unk30; PAD(0x31, 0xF0); s8 unkF0; };
 void func_0032F818(S32F818 *self, f32 f0) {
-    if ((self->unkF0 & 2)) {
+    if (self->unkF0 & 2) {
         func_0032F528(self);
         func_0032F608(self);
         func_0032F65C(self);

@@ -1,12 +1,11 @@
 /* Part of an original object file of CosmosLib that starts at 0x352B7C in US.
    Function, type and field names are not known. unkXX is a field at offset 0xXX. */
 #include "types.h"
+#include "inline.h"
 #include "virtual.h"
 
 extern "C" {
 
-struct R355F20 { PAD(0, 8); s32 unk8; PAD(0xC, 0x10); s32 unk10; };
-struct R355F98 { PAD(0, 8); s32 unk8; PAD(0xC, 0x10); s32 unk10; };
 struct G6F9490 { s32 unk0; s32 unk4; s32 unk8; };
 struct G6EC3E8 { s32 unk0; s32 unk4; s32 unk8; };
 
@@ -28,18 +27,21 @@ void func_0032DAD0(void *);
 void func_0032DB24(void *, s32);
 void func_0032DB80(void *, s32, s32);
 void func_0032DBE4(void *);
+void *func_00340FA8(void *);
 void func_00347228(void *, s32, s32);
 void func_00353AFC(void *, s32);
 s32 func_00354154(void *);
 void func_00354AEC(void *, void *, s32, s32, s32);
-R355F20 *func_00355F20(void *, void *);
-R355F98 *func_00355F98(void *, void *);
-s32 func_00356334(void *, void *);
+void func_00355E8C(void *, s32, s32, s32, s32);
+void *func_00355F20(void *, void *);
+void *func_00355F98(void *, void *);
+void *func_00356334(void *, void *);
 void *func_0035A534(void *, void *);
 s32 func_0035A72C(void *, void *, void *);
 s32 func_0035A984(void *, void *, void *, s32, s32);
 void func_003EAF08(void *);
 void func_00401CB4(void *);
+void func_0045D654(void *, void *);
 void *func_0045DA64(void *);
 void func_00461E58(void *, void *);
 void func_004A96E0(void *);
@@ -69,6 +71,21 @@ char *func_00353544(void) {
 
 s32 func_003535E4(void) {
     return 0;
+}
+
+struct S353EB8_local { s32 unk0; };
+struct S353EB8_table : Virtuals<void, 30> { virtual void v31(); };
+struct S353EB8 : S353EB8_table { PAD(4, 0x84); s32 unk84; };
+void func_00353EB8(S353EB8 *self, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    S353EB8_local local;
+    if (arg2 == 0x20) {
+        if (notEqual(self->unk84 + 1, 0)) {
+            local.unk0 = self->unk84;
+            func_0045D654((char *)self + 0x4C, func_00340FA8(&local));
+            self->v31();
+        }
+    }
+    func_00355E8C(self, arg1, arg2, arg3, arg4);
 }
 
 struct S353F7C {
@@ -107,7 +124,7 @@ void func_003542C4(S3542C4 *self, s32 arg1) {
     if (self) {
         self->unk0 = D_006C93EC;
         D_00661D64 = D_00661D64 - 1;
-        if ((arg1 & 1)) {
+        if (arg1 & 1) {
             func_003EAF08(self);
         }
     }
@@ -123,46 +140,93 @@ bool func_00354308(S354308 *self, S354308_arg1 *arg1) {
     return 0;
 }
 
+struct S3560D4_0r { PAD(0, 8); s32 unk8; PAD(0xC, 0x10); s32 unk10; };
 s32 func_003560D4(void *self, void *arg1) {
-    R355F20 *value = func_00355F20(self, arg1);
+    S3560D4_0r *value = (S3560D4_0r *)func_00355F20(self, arg1);
     if (value && value->unk8 == 1) {
         return value->unk10;
     }
     return 0;
 }
 
+struct S356118_0r { PAD(0, 8); s32 unk8; PAD(0xC, 0x10); s32 unk10; };
 s32 func_00356118(void *self, void *arg1) {
-    R355F20 *value = func_00355F20(self, arg1);
+    S356118_0r *value = (S356118_0r *)func_00355F20(self, arg1);
     if (value && value->unk8 == 2) {
         return value->unk10;
     }
     return 0;
 }
 
+struct S35615C_0r { PAD(0, 8); s32 unk8; PAD(0xC, 0x10); u8 unk10; };
+u8 func_0035615C(void *self, void *arg1) {
+    S35615C_0r *value = (S35615C_0r *)func_00355F20(self, arg1);
+    if (value && value->unk8 == 3) {
+        return value->unk10;
+    }
+    return 0;
+}
+
+struct S3561A0_0r { PAD(0, 8); s32 unk8; PAD(0xC, 0x10); s32 unk10; };
 s32 func_003561A0(void *self, void *arg1) {
-    R355F20 *value = func_00355F20(self, arg1);
+    S3561A0_0r *value = (S3561A0_0r *)func_00355F20(self, arg1);
     if (value && value->unk8 == 4) {
         return value->unk10;
     }
     return 0;
 }
 
+struct S3561E4_0r { PAD(0, 8); s32 unk8; PAD(0xC, 0x10); f32 unk10; };
+f32 func_003561E4(void *self, void *arg1) {
+    S3561E4_0r *value = (S3561E4_0r *)func_00355F20(self, arg1);
+    if (value && value->unk8 == 5) {
+        return value->unk10;
+    }
+    return 0.0f;
+}
+
+struct S356274_0r { PAD(0, 8); s32 unk8; PAD(0xC, 0x10); s32 unk10; };
 void func_00356274(void *self, void *arg1, s32 arg2) {
-    R355F98 *value = func_00355F98(self, arg1);
+    S356274_0r *value = (S356274_0r *)func_00355F98(self, arg1);
     value->unk8 = 2;
     value->unk10 = arg2;
 }
 
+struct S3562A4_0r { PAD(0, 8); s32 unk8; PAD(0xC, 0x10); s8 unk10; };
+void func_003562A4(void *self, void *arg1, u8 arg2) {
+    S3562A4_0r *value = (S3562A4_0r *)func_00355F98(self, arg1);
+    value->unk8 = 3;
+    value->unk10 = arg2;
+}
+
+struct S3562D4_0r { PAD(0, 8); s32 unk8; PAD(0xC, 0x10); s32 unk10; };
 void func_003562D4(void *self, void *arg1, s32 arg2) {
-    R355F98 *value = func_00355F98(self, arg1);
+    S3562D4_0r *value = (S3562D4_0r *)func_00355F98(self, arg1);
     value->unk8 = 4;
     value->unk10 = arg2;
 }
 
+struct S356304_0r { PAD(0, 8); s32 unk8; PAD(0xC, 0x10); f32 unk10; };
+void func_00356304(void *self, void *arg1, f32 f0) {
+    S356304_0r *value = (S356304_0r *)func_00355F98(self, arg1);
+    value->unk8 = 5;
+    value->unk10 = f0;
+}
+
 struct S3563E0 : Virtuals<void, 15> { virtual s32 v16(s32); };
-s32 func_003563E0(S3563E0 *self, s32 arg1) {
+void *func_003563E0(S3563E0 *self, s32 arg1) {
     s32 value = self->v16(arg1);
     return func_00356334(self, (void *)value);
+}
+
+struct S356BF8_0r { PAD(0, 0xC); u16 unkC; };
+s32 func_00356BF8(void *self, void *arg1) {
+    S356BF8_0r *value = (S356BF8_0r *)func_00356334(self, arg1);
+    s32 result = 0;
+    if (value) {
+        result = (value->unkC & 2) != 0;
+    }
+    return result;
 }
 
 struct S356C80 { PAD(0, 0x2C); f32 unk2C; f32 unk30; };
@@ -213,7 +277,7 @@ S358F80 *func_00358F80(S358F80 *self) {
 void func_00358FD0(void *arg0, s32 arg1) {
     if (arg0) {
         func_0032DB24((char *)arg0 + 0x100, 2);
-        if ((arg1 & 1)) {
+        if (arg1 & 1) {
             func_003EAF08(arg0);
         }
     }
@@ -243,19 +307,16 @@ s32 func_0035A5F4(void *self, void *arg1, s32 arg2, s32 arg3) {
     void *value3 = func_0035A534(self, arg1);
     s32 result;
     if (value3) {
-        s32 value6 = func_004AE41C(arg1, 0x5C);
+        s32 value2 = func_004AE41C(arg1, 0x5C);
         void *value;
-        if (value6) {
-            s32 value2 = value6 + 1;
-            value = (void *)value2;
+        if (value2) {
+            value = (void *)(value2 + 1);
         } else {
             value = arg1;
         }
-        s32 value4 = func_0035A72C(D_00672DE0, value, value3);
-        result = value4;
+        result = func_0035A72C(D_00672DE0, value, value3);
     } else {
-        s32 value5 = func_0035A984(D_00672DE0, arg1, 0, arg2, arg3);
-        result = value5;
+        result = func_0035A984(D_00672DE0, arg1, 0, arg2, arg3);
     }
     return result;
 }

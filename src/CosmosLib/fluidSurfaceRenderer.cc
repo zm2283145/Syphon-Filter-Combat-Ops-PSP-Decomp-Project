@@ -6,7 +6,7 @@ extern "C" {
 
 extern s8 D_006617B8;
 void func_00334984(void *, s32, s32);
-void func_003EB180(s32, s32);
+void func_003EB180(void *, s32);
 s32 func_003EB3C0(s32);
 s32 func_003EB414(s32);
 
@@ -16,7 +16,7 @@ u8 func_00335698(S335698 *self) {
 }
 
 struct S3356A0 { PAD(0, 3); u8 unk3; s32 unk4; };
-s32 func_003356A0(S3356A0 *self, s32 arg1, s32 arg2) {
+s32 func_003356A0(S3356A0 *self, void *arg1, s32 arg2) {
     func_003EB180(arg1, self->unk4);
     func_003EB180(arg1, self->unk3 & 0xFF);
     return 1;

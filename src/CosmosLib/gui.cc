@@ -1,23 +1,52 @@
 /* CosmosLib/gui.cc: the original file, named by the error checks in it.
    Function, type and field names are not known. unkXX is a field at offset 0xXX. */
 #include "types.h"
+#include "inline.h"
 #include "virtual.h"
 
 extern "C" {
 
+struct P661BF8 : Virtuals<void, 0> { virtual void v1(s32); };
+
+extern char D_006311A8[];
 extern char D_0063124C[];
-extern s32 D_00661BFC;
+extern P661BF8 *D_00661BF8;
+extern void *D_00661BFC;
 extern u8 D_00661C00;
+extern char D_00661C40[];
+extern s32 D_00661D64;
+void func_00347650(void *, void *, s32);
+void func_0034E8B4(void *, s32);
 void func_00350974(void *, s32, s32, s32, s32);
 void func_00354C1C(void *);
+void func_00354CFC(void *, s32, s32, s32);
 void func_00354D88(void *);
 void func_00354DAC(void *);
+void func_003EAB58(void *, s32);
 
 u8 func_00346960(void) {
     return D_00661C00;
 }
 
-s32 func_00346A30(void) {
+void func_0034696C(void) {
+    if (D_00661C00) {
+        func_003EAB58(D_006311A8, 0x2E);
+        P661BF8 *value = D_00661BF8;
+        if (value) {
+            value->v1(3);
+        }
+        D_00661BF8 = 0;
+        func_003EAB58(D_006311A8, 0x31);
+        func_0034E8B4(D_00661BFC, 3);
+        D_00661BFC = 0;
+    }
+    if (D_00661D64) {
+        D_00661D64 = 0;
+    }
+    *(s8 *)&D_00661C00 = 0;
+}
+
+void *func_00346A30(void) {
     return D_00661BFC;
 }
 
@@ -122,11 +151,26 @@ void func_00347604(S347604 *self) {
 
 void func_00347648(void) {}
 
+struct S348234 { PAD(0, 0xC); u16 unkC; PAD(0xE, 0x58); s32 unk58; };
+void func_00348234(S348234 *self, s32 arg1, void *arg2) {
+    if (notEqual(self->unkC & 0x100, 0) && arg1 == self->unk58) {
+        func_00347650(arg2, D_00661C40, 0);
+    }
+}
+
 struct S34827C { PAD(0, 0x94); s32 unk94; s32 unk98; };
 void func_0034827C(S34827C *self, s32 arg1, s32 arg2, s32 arg3) {
     if (self->unk98) {
         ((void (*)(s32, s32, s32, s32))self->unk94)(arg1, arg2, arg3, self->unk98);
     }
+}
+
+void func_003482C8(void *self, s32 arg1, s32 arg2) {
+    func_00354CFC(self, 0x17, arg1, arg2);
+}
+
+void func_003482EC(void *self, s32 arg1, s32 arg2) {
+    func_00354CFC(self, 0x18, arg1, arg2);
 }
 
 char *func_00348310(void) {

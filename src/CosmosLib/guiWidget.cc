@@ -7,7 +7,9 @@ extern "C" {
 extern char D_00631C14[];
 struct S35448C;
 void func_0035448C(S35448C *self);
-void func_00354CFC(void *, s32, s32, s32);
+s32 func_00354AEC(void *, void *, s32, s32, s32);
+struct S354CFC;
+s32 func_00354CFC(S354CFC *self, s32 arg1, s32 arg2, s32 arg3);
 void func_003EAB58(void *, s32);
 void func_003EABB4(s32);
 void func_003EAF08(void *);
@@ -34,7 +36,7 @@ void func_003544E4(S3544E4 *self, s32 arg1) {
             func_003EAB58(D_00631C14, 0x379);
             func_003EABB4(self->unkC);
         }
-        if ((arg1 & 1)) {
+        if (arg1 & 1) {
             func_003EAF08(self);
         }
     }
@@ -53,12 +55,27 @@ void func_003547AC(S3547AC *self, S3547AC_arg1 *arg1) {
     }
 }
 
-void func_00354D88(void *self) {
-    func_00354CFC(self, 0, 0, 0);
+struct S354CFC { PAD(0, 0x14); s32 unk14; };
+struct S354CFC_0p { PAD(0, 0x14); s32 unk14; };
+s32 func_00354CFC(S354CFC *self, s32 arg1, s32 arg2, s32 arg3) {
+    s32 value2 = self->unk14;
+    if (value2) {
+        S354CFC_0p *value = (S354CFC_0p *)value2;
+        for (; value; value = (S354CFC_0p *)value->unk14) {
+            if (func_00354AEC(self, value, arg1, arg2, arg3)) {
+                return 1;
+            }
+        }
+    }
+    return 0;
 }
 
-void func_00354DAC(void *self) {
-    func_00354CFC(self, 1, 0, 0);
+void func_00354D88(s32 self) {
+    func_00354CFC((S354CFC *)self, 0, 0, 0);
+}
+
+void func_00354DAC(s32 self) {
+    func_00354CFC((S354CFC *)self, 1, 0, 0);
 }
 
 s32 func_00354DD0(void) {
@@ -75,8 +92,8 @@ void func_00354DE8(S354DE8 *self) {
     self->unkC = self->unkC & -5;
 }
 
-void func_00355DE0(void *self) {
-    func_00354CFC(self, 2, 0, 0);
+void func_00355DE0(s32 self) {
+    func_00354CFC((S354CFC *)self, 2, 0, 0);
 }
 
 struct S355F7C { s32 unk0; s32 unk4; s32 unk8; s32 unkC; s32 unk10; };

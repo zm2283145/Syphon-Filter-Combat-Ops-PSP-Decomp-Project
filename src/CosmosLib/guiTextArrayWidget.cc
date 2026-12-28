@@ -20,6 +20,16 @@ void func_003EAF08(void *);
 void func_0045D2C8(void *, s32);
 void func_00473EC4(void *, void *);
 
+struct S351518_C4_0 { s32 unk0; PAD(4, 6); u16 unk6; };
+struct S351518_C4 { S351518_C4_0 *unk0[1]; };
+struct S351518 { PAD(0, 0xC4); S351518_C4 *unkC4; PAD(0xC8, 0xCA); u16 unkCA; };
+s32 func_00351518(S351518 *self, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    if ((u32)arg2 < (u32)self->unkCA && self->unkC4->unk0[arg2] && (u32)arg1 < (u32)self->unkC4->unk0[arg2]->unk6) {
+        return self->unkC4->unk0[arg2]->unk0 + arg1 * 48;
+    }
+    return 0;
+}
+
 s32 func_003519E8(void *self) {
     if (func_00347418(self)) {
         return 1;
@@ -79,7 +89,7 @@ void func_005D4BF8(S5D4BF8 *self, s32 arg1) {
     if (self) {
         self->unk0 = D_006A3C18;
         func_003536E0(self, 0);
-        if ((arg1 & 1)) {
+        if (arg1 & 1) {
             func_003EAF08(self);
         }
     }

@@ -13,8 +13,10 @@ void func_0033D36C(void *);
 void func_00341598(void *, void *, s32, void *);
 void func_00341C14(void *);
 void func_003EAB58(void *, s32);
+void func_003EB2D8(void *, void *);
 void func_0040869C(void *, s32);
 void func_0040C7B0(s32, void *, s32);
+void *func_00468F08(void *);
 void func_00469100(void *, void *);
 
 struct S33D418_local { s32 unk0; };
@@ -73,7 +75,23 @@ void func_0033D688(S33D688 *self) {
 
 void func_0033D6F0(void) {}
 
+struct S33DBAC { PAD(0, 0x38); void *unk38; PAD(0x3C, 0x5C); s32 unk5C; };
+s32 func_0033DBAC(S33DBAC *self, void *arg1) {
+    if (self->unk38 && self->unk5C) {
+        func_003EB2D8(arg1, func_00468F08(self->unk38));
+    }
+    return 1;
+}
+
 void func_0033DBFC(void) {}
+
+s32 func_0033DE9C(s32 arg0) {
+    return arg0;
+}
+
+s32 func_0033DEA4(s32 arg0) {
+    return arg0;
+}
 
 void func_0033E048(s32 arg0) {}
 
@@ -98,8 +116,9 @@ void func_0033E0CC(S33E0CC *self, s32 arg1) {
 
 struct S33E424 { PAD(0, 0x4C); void *unk4C; PAD(0x50, 0x61); s8 unk61; };
 void func_0033E424(S33E424 *self) {
+    void *value = self->unk4C;
     self->unk61 = 0;
-    if (self->unk4C) {
+    if (value) {
         func_003EAB58(D_00630E20, 1210);
         func_0040869C(self->unk4C, 3);
         self->unk4C = 0;

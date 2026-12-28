@@ -21,10 +21,9 @@ void func_00350CB4(S350CB4 *self, s32 arg1) {
     if (arg1 < value2) {
         value = value2;
     } else {
-        s32 value4 = self->unk70;
         s32 value3 = arg1;
-        if (value4 < arg1) {
-            value3 = value4;
+        if (self->unk70 < arg1) {
+            value3 = self->unk70;
         }
         value = value3;
     }
@@ -67,7 +66,7 @@ void func_005D4B9C(S5D4B9C *self, s32 arg1) {
     if (self) {
         self->unk0 = D_006A39C8;
         func_003545BC(self, 0);
-        if ((arg1 & 1)) {
+        if (arg1 & 1) {
             func_003EAF08(self);
         }
     }

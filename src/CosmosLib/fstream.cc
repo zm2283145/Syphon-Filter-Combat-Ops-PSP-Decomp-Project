@@ -41,8 +41,7 @@ s32 func_0033ADF0(S33ADF0 *self) {
     self->unk4 = 0;
     s32 value = 0;
     if (self->unk8) {
-        s32 value2 = self->unk8 + 0x108;
-        value = value2;
+        value = self->unk8 + 0x108;
     }
     func_0033AA78((S33AA78 *)value);
     return 1;

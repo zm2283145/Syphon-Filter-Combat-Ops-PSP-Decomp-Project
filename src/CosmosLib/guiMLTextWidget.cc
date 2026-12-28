@@ -130,7 +130,7 @@ void func_005D4B40(S5D4B40 *self, s32 arg1) {
     if (self) {
         self->unk0 = D_006A38B8;
         func_003545BC(self, 0);
-        if ((arg1 & 1)) {
+        if (arg1 & 1) {
             func_003EAF08(self);
         }
     }
