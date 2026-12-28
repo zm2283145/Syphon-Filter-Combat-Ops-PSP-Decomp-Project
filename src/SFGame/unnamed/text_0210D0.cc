@@ -7,32 +7,62 @@
 
 extern "C" {
 
+struct P673190 { PAD(0, 0x154); s32 unk154; };
+
+extern char D_00608260[];
 extern char D_00608274[];
+extern char D_00608320[];
+extern char D_00608334[];
+extern char D_0060834C[];
+extern char D_00608358[];
 extern char D_00608370[];
+extern char D_00608380[];
+extern char D_006083D0[];
+extern f32 D_00651E48;
+extern s32 D_00651E4C;
+extern s32 D_00651E54;
+extern s32 D_00651E58;
+extern s32 D_00651E5C;
+extern s32 D_00651E60;
 extern s32 D_00661AF0;
+extern P673190 *D_00673190;
 extern s32 D_00673E14;
 extern char D_0067421C[];
 extern char D_006745E4[];
+extern char D_00674928[];
 extern char D_00674960[];
 extern char D_006749D0[];
 extern char D_006A14B0[];
 extern char D_006A66A8[];
 extern char D_006C1E54[];
 extern char D_006C1E8C[];
+extern char D_006C1ED8[];
 extern char D_006EA360[];
+extern char D_006EAC00[];
 extern s32 D_006EB1C4;
 extern char D_006EB1C8[];
 extern s32 D_006EB1CC;
+extern char D_006EB1D0[];
 extern s32 D_006EB1D4;
+extern char D_006EB1D8[];
 extern s32 D_006EB1DC;
 extern char D_006EB1E0[];
 extern s32 D_006EB1E4;
+extern void *D_006EB1E8;
 extern char D_006EB1EC[];
 void func_00021264(void *, s32);
+void func_00024584(s32 arg0);
+void func_00024958(s32 arg0, s32 arg1);
+void func_00024AA4(s32 arg0, s32 arg1);
 struct S24CC4;
 void func_00024CC4(S24CC4 *self, s32 arg1);
 void func_00024E64(void *, s32, s32);
-void func_00024FCC(void *, s32);
+struct S24FCC;
+void func_00024FCC(S24FCC *self, s32 arg1);
+void func_0002540C(s32 arg0);
+void func_00025494(s32 arg0);
+void func_0002550C(s32 arg0);
+void func_0002557C(s32 arg0);
 void func_000EFA24(void *, s32);
 void func_001F9CEC(void *, f32);
 void func_001F9DF4(void *);
@@ -46,7 +76,9 @@ void func_003F90E8(void *);
 void func_003F9124(s32, s32);
 void func_003F919C(void *);
 void func_003F9518(void *);
+s32 func_003F95A4(void *, void *, void *, s32);
 void func_003F96C8(void *);
+void func_0045CA98(void *, void *, s32);
 
 struct S210D0 { PAD(0, 0x3C); s32 unk3C; };
 void *func_000210D0(S210D0 *self) {
@@ -287,6 +319,14 @@ void func_00023DBC(S23DBC *self, u8 arg1) {
     self->unk2D = (self->unk2D & -9) | (arg1 & 1) << 3;
 }
 
+struct S23DE0 { PAD(0, 0x2C); u32 bit2C_0 : 3; u8 bit2C_3 : 1; u32 : 28; };
+bool func_00023DE0(S23DE0 *self) {
+    if (equal(self->bit2C_0, 3)) {
+        return self->bit2C_3 != 0;
+    }
+    return 0;
+}
+
 struct S23E18 { PAD(0, 0x3C); s32 unk3C; };
 void *func_00023E18(S23E18 *self) {
     void *result;
@@ -404,6 +444,13 @@ void func_00023F90(S23F90 *self, s32 arg1) {
     }
 }
 
+s32 func_0002411C(void) {
+    if (D_00673190->unk154) {
+        return D_00673190->unk154 + 0x490;
+    }
+    return (s32)D_006EAC00;
+}
+
 void func_000242A4(void) {}
 
 struct S242AC { PAD(0, 0x28); void *unk28; };
@@ -450,6 +497,12 @@ void func_00024584(s32 arg0) {
     ((void (*)(void *, s32, s32))D_00661AF0)(&local, arg0, 0);
     local.unk28 = D_006A66A8;
     func_003EB77C(&local, 0);
+}
+
+void func_00024628(void) {
+    D_00651E48 = 32.0f;
+    D_00651E4C = func_003F95A4((void *)func_00024584, &D_006EB1C4, D_00608260, 1);
+    *(s32 *)D_006EB1C8 = (s32)D_00608260;
 }
 
 char *func_00024688(void) {
@@ -540,6 +593,14 @@ void func_00024760(void) {}
 struct S24768 { PAD(0, 0x2D); s8 unk2D; };
 void func_00024768(S24768 *self, u8 arg1) {
     self->unk2D = (self->unk2D & -9) | (arg1 & 1) << 3;
+}
+
+struct S2478C { PAD(0, 0x2C); u32 bit2C_0 : 3; u8 bit2C_3 : 1; u32 : 28; };
+bool func_0002478C(S2478C *self) {
+    if (equal(self->bit2C_0, 3)) {
+        return self->bit2C_3 != 0;
+    }
+    return 0;
 }
 
 struct S247C4 { PAD(0, 0x3C); s32 unk3C; };
@@ -704,6 +765,27 @@ void func_00024EE4(S24EE4 *self) {
     func_003F919C(self->unk30);
 }
 
+struct S24FCC_local { s32 unk0; s32 unk4; };
+struct S24FCC {
+    PAD(0, 8);
+    s32 unk8;
+    PAD(0xC, 0x20);
+    s32 unk20;
+    PAD(0x24, 0x2C);
+    s32 unk2C;
+    s32 unk30;
+};
+void func_00024FCC(S24FCC *self, s32 arg1) {
+    S24FCC_local local;
+    self->unk8 = readLong();
+    func_003F90E8(&local);
+    self->unk2C = local.unk0;
+    func_003F90E8(&local.unk4);
+    self->unk30 = local.unk4;
+    self->unk20 = 1;
+    ((void (*)(void *, s32, s32))D_00661AF0)(self, arg1, 1);
+}
+
 s32 func_000250B4(void) {
     return D_006EB1E4;
 }
@@ -726,6 +808,40 @@ S25184 *func_00025184(S25184 *self) {
     return self;
 }
 
+struct S2540C_local_30 { char unk0[1]; };
+struct S2540C_local {
+    PAD(0, 0x28);
+    void *unk28;
+    s32 unk2C;
+    S2540C_local_30 unk30;
+    PAD(0x31, 0x70);
+};
+void func_0002540C(s32 arg0) {
+    S2540C_local local;
+    func_003EB70C(&local, D_006EB1D0);
+    local.unk28 = D_006A66A8;
+    local.unk28 = D_00674928;
+    local.unk2C = 0;
+    func_0045CA98(&local.unk30, D_00608380, 0x40);
+    func_003F96C8(&local);
+    func_00024958((s32)&local, arg0);
+    local.unk28 = D_006A66A8;
+    func_003EB77C(&local, 0);
+}
+
+struct S25494_local { PAD(0, 0x20); s32 unk20; PAD(0x24, 0x28); void *unk28; PAD(0x2C, 0x30); };
+void func_00025494(s32 arg0) {
+    S25494_local local;
+    func_003EB70C(&local, D_006EB1D8);
+    local.unk28 = D_006A66A8;
+    local.unk28 = D_006C1ED8;
+    local.unk20 = 2;
+    func_003F96C8(&local);
+    func_00024AA4((s32)&local, arg0);
+    local.unk28 = D_006A66A8;
+    func_003EB77C(&local, 0);
+}
+
 struct S2550C_local { PAD(0, 0x28); void *unk28; PAD(0x2C, 0x34); };
 void func_0002550C(s32 arg0) {
     S2550C_local local;
@@ -743,9 +859,21 @@ void func_0002557C(s32 arg0) {
     S2557C_local local;
     func_00024E64(&local, 0, 0);
     func_003F96C8(&local);
-    func_00024FCC(&local, arg0);
+    func_00024FCC((S24FCC *)&local, arg0);
     local.unk28 = D_006A66A8;
     func_003EB77C(&local, 0);
+}
+
+void func_000255D8(void) {
+    D_00651E54 = func_003F95A4((void *)func_0002540C, &D_006EB1CC, D_00608320, 1);
+    *(s32 *)D_006EB1D0 = (s32)D_00608320;
+    D_00651E58 = func_003F95A4((void *)func_00025494, &D_006EB1D4, D_00608334, 1);
+    *(s32 *)D_006EB1D8 = (s32)D_00608334;
+    *(s32 *)D_006EB1EC = (s32)D_006083D0;
+    D_00651E5C = func_003F95A4((void *)func_0002550C, &D_006EB1DC, D_0060834C, 1);
+    *(s32 *)D_006EB1E0 = (s32)D_0060834C;
+    D_00651E60 = func_003F95A4((void *)func_0002557C, &D_006EB1E4, D_00608358, 1);
+    D_006EB1E8 = D_00608358;
 }
 
 struct S256D4 { PAD(0, 8); s8 unk8; PAD(9, 0xA); s16 unkA; };
@@ -798,6 +926,14 @@ void func_00025744(void) {}
 struct S2574C { PAD(0, 0x2D); s8 unk2D; };
 void func_0002574C(S2574C *self, u8 arg1) {
     self->unk2D = (self->unk2D & -9) | (arg1 & 1) << 3;
+}
+
+struct S25770 { PAD(0, 0x2C); u32 bit2C_0 : 3; u8 bit2C_3 : 1; u32 : 28; };
+bool func_00025770(S25770 *self) {
+    if (equal(self->bit2C_0, 3)) {
+        return self->bit2C_3 != 0;
+    }
+    return 0;
 }
 
 struct S5BB868 { PAD(0, 0x28); void *unk28; };

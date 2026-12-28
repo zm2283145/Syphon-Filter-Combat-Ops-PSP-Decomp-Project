@@ -4,26 +4,32 @@
 
 extern "C" {
 
-struct R20E494 { s32 unk0; };
-
+extern char D_006077E0[];
 extern char D_006077EC[];
 extern char D_00607884[];
+extern s32 D_006519E8;
 extern s32 D_00661AF0;
 extern char D_006738E0[];
+extern char D_00673930[];
 extern s32 D_00673980;
 extern char D_006A66A8[];
 extern char D_006C193C[];
 extern s32 D_006EAC20;
 extern char D_006EAC24[];
 extern s32 D_006EAC28;
+extern char D_006EAC2C[];
 struct S10164;
 void func_00010164(S10164 *self, s32 arg1);
-R20E494 *func_0020E494(s32);
+void func_00010284(s32 arg0);
+void func_000104EC(void *);
+void func_00012130(void *, s32);
+void *func_0020E494(s32);
 void func_003EAF08(void *);
 void func_003EB70C(void *, void *);
 void func_003EB77C(void *, s32);
 void func_003F90E8(void *);
 void func_003F919C(void *);
+s32 func_003F95A4(void *, void *, void *, s32);
 void func_003F96C8(void *);
 
 char *func_000100E0(void) {
@@ -71,12 +77,18 @@ void func_00010284(s32 arg0) {
     func_003EB77C(&local, 0);
 }
 
+void func_000102F4(void) {
+    D_006519E8 = func_003F95A4((void *)func_00010284, &D_006EAC20, D_006077E0, 1);
+    *(s32 *)D_006EAC24 = (s32)D_006077E0;
+}
+
 struct S115E4 { PAD(0, 0x20); s8 unk20; PAD(0x21, 0x44); s32 unk44; };
 struct S115E4_arg1 { s32 unk0; };
+struct S115E4_0r { s32 unk0; };
 void func_000115E4(S115E4 *self, S115E4_arg1 *arg1, u8 arg2) {
     self->unk20 = self->unk20 | 0x20;
     self->unk20 = (self->unk20 & -0x41) | (arg2 & 1) << 6;
-    self->unk44 = func_0020E494(arg1->unk0)->unk0;
+    self->unk44 = ((S115E4_0r *)func_0020E494(arg1->unk0))->unk0;
 }
 
 struct S11640 { void *unk0; };
@@ -107,6 +119,26 @@ char *func_000116B8(void) {
 
 s32 func_0001290C(void) {
     return D_006EAC28;
+}
+
+struct S12C20_local_30 { char unk0[1]; };
+struct S12C20_local {
+    PAD(0, 0x28);
+    void *unk28;
+    PAD(0x2C, 0x30);
+    S12C20_local_30 unk30;
+    PAD(0x31, 0xB0);
+};
+void func_00012C20(s32 arg0) {
+    S12C20_local local;
+    func_003EB70C(&local, D_006EAC2C);
+    local.unk28 = D_006A66A8;
+    local.unk28 = D_00673930;
+    func_000104EC(&local.unk30);
+    func_003F96C8(&local);
+    func_00012130(&local, arg0);
+    local.unk28 = D_006A66A8;
+    func_003EB77C(&local, 0);
 }
 
 struct S5BB2E8 { PAD(0, 0x28); void *unk28; };

@@ -70,6 +70,7 @@ void func_004228F4(void *, void *);
 void func_004A96E0(void *);
 void func_006058E0(s32);
 void func_00605928(void);
+void func_00605978(s32);
 void func_00605980(void);
 
 struct S257A8 { PAD(0, 0x3C); s32 unk3C; };
@@ -246,6 +247,10 @@ void func_00025BAC(s32 arg0) {
     func_006058E0(arg0 + 4);
 }
 
+void func_00025BC8(s32 arg0, s32 arg1) {
+    func_00605978(arg1);
+}
+
 void func_00025BE4(void) {
     func_00605928();
 }
@@ -364,6 +369,14 @@ void func_000261F8(void) {}
 struct S26200 { PAD(0, 0x2D); s8 unk2D; };
 void func_00026200(S26200 *self, u8 arg1) {
     self->unk2D = (self->unk2D & -9) | (arg1 & 1) << 3;
+}
+
+struct S26224 { PAD(0, 0x2C); u32 bit2C_0 : 3; u8 bit2C_3 : 1; u32 : 28; };
+bool func_00026224(S26224 *self) {
+    if (equal(self->bit2C_0, 3)) {
+        return self->bit2C_3 != 0;
+    }
+    return 0;
 }
 
 struct S2625C { PAD(0, 0x3C); s32 unk3C; };
@@ -604,6 +617,14 @@ void func_00027794(void) {}
 struct S2779C { PAD(0, 0x2D); s8 unk2D; };
 void func_0002779C(S2779C *self, u8 arg1) {
     self->unk2D = (self->unk2D & -9) | (arg1 & 1) << 3;
+}
+
+struct S277C0 { PAD(0, 0x2C); u32 bit2C_0 : 3; u8 bit2C_3 : 1; u32 : 28; };
+bool func_000277C0(S277C0 *self) {
+    if (equal(self->bit2C_0, 3)) {
+        return self->bit2C_3 != 0;
+    }
+    return 0;
 }
 
 s32 func_000277F8(void) {

@@ -5,7 +5,9 @@
 
 extern "C" {
 
+extern char D_00606EC8[];
 extern char D_00606EE0[];
+extern s32 D_00651800;
 extern s32 D_00661AF0;
 extern char D_00672BA8[];
 extern s32 D_00672DDC;
@@ -19,9 +21,11 @@ extern s32 D_006E4A94;
 extern char D_006E4A98[];
 struct S9B8;
 void func_000009B8(S9B8 *self, s32 arg1);
+void func_00000AE4(s32 arg0);
 void func_003EAF08(void *);
 void func_003EB70C(void *, void *);
 void func_003EB77C(void *, s32);
+s32 func_003F95A4(void *, void *, void *, s32);
 void func_003F96C8(void *);
 void func_00605D90(void);
 
@@ -72,6 +76,11 @@ void func_00000AE4(s32 arg0) {
     func_000009B8((S9B8 *)&local, arg0);
     local.unk28 = D_006A66A8;
     func_003EB77C(&local, 0);
+}
+
+void func_00000B54(void) {
+    D_00651800 = func_003F95A4((void *)func_00000AE4, &D_006E4A94, D_00606EC8, 1);
+    *(s32 *)D_006E4A98 = (s32)D_00606EC8;
 }
 
 struct SCB0 { void *unk0; };

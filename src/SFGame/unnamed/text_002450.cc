@@ -6,8 +6,6 @@
 
 extern "C" {
 
-struct R20520C { s32 unk0[1]; };
-struct R1D30BC { PAD(0, 0x8E4); void *unk8E4; };
 struct G6E4AF0 { PAD(0, 0x108); void *unk108; };
 struct P672E7C { PAD(0, 0x18); s8 unk18; };
 struct G6EA358_0 { s32 unk0[1]; };
@@ -49,12 +47,12 @@ void func_00004CBC(void *);
 s32 func_0006B974(void);
 s32 func_0006BAA0(void);
 void func_001808D8(void *, s32);
-R1D30BC *func_001D30BC(void *);
+void *func_001D30BC(void *);
 void func_001FE300(void *, s32, s32, s32, s32);
 s32 func_001FE4F8(void *);
 s32 func_001FE6DC(void *, s32);
 s32 func_001FEA20(void *);
-R20520C *func_0020520C(void);
+void *func_0020520C(void);
 void func_00205214(void *);
 void func_00253A78(void *);
 void func_00345D78(void);
@@ -110,9 +108,10 @@ void func_00002680(s32 arg0) {
 }
 
 struct S2718_local { char unk0[12]; };
+struct S2718_0r { s32 unk0[1]; };
 void func_00002718(s32 arg0) {
     S2718_local local;
-    R20520C *value = func_0020520C();
+    S2718_0r *value = (S2718_0r *)func_0020520C();
     if (value) {
         for (s32 i = 0; (u32)i < 0x20u; i++) {
             func_0045CC18(&local, 9, D_006071AC, i);
@@ -121,11 +120,12 @@ void func_00002718(s32 arg0) {
     }
 }
 
+struct S27A0_0r { PAD(0, 0x8E4); void *unk8E4; };
 void func_000027A0(s32 arg0) {
     if (!func_0006B974()) {
         if (!func_0006BAA0()) {
             if (!func_003D09B4(D_00672E70, D_0060716C, 0)) {
-                func_00253A78(func_001D30BC(D_006E4AF0.unk108)->unk8E4);
+                func_00253A78(((S27A0_0r *)func_001D30BC(D_006E4AF0.unk108))->unk8E4);
             }
         }
     }
@@ -281,6 +281,14 @@ void func_0000470C(void) {}
 struct S4714 { PAD(0, 0x2D); s8 unk2D; };
 void func_00004714(S4714 *self, u8 arg1) {
     self->unk2D = (self->unk2D & -9) | (arg1 & 1) << 3;
+}
+
+struct S4738 { PAD(0, 0x2C); u32 bit2C_0 : 3; u8 bit2C_3 : 1; u32 : 28; };
+bool func_00004738(S4738 *self) {
+    if (equal(self->bit2C_0, 3)) {
+        return self->bit2C_3 != 0;
+    }
+    return 0;
 }
 
 struct S4770 { PAD(0, 0x3C); s32 unk3C; };
@@ -512,6 +520,14 @@ void func_000063A8(void) {}
 struct S63B0 { PAD(0, 0x2D); s8 unk2D; };
 void func_000063B0(S63B0 *self, u8 arg1) {
     self->unk2D = (self->unk2D & -9) | (arg1 & 1) << 3;
+}
+
+struct S63D4 { PAD(0, 0x2C); u32 bit2C_0 : 3; u8 bit2C_3 : 1; u32 : 28; };
+bool func_000063D4(S63D4 *self) {
+    if (equal(self->bit2C_0, 3)) {
+        return self->bit2C_3 != 0;
+    }
+    return 0;
 }
 
 struct S5BAF34 { PAD(0, 0xC); void *unkC; };

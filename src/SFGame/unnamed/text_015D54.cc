@@ -1,6 +1,7 @@
 /* Part of an original object file of SFGame that starts at 0x015D54 in US.
    Function, type and field names are not known. unkXX is a field at offset 0xXX. */
 #include "types.h"
+#include "inline.h"
 #include "virtual.h"
 
 extern "C" {
@@ -94,6 +95,14 @@ void func_00015F54(void) {}
 struct S15F5C { PAD(0, 0x2D); s8 unk2D; };
 void func_00015F5C(S15F5C *self, u8 arg1) {
     self->unk2D = (self->unk2D & -9) | (arg1 & 1) << 3;
+}
+
+struct S15F80 { PAD(0, 0x2C); u32 bit2C_0 : 3; u8 bit2C_3 : 1; u32 : 28; };
+bool func_00015F80(S15F80 *self) {
+    if (equal(self->bit2C_0, 3)) {
+        return self->bit2C_3 != 0;
+    }
+    return 0;
 }
 
 struct S15FB8 { PAD(0, 0x3C); s32 unk3C; };

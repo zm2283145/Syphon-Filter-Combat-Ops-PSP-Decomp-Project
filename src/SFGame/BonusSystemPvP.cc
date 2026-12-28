@@ -6,9 +6,6 @@
 
 extern "C" {
 
-struct R4A9C3C_data { PAD(0, 0x14); };
-struct R4A9C3C : Virtuals<R4A9C3C_data, 278> { virtual void v279(s32); };
-
 extern char D_005ED588[];
 extern char D_005ED59C[];
 extern char D_005ED5B0[];
@@ -38,22 +35,36 @@ extern char D_005ED794[];
 extern char D_005ED7A8[];
 extern char D_00607A04[];
 extern char D_00607A08[];
+extern char D_00607A4C[];
+extern char D_00607A54[];
+extern char D_00607A60[];
 extern s32 D_00651A14[];
 extern s32 D_0066C398;
+extern void *D_00672E60;
 extern char D_0068E4CC[];
 extern char D_006A66A8[];
 extern char D_006C1984[];
 extern char D_006C1A34[];
 extern s32 D_006EAC40;
 extern char D_006EAC44[];
+void func_000026A0(void *, void *, s32);
+s32 func_00012F04(void *, s32);
+void func_000131B0(void *);
 void func_000133F0(s32 arg0, s32 arg1, s32 arg2);
+struct S1442C;
+S1442C *func_0001442C(S1442C *self);
+void func_000CABC8(void *);
+void func_00340FD8(void *, void *);
 void func_003EAF08(void *);
 void func_003EB70C(void *, void *);
 void func_003EB77C(void *, s32);
 void func_003F96C8(void *);
 void func_004228B8(void *);
 void func_00422924(void *, void *);
-R4A9C3C *func_004A9C3C(void *, void *, void *);
+void func_0045CA98(void *, void *, s32);
+void func_0045CC18(void *, s32, void *, ...);
+void *func_004A9C3C(void *, void *, void *);
+void func_004AAFD4(void *, s32, s32, void *);
 
 struct S12D20 { void *unk0; };
 void func_00012D20(S12D20 *self, s32 arg1) {
@@ -162,6 +173,41 @@ S1442C *func_0001442C(S1442C *self) {
     return self;
 }
 
+struct S1443C_local_4 { char unk0[1]; };
+struct S1443C_local {
+    s32 unk0;
+    S1443C_local_4 unk4;
+    PAD(5, 0x24);
+    s32 unk24;
+    s32 unk28;
+    PAD(0x2C, 0x30);
+    s32 unk30;
+    PAD(0x34, 0x40);
+    s32 unk40;
+    s32 unk44;
+};
+struct S1443C { PAD(0, 0x2C); s32 unk2C; };
+void func_0001443C(S1443C *self) {
+    S1443C_local local;
+    s32 value = func_00012F04(self, self->unk2C);
+    func_0045CA98(&local.unk4, D_00607A54, 0x20);
+    func_0045CC18(&local.unk4, 0x20, D_00607A4C, &local.unk4, D_00651A14[value]);
+    func_004AAFD4(&local.unk28, 2, 0xC, (void *)func_0001442C);
+    local.unk44 = -1;
+    local.unk24 = 1;
+    local.unk40 = 0;
+    func_00340FD8(&local, &local.unk4);
+    s32 value2 = local.unk0;
+    local.unk28 = 2;
+    local.unk44 = value2;
+    local.unk30 = value;
+    func_000CABC8(&local.unk24);
+    func_000131B0(self);
+    if (D_00672E60) {
+        func_000026A0(D_00672E60, D_00607A60, value * 2);
+    }
+}
+
 void func_0001453C(s32 arg0, s32 arg1) {
     func_000133F0(arg0, arg1, 1);
 }
@@ -200,6 +246,8 @@ s32 func_000148FC(S148FC *self) {
 
 struct S14904_local { PAD(0, 0x1C); s32 unk1C; PAD(0x20, 0x28); void *unk28; s32 unk2C; };
 struct S14904 { PAD(0, 0x14); void *unk14; };
+struct S14904_0r_data { PAD(0, 0x14); };
+struct S14904_0r : Virtuals<S14904_0r_data, 278> { virtual void v279(s32); };
 void func_00014904(S14904 *self) {
     S14904_local local;
     func_003EB70C(&local, D_006EAC44);
@@ -210,7 +258,7 @@ void func_00014904(S14904 *self) {
     s32 value = readLong();
     local.unk2C = value;
     if (self) {
-        R4A9C3C *value2 = func_004A9C3C(self, self->unk14, D_0068E4CC);
+        S14904_0r *value2 = (S14904_0r *)func_004A9C3C(self, self->unk14, D_0068E4CC);
         if (value2) {
             value2->v279(D_00651A14[value]);
         }

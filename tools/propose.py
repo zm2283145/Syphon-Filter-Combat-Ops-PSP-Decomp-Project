@@ -32,7 +32,7 @@ from objfile import Object  # noqa: E402
 from snc import compile_file  # noqa: E402
 
 FLAGS = '-O2 -Xreg=2 -Xretpts=1 -Xvfpumatrix=4 -Xvfpuscalar=8'
-STYLES = [(), ('result',), ('bits',), ('copy',), ('bits', 'result'), ('copy', 'result'), ('short',), ('keep',), ('arms',), ('pointer',), ('fold',), ('flip',),
+STYLES = [(), ('result',), ('bits',), ('copy',), ('bits', 'result'), ('copy', 'result'), ('joined',), ('whole',), ('words',), ('short',), ('keep',), ('arms',), ('pointer',), ('fold',), ('flip',),
           ('keep', 'short'), ('do',), ('keep', 'pointer'), ('comma', 'pointer'), ('keep', 'fold')]
 TITLE = '''{}
    Function, type and field names are not known. unkXX is a field at offset 0xXX.'''

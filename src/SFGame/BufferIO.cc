@@ -5,9 +5,18 @@
 extern "C" {
 
 extern char D_00607CA8[];
+s32 func_003EAB24(s32, s32, void *, s32);
 void func_003EAB58(void *, s32);
 void func_003EABB4(s32);
 void func_003EAF08(void *);
+
+struct S15D54 { s32 unk0; s32 unk4; s32 unk8; };
+S15D54 *func_00015D54(S15D54 *self, s32 arg1, s32 arg2) {
+    self->unk0 = arg1;
+    self->unk4 = arg2;
+    self->unk8 = func_003EAB24(arg1 << 2, 0, D_00607CA8, 10);
+    return self;
+}
 
 struct S15D9C { PAD(0, 8); s32 unk8; };
 void func_00015D9C(S15D9C *self, s32 arg1) {

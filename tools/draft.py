@@ -167,16 +167,21 @@ class Struct:
                 raise
             return f'*({spell(type)} *)&{prefix}unk{off:X}', 12
 
-    def bit(self, off, mask):
-        """Name of the bit field that this mask selects at off."""
+    def bit(self, off, mask, type):
+        """Name of the bit field that this mask selects at off.
+
+        A field that is read with lb was declared with a type of one byte.
+        """
         shift = (mask & -mask).bit_length() - 1
         width = bin(mask).count('1')
         if mask >> shift != (1 << width) - 1:
             raise Unsupported('mask with holes')
         word, at = off & ~3, (off & 3) * 8 + shift
         f = self.fields.setdefault(word, ['bits', {}])
-        if f[0] != 'bits' or f[1].setdefault(at, width) != width or \
-                any(a < at + width and at < a + w and a != at for a, w in f[1].items()):
+        size = 8 * SIZE[type]
+        type = f'u{size}' if at % size + width <= size else 'u32'
+        if f[0] != 'bits' or f[1].setdefault(at, (width, type)) != (width, type) or \
+                any(a < at + width and at < a + w and a != at for a, (w, _) in f[1].items()):
             raise Unsupported(f'{self.name}+{off:#x} is used in two ways')
         return f'bit{word:X}_{at}'
 
@@ -278,10 +283,10 @@ class Struct:
             elif f[0] == 'bits':
                 n = need = 4
                 parts, pos = [], 0
-                for start, width in sorted(f[1].items()):
+                for start, (width, type) in sorted(f[1].items()):
                     if start > pos:
                         parts.append(f'u32 : {start - pos};')
-                    parts.append(f'u32 bit{off:X}_{start} : {width};')
+                    parts.append(f'{type} bit{off:X}_{start} : {width};')
                     pos = start + width
                 if pos < 32:
                     parts.append(f'u32 : {32 - pos};')
@@ -410,6 +415,7 @@ class Draft:
         self.inside, self.leaving = [], []
         self.pointees = {}              # key of a pointer value -> Struct
         self.alone, self.lost = set(), {}       # tests that must not be folded
+        self.positive = frozenset()             # values that are not negative here
 
     # -- reading the code ---------------------------------------------------
     def word(self, a):
@@ -447,6 +453,8 @@ class Draft:
         if 'arms' not in self.style:
             sink(self.body)
             base_table(self.body)
+        if 'words' not in self.style:
+            copies(self.body, 2 if 'whole' in self.style else 4)
         Stream(self).rewrite(self.body)
         return self
 
@@ -844,8 +852,6 @@ class Draft:
         side = arm if away == b.taken else []
         if away == b.next:
             cond = negate(cond)
-            if arm:
-                raise Unsupported('work in a likely slot')
         plain = away == leave and all(
             names.get(r) is st_away.get(r) or r not in names and
             st_away.get(r) is not None and not st_away[r].mem
@@ -861,6 +867,8 @@ class Draft:
             self.now = max(now, self.now)
             self.inside, self.leaving = keep_in, keep_leave
         out.append(('if', cond, side, []))
+        if away == b.next:
+            out += arm                  # the slot runs only when the loop goes on
         if st_on is not st:
             st.clear()
             st.update(st_on)
@@ -936,17 +944,21 @@ class Draft:
         if ends and self.ret_reg is not None and 'result' not in self.style and self.ret_reg in self.need[join] and \
                 (taken == join or other == join or self._sets_result(taken, other, join)):
             # Each arm returns its own value.
-            self._region(taken, None, st_t, arm_t)
+            self._arm(cond, True, taken, None, st_t, arm_t)
             self.now = max(self.now, start)
-            self._region(other, None, st_f, arm_f)
+            self._arm(cond, False, other, None, st_f, arm_f)
+            if same_return(arm_t, arm_f):
+                out += arm_t
+                return None
             out.append(('if', negate(cond), arm_f, arm_t) if not self._swap(taken, other)
                        else ('if', cond, arm_t, arm_f))
             return None
-        r1 = self._region(taken, join, st_t, arm_t)
+        r1 = self._arm(cond, True, taken, join, st_t, arm_t)
         end_t = self.now
-        r2 = self._region(other, join, st_f, arm_f)
+        r2 = self._arm(cond, False, other, join, st_f, arm_f)
         end_f = self.now
-        self.now = max(self.now, end_t) + 1
+        calm = end_t == start == end_f
+        self.now = max(self.now, end_t) + (0 if calm else 1)
         if join is None:
             out.append(('if', negate(cond), arm_f, arm_t))
             return None
@@ -979,18 +991,24 @@ class Draft:
                 continue
             if x is not None and y is not None and x.key == y.key:
                 old = st.get(r)
-                if not x.mem or x is old or y is old:
+                if not x.mem or x is old or y is old or calm and x.op != 'phi':
                     if x is not old and y is not old and x.args:
                         # Both arms computed it: compute it once after them.
-                        x = E(x.op, x.args, x.val, self.now, x.type)
-                        x.holder = out
-                        after.append(('temp', x))
+                        x = self._again(x, arm_t, out, after)
+                        joined[r] = x
+                        continue
                     joined[r] = x if not x.mem or x is old else y
                     continue
             if r not in self.need[join]:
                 continue
             if x is None or y is None:
                 continue                # unknown from here on
+            if 'joined' not in self.style:
+                z = self._reload(x, end_t, arm_t, y, end_f, arm_f, out)
+                if z is not None:
+                    after.append(('temp', z))
+                    joined[r] = z
+                    continue
             v = E('phi', (), None, self.now, x.type)
             later = self.now
             self.now = end_t
@@ -1008,9 +1026,59 @@ class Draft:
             joined[r] = v
         st.clear()
         st.update(joined)
-        out.append(tuple(node))
+        if calm and not any(s[0] != 'temp' for s in arm_t + arm_f):
+            pass                        # nothing is left of the test
+        else:
+            if calm:
+                self.now += 1
+            out.append(tuple(node))
         out += after
         return join
+
+    def _arm(self, cond, holds, t, stop, st, out):
+        """One side of a test. Remember what the test says about the sign."""
+        old = self.positive
+        if cond.op == 'cmp' and cond.type != 'f32' and is_const(cond.args[1], 0) and \
+                cond.val == ('>=' if holds else '<'):
+            self.positive = old | {cond.args[0].key}
+        try:
+            return self._region(t, stop, st, out)
+        finally:
+            self.positive = old
+
+    def _reload(self, x, end_x, arm_x, y, end_y, arm_y, out):
+        """One load after the test, where the compiler moved it into the arms.
+
+        One side ends with the load. The other side has the value already, from
+        an earlier load or because it stored it there.
+        """
+        for a, end, arm, b, other in ((x, end_x, arm_x, y, arm_y), (y, end_y, arm_y, x, arm_x)):
+            if a.op != 'load' or a.time != end or a.var is not None or \
+                    any(s[0] == 'temp' and s[1] is a.args[0] for s in arm):
+                continue
+            base, (off, t) = a.args[0], a.val
+            if b.op != 'load' or b.val != a.val or b.args[0].key != base.key:
+                stores = [s for s in out + other if s[0] == 'store' and s[2:4] == (off, t) and
+                          s[1].key == base.key]
+                if not stores or stores[-1][4] is not b and stores[-1][4].key != b.key:
+                    continue
+            e = E('load', (base,), a.val, self.now, a.type)
+            e.reg, e.holder = a.reg, out
+            return e
+        return None
+
+    def _again(self, e, arm, out, after):
+        """A copy of e, with everything that the arm computed for it."""
+        made = {id(s[1]) for s in arm if s[0] == 'temp'}
+
+        def copy(x):
+            if id(x) not in made:
+                return x
+            y = E(x.op, [copy(a) for a in x.args], x.val, self.now, x.type)
+            y.reg, y.holder = x.reg, out
+            after.append(('temp', y))
+            return y
+        return copy(e)
 
     @staticmethod
     def _swap(taken, other):
@@ -1152,6 +1220,7 @@ class Draft:
             x, y = (a.val for a in args)
             return const({'&': x & y, '|': x | y, '^': x ^ y, 'add': x + y,
                           '<<': x << (y & 31)}[op])
+        op, args = self._power_of_two(op, args)
         for a in args:
             self.use(a)
         e = E(op, args, val, self.now, type)
@@ -1159,6 +1228,30 @@ class Draft:
             e.holder = out
             out.append(('temp', e))
         return e
+
+    def _power_of_two(self, op, args):
+        """Signed x / 2^n and x % 2^n as the compiler writes them."""
+        if 'mask' in self.style or op not in ('>>', 'neg', '&') or \
+                op != 'neg' and not is_const(args[1]):
+            return op, args
+        a, k = args[0], args[1].val if op != 'neg' else 0
+        if op == '>>' and a.op == 'add' and a.var is None and 0 < k < 31:
+            x, sign = a.args
+            if sign.op == '>>u' and is_const(sign.args[1], 32 - k):
+                y = sign.args[0]
+                if y.op == '>>' and is_const(y.args[1]):
+                    y = y.args[0]
+                elif k != 1:
+                    return op, args
+                if same(x, y):
+                    return '/', (x, const(1 << k))
+        elif op == 'neg' and a.op == '&' and a.args[0].op == 'neg' and is_const(a.args[1]):
+            m = a.args[1].val
+            if m & (m + 1) == 0:
+                return '%', (a.args[0].args[0], const(m + 1))
+        elif op == '&' and a.key in self.positive and k & (k + 1) == 0:
+            return '%', (a, const(k + 1))
+        return op, args
 
     def _exec(self, a, st, out):
         self._step(a, st, out)
@@ -1453,6 +1546,11 @@ class Draft:
                 for x in ARG_INT[1:top]:
                     if x not in st:
                         self._extra(x, st)
+            parts = [fn, fn.args[0], table, this.args[1]]
+            for i in range(1, top):         # a register that the call itself needs
+                if any(st.get(ARG_INT[i]) is x for x in parts):
+                    top = i
+                    break
             args = [this.args[0]] + [self.reg(st, x) for x in ARG_INT[1:max(top, 1)]]
         else:
             args = [fn] + [self.reg(st, x) for x in ARG_INT[:top]]
@@ -1483,6 +1581,13 @@ def same(x, y):
 
 
 NEGATE = {'==': '!=', '!=': '==', '<': '>=', '>=': '<', '>': '<=', '<=': '>', '<u': '>=u', '>=u': '<u'}
+
+
+def same_return(one, two):
+    """Do two pieces only return the same value?"""
+    ends = [[s for s in x if s[0] != 'temp'] for x in (one, two)]
+    return all(len(x) == 1 and x[0][0] == 'return' for x in ends) and \
+        ends[0][0][1].key == ends[1][0][1].key
 
 
 def negate(c):
@@ -1547,6 +1652,43 @@ def sink(body):
                 tail.insert(0, x)
             body[i + 1:i + 1] = tail
         i += 1
+
+
+def copies(body, least):
+    """Turn a run of word copies between two objects into one assignment."""
+    for s in body:
+        if s[0] == 'if':
+            copies(s[2], least)
+            copies(s[3], least)
+        elif s[0] == 'loop':
+            copies(s[2], least)
+
+    def word(s):
+        """(target, offset, source, offset)"""
+        if s[0] == 'store' and s[3] == 's32' and s[4].op == 'load' and s[4].val[1] == 's32' and \
+                split_index(s[1]) is None and split_index(s[4].args[0]) is None and \
+                (s[1].op != 'sym' and s[4].args[0].op != 'sym'):
+            return s[1], s[2], s[4].args[0], s[4].val[0]
+
+    i = 0
+    while i < len(body):
+        first = word(body[i])
+        i += 1
+        if first is None:
+            continue
+        run, k = [i - 1], i
+        while k < len(body):
+            if body[k][0] != 'temp':
+                w, n = word(body[k]), 4 * len(run)
+                if w is None or w[0].key != first[0].key or w[2].key != first[2].key or \
+                        w[1] != first[1] + n or w[3] != first[3] + n:
+                    break
+                run.append(k)
+            k += 1
+        if len(run) >= least:
+            body[run[0]] = ('copy', first[0], first[1], first[2], first[3], len(run))
+            for k in reversed(run[1:]):
+                del body[k]
 
 
 def base_table(body):
@@ -1765,6 +1907,7 @@ class Writer:
         self.flags = {}
         self.taken_names = collections.Counter()
         self.plain_result = False
+        self.renamed = set()    # values that a loop test calls by a pointer's name
         self.order = []         # structs in the order they are needed
         self._scan()
 
@@ -1812,6 +1955,9 @@ class Writer:
                     walk(s[3])
                 elif s[0] == 'stream':
                     visit(s[2])
+                elif s[0] == 'copy':
+                    visit(s[1])
+                    visit(s[3])
                 elif s[0] in ('return', 'call'):
                     if s[1].op == 'param':
                         self.total[s[1].val] += 1
@@ -1902,6 +2048,10 @@ class Writer:
                 self.file.globals.setdefault(base.val, ('table', t, stride))
                 return t
             return self.pointee(base).array(start, stride)
+        if e.op in ('vcall', 'pcall'):
+            if id(e) not in self.pointees:
+                self.pointees[id(e)] = Struct(f'{self.name}_{len(self.pointees)}r')
+            return self.pointees[id(e)]
         if e.op in ('phi',):
             t = self.pointees.get(id(e))
             if t is None:
@@ -1978,6 +2128,8 @@ class Writer:
                 return f'({self.pointees[id(e)].name} *){t}', 12
             return t, 12 if t[0] == '(' else 15
         if op == 'vcall':
+            if id(e) in self.pointees:
+                return f'({self.pointees[id(e)].name} *){self.vcall(e)}', 12
             return self.vcall(e), 15
         if op == 'stream':
             return f'{e.val}()', 15
@@ -2044,6 +2196,8 @@ class Writer:
             types = [self.arg_type(x) for x in a[1:]]
             how = 's32' if self.prev.get(id(e)) else 'void'
             args = ', '.join(self.coerce(x, t) for x, t in zip(a[1:], types))
+            if id(e) in self.pointees:
+                how = self.pointees[id(e)].name + ' *'
             return f'(({how} (*)({", ".join(types) or "void"})){self.text(a[0], 12)})({args})', 15
         if op in ('cmp', 'not', 'and2', 'or2'):
             if op == 'cmp' and e.val == '!=' and is_const(a[1], 0) and e.type != 'f32':
@@ -2063,6 +2217,8 @@ class Writer:
         return t
 
     def is_pointer(self, e):
+        if id(e) in self.renamed:
+            return True
         if e.op == 'param':
             return isinstance(self.param_type.get(e.val), Struct) or \
                 self.param_type.get(e.val) == 'void *'
@@ -2072,6 +2228,8 @@ class Writer:
         if e.op == 'call':
             c = self.file.callee(e.val)[0]
             return id(e) in self.pointees or isinstance(c, Struct) or c == 'void *'
+        if e.op in ('vcall', 'pcall'):
+            return id(e) in self.pointees
         if e.op == 'phi':
             return id(e) in self.pointees or id(e) in self.pointer_vars
         return e.op in ('sym', 'local') or e.op == 'add' and any(map(self.is_pointer, e.args))
@@ -2162,12 +2320,33 @@ class Writer:
         load, mask = x.args[0], x.args[1].val
         if load.val[1] not in ('s8', 'u8', 's32') or value and not mask & 1:
             return None
-        return self.bit_field(load.args[0], load.val[0], mask)
+        return self.bit_field(load.args[0], load.val[0], mask, load.val[1])
 
-    def bit_field(self, b, off, mask):
+    def bit_store(self, b, off, t, v):
+        """(old & ~mask) | (value & bits) << shift"""
+        if v.op != '|' or v.var is not None or t not in ('s8', 'u8', 's32'):
+            return None
+        old, new = v.args
+        if old.op != '&':
+            old, new = new, old
+        if old.op != '&' or not is_const(old.args[1]) or old.args[0].op != 'load' or \
+                old.args[0].val[0] != off or not same(old.args[0].args[0], b):
+            return None
+        mask = ~old.args[1].val & (0xFF if t != 's32' else 0xFFFFFFFF)
+        shift = (mask & -mask).bit_length() - 1
+        if shift:
+            if new.op != '<<' or not is_const(new.args[1], shift):
+                return None
+            new = new.args[0]
+        if new.op == '&' and is_const(new.args[1], mask >> shift):
+            new = new.args[0]
+        name = self.bit_field(b, off, mask, t)
+        return name and (name, self.integer(new, 0))
+
+    def bit_field(self, b, off, mask, type):
         if b.op in ('sym', 'local') or split_index(b) or b.op == 'add' and b.var is None:
             return None
-        return f'{self.text(b, 14)}->{self.pointee(b).bit(off, mask)}'
+        return f'{self.text(b, 14)}->{self.pointee(b).bit(off, mask, type)}'
 
     def unsigned(self, y):
         if y.op == 'const':
@@ -2283,6 +2462,9 @@ class Writer:
     def arrow(self, b):
         if b.op == 'local':
             return 'local.'
+        if b.op == 'sym' and b.val in self.struct_globals:
+            self.file.globals.setdefault(b.val, ('struct', self.pointee(b)))
+            return f'D_{b.val:08X}.'
         if b.op == 'add' and b.var is None:
             self.pointee(b)
             self.d.name(b)
@@ -2374,7 +2556,7 @@ class Writer:
         obj, (table, slot) = e.args[0], e.val
         s = self.pointee(obj)
         if s.vptr not in (None, table) or table in s.fields:
-            raise Unsupported('two virtual tables')
+            raise Unsupported('two virtual tables' + ('' if s.vptr not in (None, table) else ' or a field'))
         s.vptr = table
         types = [self.arg_type(x) for x in e.args[1:]]
         args = [self.coerce(x, t) for x, t in zip(e.args[1:], types)]
@@ -2466,6 +2648,8 @@ class Writer:
             if c[0] == 'void':
                 c[0] = 's32'
             return c[0]
+        if e.op in ('vcall', 'pcall') and id(e) in self.pointees:
+            return self.pointees[id(e)]
         if e.op == 'fresult':
             return 'f32'
         if e.op == 'add' and self.is_pointer(e):
@@ -2487,7 +2671,13 @@ class Writer:
             uses, e.uses = e.uses, 1
             style, self.d.style = self.d.style, self.d.style - {'keep'}
             try:
-                return self.raw(e)[0]
+                t = self.raw(e)[0]
+                if e.op == 'add' and self.is_pointer(e) and not t.startswith('&'):
+                    try:
+                        t = f'({self.pointee(e).name} *)({t})'
+                    except Unsupported:
+                        pass            # stays a char pointer
+                return t
             finally:
                 e.uses, self.d.style = uses, style
         finally:
@@ -2513,13 +2703,32 @@ class Writer:
                         v.args[0].val == (off, t) and same(v.args[0].args[0], b):
                     mask = v.args[1].val if v.op == '|' else ~v.args[1].val & (
                         0xFF if t == 's8' else 0xFFFFFFFF)
-                    name = self.bit_field(b, off, mask)
+                    name = self.bit_field(b, off, mask, t)
                     if name:
                         ones = mask // (mask & -mask)
                         out.append(f'{pad}{name} = {ones if v.op == "|" else 0};')
                         continue
+                if 'bits' in self.d.style:
+                    field = self.bit_store(b, off, t, v)
+                    if field:
+                        out.append(f'{pad}{field[0]} = {field[1]};')
+                        continue
                 left, _ = self.access(b, off, t)
                 out.append(f'{pad}{left} = {self.stored(b, off, t, v)};')
+            elif s[0] == 'copy':
+                sides = []
+                for b, off in ((s[1], s[2]), (s[3], s[4])):
+                    if b.op == 'local':
+                        for x in range(off, off + 4 * s[5], 4):
+                            self.d.local.ref('', x, 's32')
+                        t = f'&local.unk{off:X}'
+                    else:
+                        self.make_pointer(b)
+                        t = self.text(b, 12)
+                        if off:
+                            t = f'((char *){t} + {number(off)})'
+                    sides.append(f'*(Words<{s[5]}> *){t}')
+                out.append(f'{pad}{sides[0]} = {sides[1]};')
             elif s[0] == 'stream':
                 out.append(f'{pad}{s[1]}({self.streamed(s[2])});')
             elif s[0] == 'call':
@@ -2529,7 +2738,7 @@ class Writer:
                     continue
                 right = self.value(e)
                 if how == 'named':
-                    t = self.var_type(e) if e.op in ('call', 'stream') else 's32'
+                    t = self.var_type(e)
                     out.append(f'{pad}{spell(t, self.var_name(e))} = {right};')
                 else:
                     out.append(f'{pad}{right};')
@@ -2576,8 +2785,11 @@ class Writer:
         for v, new in updates:
             if new.var is None and new.op not in ('const', 'param', 'phi'):
                 new.var = v.var
+                if self.is_pointer(v):
+                    self.renamed.add(id(new))
         test = 'true' if cond is None else self.condition(cond)[0] \
             if cond.op in ('cmp', 'not', 'and2', 'or2') else self.text(cond)
+        self.renamed.clear()
         for v, new in updates:
             if new.var is v.var and new is not v:
                 new.var = None
@@ -2586,11 +2798,14 @@ class Writer:
             for v, new in updates:
                 if cond.args[0] is new and not has(cond.args[1], v):
                     counter = v
+        ins = pad + '    '
+        declared = [m[1] for m in (re.match(rf'{ins}\w+ \**(\w+)( = .*)?;$', x) for x in inner) if m]
+        if any(re.search(rf'\b{x}\b', test) for x in declared):
+            counter = None              # the test needs something from the body
         out = []
         for v, text in head:
             if v is not counter or v.val[0].op != 'const':
                 out.append(f'{pad}{text};')
-        ins = pad + '    '
         if counter is not None:
             first = next(t for v, t in head if v is counter) if counter.val[0].op == 'const' else ''
             if 'comma' in self.d.style:
@@ -2604,6 +2819,13 @@ class Writer:
         rest = [f'{ins}{t};' for v, t in steps]
         if cond is None:
             return out + [f'{pad}while (true) {{'] + inner + rest + [f'{pad}}}']
+        # The test cannot see what the body declares.
+        for i, line in enumerate(inner):
+            m = re.match(rf'{ins}(\w+ \**)(\w+)( = .*)?;$', line)
+            if m and m[1] != 'return ' and re.search(rf'\b{m[2]}\b', test):
+                out.append(f'{pad}{m[1]}{m[2]};')
+                inner[i] = f'{ins}{m[2]}{m[3]};' if m[3] else None
+        inner = [x for x in inner if x is not None]
         return out + [f'{pad}do {{'] + inner + rest + [f'{pad}}} while ({test});']
 
     def step(self, v, new):
@@ -2648,7 +2870,7 @@ class Writer:
     def type_of(self, e):
         if e.op == 'param':
             return self.param_type.get(e.val, 's32')
-        if e.op in ('load', 'phi', 'call', 'add'):
+        if e.op in ('load', 'phi', 'call', 'add', 'vcall', 'pcall'):
             return self.var_type(e)
         return None
 
@@ -2730,6 +2952,8 @@ class Writer:
             ty = self.var_type(e) if e.op in ('load', 'phi', 'call') else \
                 self.param_type.get(e.val) if e.op == 'param' else 'char *'
             self.ret_types.append(ty)
+            if ty == 'char *' and t.startswith('&'):
+                t = f'(char *){t}'
         else:
             self.ret_types.append('s32' if e.type not in SIZE else e.type)
         return t
@@ -2874,7 +3098,7 @@ def write_file(program, facts, items, title, rtti=None):
     """Return (text, {address: reason}) for [(address, style)]."""
     bad = {}
     state = None
-    Struct.flat, Struct.vectors, flattened = set(), set(), 0
+    Struct.flat, Struct.vectors = set(), set()
     for attempt in range(40):
         file = File(program, facts)
         if state:                       # types found in the last pass
@@ -2895,25 +3119,30 @@ def write_file(program, facts, items, title, rtti=None):
             if addr in bad:
                 continue
             try:
-                w, text = write_function(file, addr, style)
-                structs = [w.d.local] if w.d.local else []
-                structs += [t for t in w.param_type.values() if isinstance(t, Struct)]
-                structs += w.pointees.values()
-                every = collect(structs + list(file.touched.values()))
-                file.touched = {}
-                size = strides(every)
-                for t in every:         # raises when fields do not fit together
-                    t.text(size.get(id(t)))
-                w.shared = {id(t) for t in every}
-                done.append((addr, text, w, structs))
-                file.now_defined[addr] = [w.ret, [
-                    'f32' if e.type == 'f32' else w.param_type.get(e.val, 's32')
-                    for e in w.d.sig]]
-            except Flatten:
-                flattened += 1
-                again = True
-                if flattened > 30:
-                    bad[addr] = 'Unsupported: fields overlap'
+                for tries in range(12):
+                    before = set(Struct.flat | Struct.vectors)
+                    try:
+                        w, text = write_function(file, addr, style)
+                        structs = [w.d.local] if w.d.local else []
+                        structs += [t for t in w.param_type.values() if isinstance(t, Struct)]
+                        structs += w.pointees.values()
+                        every = collect(structs + list(file.touched.values()))
+                        file.touched = {}
+                        size = strides(every)
+                        for t in every:         # raises when fields do not fit together
+                            t.text(size.get(id(t)))
+                        w.shared = {id(t) for t in every}
+                        done.append((addr, text, w, structs))
+                        file.now_defined[addr] = [w.ret, [
+                            'f32' if e.type == 'f32' else w.param_type.get(e.val, 's32')
+                            for e in w.d.sig]]
+                        break
+                    except Flatten:
+                        # Shared structs also appear in functions written before.
+                        new = (Struct.flat | Struct.vectors) - before
+                        again |= any(x[0][:1] in 'GPT' for x in new)
+                else:
+                    raise Unsupported('fields overlap')
             except (Unsupported, RecursionError, LookupError, TypeError, ValueError,
                     AttributeError, AssertionError, ArithmeticError) as x:
                 bad[addr] = f'{type(x).__name__}: {x}'
@@ -2927,15 +3156,17 @@ def write_file(program, facts, items, title, rtti=None):
         file.defined = file.now_defined
         state, previous = file, signature
     size = strides(collect(file.structs.values()))
+    drop = {}
     for t in collect(file.structs.values()):
         try:
             t.text(size.get(id(t)))
         except (Unsupported, Flatten) as x:     # two functions disagree about a shared struct
             users = [a for a, _, w, _ in done if id(t) in w.shared]
-            drop = set(users[1:] or users)
-            text, more = write_file(program, facts, [i for i in items if i[0] not in drop
-                                                     and i[0] not in bad], title)
-            return text, {**bad, **more, **{a: f'Unsupported: {x}' for a in drop}}
+            drop.update((a, f'Unsupported: {x}') for a in users[1:] or users)
+    if drop:
+        text, more = write_file(program, facts, [i for i in items if i[0] not in drop
+                                                 and i[0] not in bad], title)
+        return text, {**bad, **more, **drop}
     parts, printed = [], set()
     shared = list(file.structs.values())
     try_all = []

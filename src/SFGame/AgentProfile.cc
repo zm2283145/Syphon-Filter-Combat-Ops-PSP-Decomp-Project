@@ -4,14 +4,13 @@
 
 extern "C" {
 
-struct R20520C { s32 unk0[1]; };
 struct P672E78 { PAD(0, 0x21); u8 unk21; };
 
 extern char D_006071AC[];
 extern P672E78 *D_00672E78;
 void func_00002E30(void *);
 s32 func_00003938(s32 arg0, void *arg1, s32 arg2);
-R20520C *func_0020520C(void);
+void *func_0020520C(void);
 s32 func_003D09B4(s32, void *, s32);
 void func_0045CC18(void *, s32, void *, ...);
 void func_00467EE0(void *);
@@ -32,9 +31,10 @@ s32 func_00003938(s32 arg0, void *arg1, s32 arg2) {
 }
 
 struct S3954_local { char unk0[12]; };
+struct S3954_0r { s32 unk0[1]; };
 void func_00003954(s32 arg0) {
     S3954_local local;
-    R20520C *value = func_0020520C();
+    S3954_0r *value = (S3954_0r *)func_0020520C();
     if (value) {
         for (s32 i = 0; (u32)i < 0x20u; i++) {
             func_0045CC18(&local, 9, D_006071AC, i);
