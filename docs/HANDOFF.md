@@ -9,11 +9,18 @@ only code that is the same as US until a separate EU pass.
 |---|---|---|
 | Decrypted module | `a17bdad4...c29058` | `310ab035...a46f00` |
 | Split and rebuild identical | yes | yes |
-| Functions matched from C++ | 180 of 31,611 | 180 of 31,630 |
-| Code bytes matched | 8,772 of 6,257,224 (0.140%) | 8,772 of 6,260,544 (0.140%) |
+| Functions matched from C++ | 8,086 of 31,620 | 8,038 of 31,639 |
+| Code bytes matched | 272,968 of 6,257,128 (4.363%) | 269,764 of 6,260,448 (4.309%) |
 | Matched functions linked into the rebuild | all | all |
 
 Do not add the two columns. They are the same source built twice.
+
+48 of the US functions have no confirmed place in EU: the function map does not list them as
+identical. They count in US only.
+
+Most of these functions are small. They come from `tools/propose.py` (see "Draft tool" in
+[matching.md](matching.md)), one file for each original source file or object file. Names and
+types in them are placeholders.
 
 EU code that is the same as US: 6,090,396 bytes (97.28%). Left for the EU pass: 170,148 bytes.
 
@@ -46,13 +53,13 @@ and columns.
 
 ## Next steps
 
-1. More small functions shared with Logan's Shadow. About 1,000 of up to 100 bytes remain in
-   the first 4.5 MB of `.text`.
-2. Let the matcher accept constants and virtual tables that the compiler creates, by comparing
-   their contents. That opens up constructors, float constants and strings.
-3. Work out source files. `src/unsorted/` is a holding place. The relocation order in the
-   module keeps traces of the original file boundaries.
-4. Identify the GCC-built libraries, mainly at `0x480000` to `0x5bffff`.
+1. Run `tools/propose.py` over the rest: 0x0B4000 to 0x250000 and 0x32A000 to the end were
+   last searched with an older version of the tool or not at all.
+2. Find the source form that leaves the unused stack slot (see "Open patterns"). It blocks
+   the array code in about 160 functions, and script argument readers.
+3. Vector code needs inline assembly. Whether that may count as C++ is not decided.
+4. Clean up files that share code with The Omega Strain: backpack, grenade, taser, inventory,
+   objective, checkpoint, hud.
 
 ## Not settled
 
