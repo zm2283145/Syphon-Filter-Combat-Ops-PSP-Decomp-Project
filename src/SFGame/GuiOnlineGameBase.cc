@@ -1,6 +1,7 @@
 /* SFGame/GuiOnlineGameBase.cc: the original file, named by the error checks in it.
    Function, type and field names are not known. unkXX is a field at offset 0xXX. */
 #include "types.h"
+#include "inline.h"
 #include "virtual.h"
 
 extern "C" {
@@ -21,6 +22,7 @@ extern char D_006BCE4C[];
 extern char D_006BCE7C[];
 void func_00088BAC(void *, void *, void *, s32);
 s32 func_000A2828(void *, void *);
+s32 func_000A2A40(s32);
 struct SBA618;
 struct SBA618_arg1;
 s32 func_000BA618(SBA618 *self, SBA618_arg1 *arg1);
@@ -32,15 +34,20 @@ void func_003549F0(void *);
 void func_003EAB58(void *, s32);
 void func_003EAF08(void *);
 void func_00401C78(void *);
+s32 func_00401D3C(void *);
 void func_0045D2C8(void *, s32);
 void func_0045D654(void *, void *);
 void func_004AD300(s32, s32, s32, void *);
 void func_004ADFCC(void *, void *);
 void func_004AE3BC(void *, void *, s32);
 void func_004D6B14(void *, s32);
+void func_004E5230(void *, s32);
+void func_004E52F0(void *, s32);
 void func_004E5ADC(void *);
 void func_004E5BA0(void *, s32);
+void func_004F773C(void *, s32);
 s32 func_004F9AAC(void *, void *, void *);
+s32 func_004F9C5C(void *, s32);
 
 char *func_000B7E7C(void) {
     return D_00612FC4;
@@ -95,6 +102,40 @@ void func_000B906C(SB906C *self) {
     }
 }
 
+struct SB9A8C_local {
+    PAD(0, 8);
+    void *unk8;
+    void *unkC;
+    void *unk10;
+    void *unk14;
+    void *unk18;
+    void *unk1C;
+    void *unk20;
+    void *unk24;
+    void *unk28;
+    PAD(0x2C, 0x58);
+};
+struct SB9A8C { PAD(0, 0xC); u16 unkC; PAD(0xE, 0x1D0); s32 unk1D0; };
+void func_000B9A8C(SB9A8C *self, s32 arg1) {
+    SB9A8C_local local;
+    if (notEqual(self->unkC & 8, 0)) {
+        if (!func_000C0558((char *)self + 0x1D0)) {
+            func_004F773C(&local, arg1);
+            self->unk1D0 = func_004F9AAC(D_00672DF0, &local, (char *)self + 0x4C);
+            local.unk8 = D_006BC804;
+            local.unkC = D_006BCBEC;
+            local.unk10 = D_006BCC5C;
+            local.unk14 = D_006BCCAC;
+            local.unk18 = D_006BCD44;
+            local.unk1C = D_006BCDEC;
+            local.unk20 = D_006BCE2C;
+            local.unk24 = D_006BCE4C;
+            local.unk28 = D_006BCE7C;
+            func_004D6B14(&local, 0);
+        }
+    }
+}
+
 struct SB9BFC { PAD(0, 0xC4); s32 unkC4; PAD(0xC8, 0x1A4); s32 unk1A4; };
 s32 func_000B9BFC(SB9BFC *self, s32 arg1, void *arg2) {
     if (arg1 != -1 && arg2) {
@@ -108,6 +149,47 @@ s32 func_000B9BFC(SB9BFC *self, s32 arg1, void *arg2) {
     return 0;
 }
 
+struct SB9CEC_local {
+    PAD(0, 8);
+    void *unk8;
+    void *unkC;
+    void *unk10;
+    void *unk14;
+    void *unk18;
+    void *unk1C;
+    void *unk20;
+    void *unk24;
+    void *unk28;
+    PAD(0x2C, 0x58);
+};
+struct SB9CEC {
+    PAD(0, 0xC);
+    u16 unkC;
+    PAD(0xE, 0x1A4);
+    s32 unk1A4;
+    PAD(0x1A8, 0x1C0);
+    s32 unk1C0;
+};
+void func_000B9CEC(SB9CEC *self, s32 arg1) {
+    SB9CEC_local local;
+    if (notEqual(self->unkC & 8, 0) || self->unk1A4 == -1) {
+        if (!func_000C0558((char *)self + 0x1C0)) {
+            func_004F773C(&local, arg1);
+            self->unk1C0 = func_004F9AAC(D_00672DF0, &local, (char *)self + 0x4C);
+            local.unk8 = D_006BC804;
+            local.unkC = D_006BCBEC;
+            local.unk10 = D_006BCC5C;
+            local.unk14 = D_006BCCAC;
+            local.unk18 = D_006BCD44;
+            local.unk1C = D_006BCDEC;
+            local.unk20 = D_006BCE2C;
+            local.unk24 = D_006BCE4C;
+            local.unk28 = D_006BCE7C;
+            func_004D6B14(&local, 0);
+        }
+    }
+}
+
 struct SBA1D4_local { char unk0[108]; };
 struct SBA1D4 { PAD(0, 0x1C4); s32 unk1C4; };
 void func_000BA1D4(SBA1D4 *self) {
@@ -116,6 +198,17 @@ void func_000BA1D4(SBA1D4 *self) {
         func_004E5ADC(&local);
         self->unk1C4 = func_004F9AAC(D_00672DF0, &local, (char *)self + 0x4C);
         func_004E5BA0(&local, 2);
+    }
+}
+
+struct SBA230_local { char unk0[112]; };
+struct SBA230 { PAD(0, 0x1A4); s32 unk1A4; PAD(0x1A8, 0x1D4); s32 unk1D4; };
+void func_000BA230(SBA230 *self) {
+    SBA230_local local;
+    if (!func_000C0558((char *)self + 0x1D0) && self->unk1A4 != -1) {
+        func_004E5230(&local, self->unk1A4);
+        self->unk1D4 = func_004F9AAC(D_00672DF0, &local, (char *)self + 0x4C);
+        func_004E52F0(&local, 2);
     }
 }
 
@@ -176,6 +269,20 @@ void func_000BBD58(s32 arg0, void *arg1) {
 void func_000BBD90(void) {}
 
 void func_000BBD98(void) {}
+
+struct SBBE98 { PAD(0, 0x1A4); s32 unk1A4; PAD(0x1A8, 0x1CC); s32 unk1CC; };
+s32 func_000BBE98(SBBE98 *self) {
+    if (notEqual((s32)D_00672DF0, 0)) {
+        s32 value = func_00401D3C((char *)self + 0x1B0);
+        if (value >= func_000A2A40(0xE)) {
+            if (!func_004F9C5C(D_00672DF0, self->unk1CC) && self->unk1A4 != -1) {
+                return 1;
+            }
+            return 0;
+        }
+    }
+    return 0;
+}
 
 struct S5C2760 {
     PAD(0, 8);

@@ -1,28 +1,135 @@
 /* SFGame/GuiStagingArea.cc: the original file, named by the error checks in it.
    Function, type and field names are not known. unkXX is a field at offset 0xXX. */
 #include "types.h"
+#include "inline.h"
 #include "virtual.h"
 
 extern "C" {
 
+struct R346A24 { PAD(0, 0xA4); s32 unkA4; };
+struct R3F2034 { PAD(0, 0x1B); s8 unk1B; };
+struct R32A54C_4 { PAD(0, 0x24); s8 unk24; };
+struct R32A54C { PAD(0, 4); R32A54C_4 unk4; };
+struct R3F2028 { PAD(0, 0x9C); s8 unk9C; };
+struct P673AA8 { PAD(0, 0x30); s32 unk30; };
+
 extern char D_00616FA8[];
 extern char D_00616FD0[];
+extern char D_00616FE8[];
+extern char D_00617058[];
 extern char D_006170EC[];
+extern void *D_00672DF0;
 extern void *D_00672E6C;
+extern P673AA8 *D_00673AA8;
+extern void *D_006767D0;
+extern void *D_0067900C;
+extern char D_006839E4[];
 extern char D_00683BEC[];
+extern void *D_00683C64;
+extern char D_006A66A8[];
+extern char D_006F9EFC[];
 void func_00053EF0(void *, void *, void *, s32, s32, s32, s32, s32);
+void func_00054C90(void *, f32, f32);
 void func_00088BAC(void *, void *, void *, s32);
 void func_000CDC0C(void *, s32, s32, s32, s32);
+void func_000DCDB0(void *);
+void func_000DE004(void *, s32);
+void func_000DE82C(void *);
+struct SDEB98;
+struct SDEB98_arg1;
+void func_000DEB98(SDEB98 *self, SDEB98_arg1 *arg1);
 s32 func_000E00AC(s32);
+void func_000E0230(void *, s32);
+void func_00217E50(s32);
+void func_002F9368(void *, s32);
+R32A54C *func_0032A54C(void);
+s32 func_0032AEA8(void);
 void *func_0033FE08(void *);
-void *func_00346A24(void);
+R346A24 *func_00346A24(void);
+void func_00346DD4(void *, s32, s32);
 void func_0034ACA8(void *, void *);
 void func_00353828(void *, void *, s32);
-s32 func_003F2028(void);
+void func_00354C1C(void *);
+void func_003578F0(void *, s32, s32);
+void func_003EAB58(void *, s32);
+void func_003EABB4(s32);
+void func_003EAF08(s32);
+void func_003EB70C(void *, void *);
+void func_003EB77C(void *, s32);
+void func_003EF930(void *, void *);
+void func_003F0468(void *);
+R3F2028 *func_003F2028(void);
+R3F2034 *func_003F2034(void *, s32);
+s32 func_003F37E8(void);
 void *func_003F47F4(void *);
-void func_003F5FEC(s32, s32);
-void func_003F67B4(s32, void *);
+void func_003F5FEC(void *, s32);
+void func_003F67B4(void *, void *);
+void func_003F96C8(void *);
 void func_0045CA98(void *, void *, s32);
+void func_004F929C(void *, void *);
+void func_004F9434(void *, void *);
+void func_004F9E24(void *, s32);
+
+struct SDE954 {
+    PAD(0, 0x128);
+    s32 unk128;
+    s32 unk12C;
+    PAD(0x130, 0x194);
+    s32 unk194;
+    s32 unk198;
+    s32 unk19C;
+};
+void func_000DE954(SDE954 *self) {
+    func_003EF930(D_00683C64, (char *)self + 100);
+    func_003F0468(D_00683C64);
+    if (notEqual((s32)D_00672DF0, 0)) {
+        func_004F929C(D_00672DF0, (char *)self + 0x5C);
+        func_004F9434(D_00672DF0, (char *)self + 0x68);
+    }
+    R346A24 *value = func_00346A24();
+    value->unkA4 = value->unkA4 & -0x301;
+    if (self->unk194) {
+        func_003EAB58(D_00616FE8, 0x2B8);
+        func_003EAF08(self->unk194);
+        self->unk194 = 0;
+    }
+    if (self->unk198) {
+        func_003EAB58(D_00616FE8, 0x2B9);
+        func_003EAF08(self->unk198);
+        self->unk198 = 0;
+    }
+    if (self->unk19C) {
+        func_003EAB58(D_00616FE8, 0x2BB);
+        func_003EAF08(self->unk19C);
+        self->unk19C = 0;
+    }
+    func_00054C90(D_00672E6C, 1.0f, 2.0f);
+    if (func_003F37E8()) {
+        R3F2028 *value2 = func_003F2028();
+        s32 value3 = func_0032AEA8();
+        R3F2034 *value4 = func_003F2034(value2, value3);
+        if (value4) {
+            value4->unk1B = 0;
+            func_000DE82C(self);
+        }
+    }
+    func_00354C1C(self);
+    R32A54C_4 *value5 = &func_0032A54C()->unk4;
+    func_00217E50(value5->unk24 & 1 & 0xFF);
+    if (self->unk12C) {
+        func_003EAB58(D_00616FE8, 0x2D2);
+        func_003EABB4(self->unk12C);
+        self->unk12C = 0;
+    }
+    self->unk128 = -1;
+}
+
+struct SDEAFC_arg1 : Virtuals<void, 30> { virtual void v31(s32, s32); };
+void func_000DEAFC(s32 arg0, SDEAFC_arg1 *arg1) {
+    arg1->v31(2, 1);
+    func_00346DD4(arg1, 0, 0xBC);
+    func_00346DD4(arg1, 1, 100);
+}
 
 struct SDEB5C { PAD(0, 0x114); u8 unk114; };
 void func_000DEB5C(SDEB5C *self, s32 arg1) {
@@ -40,6 +147,21 @@ void func_000DEB98(SDEB98 *self, SDEB98_arg1 *arg1) {
         func_00088BAC(value, func_003F47F4(0), arg1, 4);
     }
     func_003F67B4(func_003F2028(), arg1);
+}
+
+struct SDEE70 { PAD(0, 0x114); u8 unk114; };
+void func_000DEE70(SDEE70 *self) {
+    if (self->unk114) {
+        if (D_00673AA8->unk30 == 1) {
+            func_002F9368(D_0067900C, 0);
+        }
+        if (notEqual((s32)D_00672DF0, 0)) {
+            func_004F9E24(D_00672DF0, 1);
+        }
+        func_000DEB98((SDEB98 *)self, (SDEB98_arg1 *)D_00617058);
+        self->unk114 = 0;
+        func_003F2028()->unk9C = 0;
+    }
 }
 
 struct SDF560 { PAD(0, 0xC0); void *unkC0; };
@@ -143,6 +265,34 @@ s32 func_000E0140(void) {
         value = value + func_000E00AC(i);
     }
     return value;
+}
+
+void func_000E0188(u8 arg0) {
+    if (notEqual((s32)D_006767D0, 0)) {
+        func_003578F0(D_006767D0, arg0, 0);
+    }
+}
+
+struct SE01C0_local { PAD(0, 0x28); void *unk28; PAD(0x2C, 0x30); };
+void func_000E01C0(s32 arg0) {
+    SE01C0_local local;
+    func_003EB70C(&local, D_006F9EFC);
+    local.unk28 = D_006A66A8;
+    local.unk28 = D_006839E4;
+    func_003F96C8(&local);
+    func_000DE004(&local, arg0);
+    local.unk28 = D_006A66A8;
+    func_003EB77C(&local, 0);
+}
+
+struct SE0AB8_local { PAD(0, 0x28); void *unk28; PAD(0x2C, 0x2A4); };
+void func_000E0AB8(s32 arg0) {
+    SE0AB8_local local;
+    func_000DCDB0(&local);
+    func_003F96C8(&local);
+    func_000E0230(&local, arg0);
+    local.unk28 = D_006A66A8;
+    func_003EB77C(&local, 0);
 }
 
 }

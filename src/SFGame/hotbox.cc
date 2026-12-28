@@ -1,19 +1,23 @@
 /* SFGame/hotbox.cc: the original file, named by the error checks in it.
    Function, type and field names are not known. unkXX is a field at offset 0xXX. */
 #include "types.h"
+#include "stream.h"
 #include "virtual.h"
 
 extern "C" {
 
+struct R4A9C3C { PAD(0, 0x78); s32 unk78; };
 struct R3EB7C0 { s32 unk0; };
 
 extern char D_005EE954[];
 extern char D_00618350[];
 extern char D_0061835C[];
+extern s32 D_00661AF4;
 extern s32 D_006738D8;
 extern void *D_006738DC;
 extern char D_00684B20[];
 extern char D_00684E68[];
+extern char D_006851E0[];
 extern char D_006A209C[];
 extern char D_006A66A8[];
 extern char D_006C51B4[];
@@ -26,10 +30,13 @@ extern s32 D_006F9FC8;
 extern s32 D_006F9FD4;
 s32 func_0006B974(void);
 void func_00073D74(void *, void *);
-void func_000F3294(void *, void *);
+struct SF3294;
+struct SF3294_arg1;
+void func_000F3294(SF3294 *self, SF3294_arg1 *arg1);
 void func_000F35E8(void *, s32);
 void func_000F3F80(void *);
 s32 func_000F4184(void *);
+void func_000F42CC(void *, void *, void *);
 void func_000F500C(void *, void *);
 void func_000F55B8(void *, void *, void *);
 struct SF5A74;
@@ -40,9 +47,17 @@ s32 func_001FC7AC(void *, s32);
 void func_00342EA0(void *);
 void func_00342EE4(void *);
 void func_003EAF08(void *);
+void func_003EB180(void *, s32);
+void func_003EB280(void *, void *);
 void func_003EB77C(void *, s32);
 R3EB7C0 *func_003EB7C0(void *);
+void *func_003F37DC(void);
+s32 func_003F4558(void *);
+void func_003F90E8(void *);
+void func_003F919C(void *);
 void func_003F96C8(void *);
+void func_0045DC50(void *, void *, s32);
+R4A9C3C *func_004A9C3C(void *, void *, void *);
 
 struct SF2DC8 { PAD(0, 8); s8 unk8; PAD(9, 0xA); s16 unkA; };
 void func_000F2DC8(SF2DC8 *self, s32 arg1, u8 arg2) {
@@ -228,6 +243,48 @@ char *func_000F304C(void) {
     return D_0061835C;
 }
 
+struct SF3058 { PAD(0, 0x30); s32 unk30; s32 unk34; s32 unk38; void *unk3C; };
+void func_000F3058(SF3058 *self) {
+    writeLong(self->unk30);
+    writeLong(self->unk34);
+    writeLong(self->unk38);
+    func_003F919C(self->unk3C);
+}
+
+struct SF3294 { PAD(0, 0x20); s32 unk20; PAD(0x24, 0x30); s32 unk30; s32 unk34; s32 unk38; };
+struct SF3294_arg1 { PAD(0, 4); s32 unk4; PAD(8, 0x14); void *unk14; };
+void func_000F3294(SF3294 *self, SF3294_arg1 *arg1) {
+    self->unk30 = readLong();
+    self->unk34 = readLong();
+    self->unk38 = readLong();
+    func_003F90E8((char *)self + 60);
+    void *value4 = func_003F37DC();
+    if (func_003F4558(value4)) {
+        if (self->unk30 != 3) {
+            self->unk20 = 0x40;
+        }
+        if (arg1 && arg1->unk4 == -0x41455022) {
+            ((void (*)(void *, void *, s32, s32))D_00661AF4)(self, arg1, 0, 0);
+            R4A9C3C *value = func_004A9C3C(arg1, arg1->unk14, D_006851E0);
+            if (value) {
+                if (!self->unk30) {
+                    value->unk78 = value->unk78 + 1;
+                } else {
+                    if (self->unk30 == 2) {
+                        s32 value2 = value->unk78 - 1;
+                        value->unk78 = value2;
+                        s32 value3 = 0;
+                        if (value2 >= 0) {
+                            value3 = value2;
+                        }
+                        value->unk78 = value3;
+                    }
+                }
+            }
+        }
+    }
+}
+
 s32 func_000F34F4(void) {
     return D_006F9FB4;
 }
@@ -262,6 +319,39 @@ struct SF3830 { PAD(0, 0x2C); s8 unk2C; };
 void func_000F3830(SF3830 *self) {
     self->unk2C = self->unk2C & -2;
     func_00342EE4(self);
+}
+
+struct SF3A60 {
+    PAD(0, 0x2C);
+    s8 unk2C;
+    PAD(0x2D, 0x70);
+    s32 unk70;
+    PAD(0x74, 0x78);
+    s32 unk78;
+    PAD(0x7C, 0x84);
+    s32 unk84;
+    PAD(0x88, 0x8C);
+    s32 unk8C;
+    s32 unk90;
+    u8 unk94;
+    PAD(0x95, 0x98);
+    s32 unk98;
+};
+s32 func_000F3A60(SF3A60 *self, void *arg1, u8 arg2) {
+    if (!arg2 && self->unk70 == 0x1A) {
+        return 0;
+    }
+    func_0045DC50(self, arg1, 1);
+    func_003EB180(arg1, self->unk84);
+    func_003EB180(arg1, self->unk8C);
+    func_003EB180(arg1, self->unk2C & 1 & 0xFF);
+    func_003EB280(arg1, (char *)self + 80);
+    func_003EB280(arg1, (char *)self + 0x60);
+    func_003EB180(arg1, self->unk78);
+    func_003EB180(arg1, self->unk90);
+    func_003EB180(arg1, self->unk94 & 0xFF);
+    func_003EB180(arg1, self->unk98);
+    return 1;
 }
 
 struct SF3B44 { PAD(0, 0x94); u8 unk94; };
@@ -353,6 +443,13 @@ s32 func_000F4280(void *self) {
     return value;
 }
 
+struct SF4E00 { PAD(0, 0x14); void *unk14; };
+SF4E00 *func_000F4E00(SF4E00 *self, void *arg1, void *arg2) {
+    func_000F42CC(self, arg1, arg2);
+    self->unk14 = D_00684E68;
+    return self;
+}
+
 struct SF4E34 { PAD(0, 0x14); void *unk14; };
 void func_000F4E34(SF4E34 *self, s32 arg1) {
     if (self) {
@@ -416,8 +513,19 @@ s32 func_000F6598(void) {
     return D_006F9FD4;
 }
 
+struct SF6658 { PAD(0, 0x2C); s32 unk2C; s32 unk30; };
+void func_000F6658(SF6658 *self) {
+    writeLong(self->unk2C);
+    writeLong(self->unk30);
+}
+
 s32 func_000F67C8(void) {
     return D_006F9FC0;
+}
+
+struct SF6898 { PAD(0, 0x2C); s32 unk2C; };
+void func_000F6898(SF6898 *self) {
+    writeLong(self->unk2C);
 }
 
 s32 func_000F6954(void) {
@@ -425,12 +533,12 @@ s32 func_000F6954(void) {
 }
 
 struct SF6DA0_local { PAD(0, 0x28); void *unk28; PAD(0x2C, 0x44); };
-void func_000F6DA0(void *self) {
+void func_000F6DA0(s32 self) {
     SF6DA0_local local;
     func_00073D74(&local, D_006EABF8);
     local.unk28 = D_00684B20;
     func_003F96C8(&local);
-    func_000F3294(&local, self);
+    func_000F3294((SF3294 *)&local, (SF3294_arg1 *)self);
     local.unk28 = D_006A66A8;
     func_003EB77C(&local, 0);
 }

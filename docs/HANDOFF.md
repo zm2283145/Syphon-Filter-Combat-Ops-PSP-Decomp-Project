@@ -9,13 +9,13 @@ only code that is the same as US until a separate EU pass.
 |---|---|---|
 | Decrypted module | `a17bdad4...c29058` | `310ab035...a46f00` |
 | Split and rebuild identical | yes | yes |
-| Functions matched from C++ | 8,086 of 31,620 | 8,038 of 31,639 |
-| Code bytes matched | 272,968 of 6,257,128 (4.363%) | 269,764 of 6,260,448 (4.309%) |
+| Functions matched from C++ | 8,451 of 31,620 | 8,402 of 31,639 |
+| Code bytes matched | 323,436 of 6,257,128 (5.169%) | 320,148 of 6,260,448 (5.114%) |
 | Matched functions linked into the rebuild | all | all |
 
 Do not add the two columns. They are the same source built twice.
 
-48 of the US functions have no confirmed place in EU: the function map does not list them as
+49 of the US functions have no confirmed place in EU: the function map does not list them as
 identical. They count in US only.
 
 Most of these functions are small. They come from `tools/propose.py` (see "Draft tool" in

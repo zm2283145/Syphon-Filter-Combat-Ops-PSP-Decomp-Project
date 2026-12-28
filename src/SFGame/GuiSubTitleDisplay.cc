@@ -18,7 +18,9 @@ extern s32 D_00684304;
 extern char D_006C50B4[];
 extern char D_006E4EF0[];
 void func_000C3A0C(s32);
+void func_000ED7FC(void *);
 void func_000ED850(void *);
+void func_000ED8A4(void *);
 void func_00217F80(void *);
 void func_0021867C(void *, s32);
 void func_00218D84(void *);
@@ -114,10 +116,24 @@ void func_000EB814(void *self, s32 arg1, s32 arg2) {
     }
 }
 
+struct SEBAA8 { PAD(0, 0x50); void *unk50; };
+void func_000EBAA8(SEBAA8 *self) {
+    if (self->unk50) {
+        func_000ED7FC(self->unk50);
+    }
+}
+
 struct SEBAD0 { PAD(0, 0x50); void *unk50; };
 void func_000EBAD0(SEBAD0 *self) {
     if (self->unk50) {
         func_000ED850(self->unk50);
+    }
+}
+
+struct SEBAF8 { PAD(0, 0x50); void *unk50; };
+void func_000EBAF8(SEBAF8 *self) {
+    if (self->unk50) {
+        func_000ED8A4(self->unk50);
     }
 }
 

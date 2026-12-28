@@ -1,6 +1,7 @@
 /* SFGame/human.cc: the original file, named by the error checks in it.
    Function, type and field names are not known. unkXX is a field at offset 0xXX. */
 #include "types.h"
+#include "inline.h"
 #include "virtual.h"
 
 extern "C" {
@@ -10,6 +11,7 @@ struct R3FF744 { PAD(0, 0x24); s32 unk24; };
 struct R24D44C { PAD(0, 0x100); s32 unk100; };
 
 extern char D_006197EC[];
+extern char D_00619874[];
 extern s32 D_00672DFC;
 extern void *D_00673188;
 extern void *D_00673190;
@@ -29,6 +31,7 @@ void func_00142FF0(void *);
 void func_0014A274(void *);
 void func_0014AE60(void *, void *);
 void func_00183E10(s32, void *);
+void func_00185B2C(void *, s32);
 void func_00191994(s32, void *);
 void func_0020E238(s32, s32);
 void func_00228FA0(void *, void *);
@@ -52,7 +55,11 @@ void func_0037A5EC(void *, s32, s32, s32);
 void func_00390478(void *);
 void func_00390E90(void *, s32);
 s32 func_003E1808(void *, void *);
+void func_003EAB58(void *, s32);
+void func_003EAF08(void *);
 void *func_003F2028(void);
+void *func_003F37DC(void);
+s32 func_003F3D04(void *, void *, void *, void *);
 void *func_003F45F0(void *);
 R3FF744 *func_003FF744(void *, void *);
 s32 func_004A9C3C(void *, void *, void *);
@@ -114,6 +121,12 @@ void func_001180A8(S1180A8 *self, s32 arg1) {
     if (arg1 < 0) {
         self->v24();
     }
+}
+
+struct S1181F0_5D0 { PAD(0, 0x100); s8 unk100; };
+struct S1181F0 { PAD(0, 0x5D0); S1181F0_5D0 *unk5D0; };
+bool func_001181F0(S1181F0 *self) {
+    return self->unk5D0 && notEqual(self->unk5D0->unk100 & 8, 0);
 }
 
 struct S118220 { PAD(0, 0x8CC); f32 unk8CC; };
@@ -245,6 +258,10 @@ void func_00118950(S118950 *self) {
     }
 }
 
+s32 func_001197B8(s32 arg0) {
+    return arg0;
+}
+
 struct S1197C0 { PAD(0, 0x32); u16 unk32; };
 bool func_001197C0(S1197C0 *self) {
     return (self->unk32 ^ 0x80) != 0;
@@ -276,6 +293,22 @@ void func_0011999C(S11999C *self, void *arg1) {
     s32 value = func_003E1808(D_00678678, arg1);
     if (value) {
         self->v15(value);
+    }
+}
+
+struct S11D7B0_local { void *unk0; u8 unk4; PAD(5, 8); s32 unk8; };
+void func_0011D7B0(void) {
+    S11D7B0_local local;
+    while (true) {
+        void *value = func_003F37DC();
+        if (!func_003F3D04(value, &local.unk8, &local.unk4, &local)) {
+            break;
+        }
+        if (local.unk4) {
+            func_00185B2C(local.unk0, local.unk8);
+        }
+        func_003EAB58(D_00619874, 0x2B6C);
+        func_003EAF08(local.unk0);
     }
 }
 

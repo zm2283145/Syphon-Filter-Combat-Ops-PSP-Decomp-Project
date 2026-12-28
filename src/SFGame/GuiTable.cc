@@ -85,6 +85,10 @@ void func_000ED1FC(void) {
     }
 }
 
+s32 func_000ED2B0(s32 arg0) {
+    return arg0;
+}
+
 s32 func_000ED640(void) {
     return 0;
 }

@@ -1,44 +1,54 @@
 /* Part of an original object file of SFGame that starts at 0x1062D4 in US.
    Function, type and field names are not known. unkXX is a field at offset 0xXX. */
 #include "types.h"
+#include "stream.h"
 #include "virtual.h"
 
 extern "C" {
 
 struct R1D30BC { PAD(0, 0x668); f32 unk668; };
 struct RFEE6C { PAD(0, 0x18); f32 unk18; };
-struct G6E4AF0 { PAD(0, 0x108); void *unk108; };
+struct G6E4AF0_108 { PAD(0, 0x2C); s32 unk2C; };
+struct G6E4AF0 { PAD(0, 0x108); G6E4AF0_108 *unk108; };
 
-extern char D_006192A0[];
 extern char D_006192E0[];
 extern char D_00619474[];
 extern char D_0061953C[];
 extern char D_0061977C[];
 extern f32 D_0062FC58;
 extern f32 D_00656A38;
-extern s32 D_00656AAC;
 extern s8 D_00656BFC;
 extern f32 D_00656C00;
 extern u8 D_00656C44;
+extern s32 D_00661AF0;
 extern s32 D_0066DC14;
 extern void *D_006738D4;
 extern char D_00685364[];
 extern char D_006853F4[];
 extern char D_00685484[];
 extern char D_00685670[];
+extern char D_00685760[];
 extern char D_00685798[];
 extern char D_00685AEC[];
+extern char D_00685DE4[];
+extern char D_00685E34[];
+extern char D_00685E6C[];
 extern char D_006A66A8[];
 extern char D_006C16BC[];
 extern char D_006C53D8[];
+extern char D_006C541C[];
 extern char D_006C5478[];
 extern char D_006C54C0[];
 extern G6E4AF0 D_006E4AF0;
 extern char D_006EA360[];
 extern char D_006EC430[];
+extern char D_006FA090[];
 extern s32 D_006FA094;
-extern void *D_006FA098;
+extern char D_006FA098[];
 extern s32 D_006FA09C;
+extern char D_006FA0A4[];
+extern char D_006FA0AC[];
+extern char D_006FA0B4[];
 void func_0001AF90(void *);
 RFEE6C *func_000FEE6C(void *, void *, s32);
 struct S1062E8;
@@ -47,21 +57,29 @@ void func_0010A7A8(void *, void *);
 struct S10A97C;
 void func_0010A97C(S10A97C *self, s32 arg1);
 void func_0010AEB0(void *, void *);
-void func_0010D240(void);
+void func_0010C264(void *, void *);
+void func_0010CDD8(void *, s32);
+void func_0010F620(void *, void *);
+void func_00112644(void *, s32);
+void func_00112A50(void *, s32, s32, s32, s32);
+void func_001130D8(void *, s32);
 void func_0011FB10(void *, void *, s32);
 R1D30BC *func_001D30BC(void *);
 void func_00341774(void *, s32);
 void func_00341AF4(void *);
 void *func_00345FA8(void *);
-s32 func_0039A2B4(void);
+s32 func_0039A2B4(void *);
 void func_003D5B8C(void *, s32, f32);
 void func_003D5BD4(void *, s32, f32);
 void func_003D63CC(void *, s32, void *, s32);
 void func_003D64F0(void *, s32);
 void func_003D6978(void *, f32);
 void func_003EAF08(void *);
+void func_003EB70C(void *, void *);
 void func_003EB77C(void *, s32);
-s32 func_003F95A4(void *, void *, void *, s32);
+void func_003F90E8(void *);
+void func_003F919C(void *);
+void func_003F96C8(void *);
 void func_00417ABC(void *, void *);
 void func_00451B54(void *, s32, f32);
 void func_00455D68(void *);
@@ -538,6 +556,19 @@ s32 func_0010BE50(void) {
     return 0;
 }
 
+struct S10C33C_local { PAD(0, 0x20); s32 unk20; PAD(0x24, 0x28); void *unk28; PAD(0x2C, 0x9C); };
+struct S10C33C { PAD(0, 0x4C); s32 unk4C; };
+void func_0010C33C(S10C33C *self) {
+    S10C33C_local local;
+    if (self->unk4C) {
+        func_0010C264(&local, (char *)self + 0x44);
+        local.unk20 = 4;
+        ((void (*)(void *, s32, s32))D_00661AF0)(&local, D_006E4AF0.unk108->unk2C, 0);
+        local.unk28 = D_006A66A8;
+        func_003EB77C(&local, 0);
+    }
+}
+
 s32 func_0010C874(void) {
     return 0;
 }
@@ -562,6 +593,25 @@ bool func_0010CC24(void) {
         return 0;
     }
     return 0;
+}
+
+struct S10CC88 { PAD(0, 0x34); s32 unk34; s32 unk38; s32 unk3C[1]; };
+void func_0010CC88(S10CC88 *self) {
+    s32 value = 0;
+    if (self->unk38 >= 0) {
+        s32 value2 = 0x18;
+        if (self->unk38 < 0x19) {
+            value2 = self->unk38;
+        }
+        value = value2;
+    }
+    s32 value3 = self->unk34;
+    self->unk38 = value;
+    writeByte(value3);
+    writeByte(self->unk38);
+    for (s32 i = 0; i < self->unk38; i++) {
+        writeLong(self->unk3C[i]);
+    }
 }
 
 s32 func_0010CF08(void) {
@@ -643,9 +693,16 @@ void func_0010D130(S10D130 *self) {
     }
 }
 
-void func_0010EAE0(void) {
-    D_00656AAC = func_003F95A4((void *)func_0010D240, &D_006FA094, D_006192A0, 1);
-    D_006FA098 = D_006192A0;
+struct S10D240_local { PAD(0, 0x28); void *unk28; PAD(0x2C, 0x9C); };
+void func_0010D240(s32 arg0) {
+    S10D240_local local;
+    func_003EB70C(&local, D_006FA098);
+    local.unk28 = D_006A66A8;
+    local.unk28 = D_00685760;
+    func_003F96C8(&local);
+    func_0010CDD8(&local, arg0);
+    local.unk28 = D_006A66A8;
+    func_003EB77C(&local, 0);
 }
 
 void func_0010EB30(u8 arg0) {
@@ -864,8 +921,28 @@ void func_0010F420(S10F420 *self, s32 arg1) {
     }
 }
 
+struct S10F47C { PAD(0, 0x1C); s32 unk1C; PAD(0x20, 0x2C); s32 unk2C; void *unk30; s32 unk34; };
+void func_0010F47C(S10F47C *self) {
+    writeLong(self->unk2C);
+    func_003F919C(self->unk30);
+    writeLong(self->unk34);
+    self->unk1C = 0x40;
+}
+
 s32 func_0010F76C(void) {
     return D_006FA09C;
+}
+
+struct S10F844_local { PAD(0, 0x28); void *unk28; PAD(0x2C, 0x38); };
+void func_0010F844(void *self) {
+    S10F844_local local;
+    func_003EB70C(&local, D_006FA090);
+    local.unk28 = D_006A66A8;
+    local.unk28 = D_00685DE4;
+    func_003F96C8(&local);
+    func_0010F620(&local, self);
+    local.unk28 = D_006A66A8;
+    func_003EB77C(&local, 0);
 }
 
 char *func_0010F904(void) {
@@ -917,6 +994,59 @@ void func_0010F978(S10F978 *self, s32 arg1) {
             func_003EAF08(self);
         }
     }
+}
+
+struct S1134C8_local { PAD(0, 0x28); void *unk28; void *unk2C; s32 unk30; s32 unk34; s32 unk38; };
+void func_001134C8(void) {
+    S1134C8_local local;
+    func_003EB70C(&local, D_006FA0AC);
+    local.unk28 = D_006A66A8;
+    local.unk28 = D_006C541C;
+    func_003F96C8(&local);
+    func_003F90E8(&local.unk2C);
+    s32 value = readLong();
+    local.unk30 = value;
+    s32 value2 = readLong();
+    local.unk34 = value2;
+    s32 value3 = readLong();
+    void *value4 = local.unk2C;
+    local.unk38 = value3;
+    func_00112A50(value4, value, value2, value3, 1);
+    local.unk28 = D_006A66A8;
+    func_003EB77C(&local, 0);
+}
+
+struct S113698_local {
+    PAD(0, 0x28);
+    void *unk28;
+    PAD(0x2C, 0x34);
+    s32 unk34;
+    s32 unk38;
+    PAD(0x3C, 0x44);
+};
+void func_00113698(s32 arg0) {
+    S113698_local local;
+    func_003EB70C(&local, D_006FA0B4);
+    local.unk28 = D_006A66A8;
+    local.unk28 = D_00685E6C;
+    local.unk34 = -1;
+    local.unk38 = -1;
+    func_003F96C8(&local);
+    func_001130D8(&local, arg0);
+    local.unk28 = D_006A66A8;
+    func_003EB77C(&local, 0);
+}
+
+struct S113808_local { PAD(0, 0x28); void *unk28; PAD(0x2C, 0x30); };
+void func_00113808(s32 arg0) {
+    S113808_local local;
+    func_003EB70C(&local, D_006FA0A4);
+    local.unk28 = D_006A66A8;
+    local.unk28 = D_00685E34;
+    func_003F96C8(&local);
+    func_00112644(&local, arg0);
+    local.unk28 = D_006A66A8;
+    func_003EB77C(&local, 0);
 }
 
 f32 func_00113930(f32 f0) {
@@ -1182,11 +1312,11 @@ void func_001161FC(S1161FC *self, f32 f0) {
     self->unk664 = f0;
 }
 
-struct S11629C { PAD(0, 0x5D0); s32 unk5D0; };
+struct S11629C { PAD(0, 0x5D0); void *unk5D0; };
 void *func_0011629C(S11629C *self) {
     void *result;
     if (self->unk5D0) {
-        result = (void *)func_0039A2B4();
+        result = (void *)func_0039A2B4(self->unk5D0);
     } else {
         result = (void *)D_006EA360;
     }
@@ -1250,6 +1380,10 @@ s32 func_001166C0(s32 arg0) {
     return arg0 + 0x468;
 }
 
+s32 func_001166C8(s32 arg0) {
+    return arg0;
+}
+
 s32 func_001166D0(s32 arg0) {
     return arg0 + 0xD0;
 }
@@ -1280,9 +1414,13 @@ void func_00116700(void *self) {
     func_00455D68(self);
 }
 
+s32 func_0011671C(s32 arg0) {
+    return arg0;
+}
+
 struct S116D84 { PAD(0, 0x3E4); s32 unk3E4; };
 bool func_00116D84(S116D84 *self, s32 arg1) {
-    return !(self->unk3E4 ^ arg1);
+    return self->unk3E4 == arg1;
 }
 
 struct S117084 { PAD(0, 8); u8 unk8; };
@@ -1295,6 +1433,14 @@ struct S11708C : Virtuals<S11708C_data, 78> { virtual s32 v79(); };
 s32 func_0011708C(S11708C *self) {
     s32 value = self->v79();
     return value == 3 | value == 2;
+}
+
+f32 func_00117210(f32 f0) {
+    return f0;
+}
+
+f32 func_00117218(f32 f0) {
+    return f0;
 }
 
 struct S117310 { s32 unk0; };

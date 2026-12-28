@@ -1,20 +1,24 @@
 /* SFGame/GuiReadyScreenCharacter.cc: the original file, named by the error checks in it.
    Function, type and field names are not known. unkXX is a field at offset 0xXX. */
 #include "types.h"
+#include "virtual.h"
 
 extern "C" {
 
+extern char D_0061663C[];
 extern char D_00616684[];
 extern char D_00616750[];
 extern char D_00683460[];
 extern char D_00683570[];
-void func_000D869C(void *);
+struct SD869C;
+void func_000D869C(SD869C *self);
 void func_003543E0(void *);
 void func_003545BC(void *, s32);
 void func_00354960(void *);
 void func_003549F0(void *);
 void func_00354A68(void *);
 void func_00355B04(void *, s32, s32);
+void func_003EAB58(void *, s32);
 void func_003EAF08(void *);
 
 s32 func_000D85E4(void) {
@@ -44,9 +48,25 @@ void func_000D8680(void *self) {
     func_00354960(self);
 }
 
+struct SD869C_4C_data { PAD(0, 0x14); };
+struct SD869C_4C_table1 : Virtuals<SD869C_4C_data, 0> { virtual void v1(s32); };
+struct SD869C_4C : Virtuals<SD869C_4C_table1, 22> { virtual void v24(); };
+struct SD869C { PAD(0, 0x4C); SD869C_4C *unk4C; };
+void func_000D869C(SD869C *self) {
+    if (self->unk4C) {
+        self->unk4C->v24();
+        func_003EAB58(D_0061663C, 0xEE);
+        SD869C_4C *value = self->unk4C;
+        if (value) {
+            value->v1(3);
+        }
+        self->unk4C = 0;
+    }
+}
+
 void func_000D871C(void *self) {
     func_003549F0(self);
-    func_000D869C(self);
+    func_000D869C((SD869C *)self);
 }
 
 void func_000D8748(void *self) {

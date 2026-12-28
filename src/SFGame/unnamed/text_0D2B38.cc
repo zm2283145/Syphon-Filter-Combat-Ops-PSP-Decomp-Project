@@ -12,11 +12,12 @@ extern char D_006830FC[];
 void func_003543E0(void *);
 void func_003545BC(void *, s32);
 void func_00354960(void *);
+void func_00355E8C(void *, s32, s32, s32, s32);
 s32 func_00356334(void *, void *);
 void func_003EAF08(void *);
 void func_00401CB4(void *);
 void func_00401CEC(void *, s32);
-void func_004ABAF8(void *, void *, s32);
+void func_004ABAF8(void *, void *, ...);
 
 struct SD2B38 { void *unk0; PAD(4, 0x4C); s32 unk4C; PAD(0x50, 0x68); s8 unk68; };
 SD2B38 *func_000D2B38(SD2B38 *self) {
@@ -42,6 +43,10 @@ void func_000D2B8C(SD2B8C *self, s32 arg1) {
             func_003EAF08(self);
         }
     }
+}
+
+void func_000D2C0C(void *self, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    func_00355E8C(self, arg1, arg2, arg3, arg4);
 }
 
 s32 func_000D2C28(void) {

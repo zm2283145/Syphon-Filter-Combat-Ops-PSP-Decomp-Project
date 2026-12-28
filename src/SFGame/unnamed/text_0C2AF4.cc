@@ -1,10 +1,12 @@
 /* Part of an original object file of SFGame that starts at 0x0C2AF4 in US.
    Function, type and field names are not known. unkXX is a field at offset 0xXX. */
 #include "types.h"
+#include "inline.h"
 
 extern "C" {
 
 struct T656120 { PAD(0, 4); s32 unk4; PAD(8, 0x10); };
+struct P67E9D8 { PAD(0, 0xC); u16 unkC; PAD(0xE, 0x80); s8 unk80; };
 struct P673ABC { PAD(0, 0x412); u8 unk412; };
 
 extern char D_00613D9C[];
@@ -18,7 +20,7 @@ extern char D_00613E44[];
 extern T656120 D_00656120[];
 extern void *D_00672E6C;
 extern P673ABC *D_00673ABC;
-extern s32 D_0067E9D8;
+extern P67E9D8 *D_0067E9D8;
 extern char D_0067F8B8[];
 extern char D_00681678[];
 extern char D_00681788[];
@@ -40,6 +42,7 @@ void func_000B0A34(void *);
 void func_000C2B30(void *, s32);
 void func_000C2BAC(void *, s32, s32);
 void func_000C2CC8(void *, s32);
+void func_000C2D70(void *, s32);
 void func_000C3168(void *, s32, s32, s32);
 void *func_0033FE08(void *);
 void *func_00346A30(void);
@@ -97,9 +100,34 @@ void func_000C32D4(void *self) {
     func_000C2BAC(self, -1, 0);
 }
 
+bool func_000C34FC(void) {
+    if (notEqual((s32)D_0067E9D8, 0)) {
+        return notEqual(D_0067E9D8->unkC & 8, 0) && notEqual(D_0067E9D8->unkC & 2, 0);
+    }
+    return 0;
+}
+
 void func_000C38A8(void *self) {
     func_000C2CC8(self, 0);
     func_000B0A34(self);
+}
+
+void func_000C3A0C(u8 arg0) {
+    if (notEqual((s32)D_0067E9D8, 0)) {
+        D_0067E9D8->unk80 = arg0 & 0xFF;
+    }
+}
+
+void func_000C3AB0(u8 arg0) {
+    if (notEqual((s32)D_0067E9D8, 0)) {
+        func_000C2D70(D_0067E9D8, arg0);
+    }
+}
+
+void func_000C3AE8(s32 arg0) {
+    if (notEqual((s32)D_0067E9D8, 0)) {
+        func_000C2BAC(D_0067E9D8, arg0, 1);
+    }
 }
 
 struct SC3B24 { PAD(0, 0x7C); void *unk7C; };

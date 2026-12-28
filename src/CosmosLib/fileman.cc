@@ -71,14 +71,26 @@ S32E4E0 *func_0032E4E0(S32E4E0 *self, void *arg1, s32 arg2, u8 arg3) {
     return self;
 }
 
+struct S32E548 { s32 unk0; };
+s32 func_0032E548(S32E548 *self) {
+    s32 result = 2;
+    if (!(self->unk0 & 2)) {
+        s32 result2 = 0;
+        if (self->unk0 & 1) {
+            result2 = 1;
+        }
+        result = result2;
+    }
+    return result;
+}
+
 void func_0032E6D8(s32 self, void *arg1, void *arg2) {
     s32 value3 = func_0035A534(arg2, arg1);
     if (value3) {
-        s32 value4 = func_004AE41C(arg1, 0x5C);
+        s32 value2 = func_004AE41C(arg1, 0x5C);
         void *value;
-        if (value4) {
-            s32 value2 = value4 + 1;
-            value = (void *)value2;
+        if (value2) {
+            value = (void *)(value2 + 1);
         } else {
             value = arg1;
         }
@@ -95,7 +107,7 @@ void func_0032E7C4(S32E7C4 *self, s32 arg1) {
             func_003EAB58(D_00630B30, 0x56);
             func_0032DB24(self->unk118, 3);
         }
-        if ((arg1 & 1)) {
+        if (arg1 & 1) {
             func_003EAF08(self);
         }
     }

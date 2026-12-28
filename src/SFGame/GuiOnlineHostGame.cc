@@ -33,10 +33,12 @@ void func_00354AEC(s32, void *, s32, s32, s32);
 R356334 *func_00356334(void *, void *);
 void func_00358FD0(void *, s32);
 void func_003D5468(f32);
+void func_003D5A30(void *, f32);
+void func_003D5A48(void *, f32);
 void func_003EAF08(void *);
 void func_00401CEC(void *, s32);
 s32 func_004A9C3C(void *, void *, void *);
-void func_004ABAF8(void *, void *, s32);
+void func_004ABAF8(void *, void *, ...);
 void func_004DCF44(void *, s32);
 
 struct SBE678 { PAD(0, 0xB4); void *unkB4; s32 unkB8; };
@@ -69,6 +71,14 @@ void func_000BE6D4(SBE6D4 *self) {
 }
 
 void func_000BE80C(s32 arg0) {}
+
+struct SBE950_arg0 { PAD(0, 0x84); s32 unk84[1]; };
+void func_000BE950(SBE950_arg0 *arg0, s32 arg1, u8 arg2) {
+    if (arg1 >= 0 && arg1 < 4 && arg0->unk84[arg1 * 2 + (arg2 != 0)]) {
+        func_003D5A30((void *)arg0->unk84[arg1 * 2 + (arg2 != 0)], 0.0f);
+        func_003D5A48((void *)arg0->unk84[arg1 * 2 + (arg2 != 0)], 12.0f);
+    }
+}
 
 void func_000BE9B4(s32 arg0) {
     func_00354AEC(arg0, func_00346A24(), 0x10, 4, 0);

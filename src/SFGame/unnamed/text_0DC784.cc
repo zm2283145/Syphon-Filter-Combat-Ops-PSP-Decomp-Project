@@ -1,6 +1,8 @@
 /* Part of an original object file of SFGame that starts at 0x0DC784 in US.
    Function, type and field names are not known. unkXX is a field at offset 0xXX. */
 #include "types.h"
+#include "stream.h"
+#include "inline.h"
 #include "virtual.h"
 
 extern "C" {
@@ -41,6 +43,8 @@ extern char D_00683F80[];
 extern char D_006916D8[];
 extern char D_006A66A8[];
 extern G6E4AF0 D_006E4AF0;
+extern char D_006F8FD0[];
+extern char D_006F8FE0[];
 extern char D_006F9000[];
 extern char D_006F9010[];
 extern s32 D_006F9EF0;
@@ -53,6 +57,7 @@ void func_00346DD4(void *, s32, s32);
 void func_00346E7C(void *, s32);
 R34F6D4 *func_0034F6D4(void *, void *);
 R34F774 *func_0034F774(void *, void *, void *);
+void func_003500B8(void *, void *);
 void func_00351658(void *, s32);
 void func_0035181C(void *, void *);
 void func_00351888(void *, s32);
@@ -65,6 +70,7 @@ void func_003543E0(void *);
 void func_003545BC(void *, s32);
 void func_00354AEC(void *, void *, s32, s32, s32);
 void func_00354C1C(void *);
+void func_00355B04(void *, s32, s32);
 void func_003CFFD0(void *, s32);
 void func_003EAF08(void *);
 void func_003EB36C(void *, void *);
@@ -106,6 +112,12 @@ void func_000DDB78(SDDB78 *self, s32 arg1) {
             func_003EAF08(self);
         }
     }
+}
+
+struct SDDC40 { PAD(0, 0x2C); u8 unk2C; PAD(0x2D, 0x2E); s16 unk2E; };
+void func_000DDC40(SDDC40 *self) {
+    writeByte(self->unk2C);
+    writeLong(self->unk2E);
 }
 
 s32 func_000DE218(void) {
@@ -173,6 +185,15 @@ SDE2E8 *func_000DE2E8(SDE2E8 *self) {
 
 char *func_000E644C(void) {
     return D_0061780C;
+}
+
+struct SE6458 { PAD(0, 0x2C); s32 unk2C; s32 unk30; s32 unk34; s8 unk38; s8 unk39; };
+void func_000E6458(SE6458 *self) {
+    writeLong(self->unk2C);
+    writeLong(self->unk30);
+    writeLong(self->unk34);
+    writeByte(self->unk38);
+    writeByte(self->unk39);
 }
 
 s32 func_000E6A34(void) {
@@ -248,6 +269,21 @@ void func_000E7B10(void *self) {
 
 char *func_000E7B68(void) {
     return D_00617898;
+}
+
+struct SE8048 { PAD(0, 0xC); u16 unkC; PAD(0xE, 0x4C); void *unk4C; };
+void func_000E8048(SE8048 *self, s32 arg1, s32 arg2) {
+    void *value2 = self->unk4C;
+    if (value2) {
+        void *value;
+        if (notEqual(self->unkC & 4, 0)) {
+            value = (void *)D_006F8FD0;
+        } else {
+            value = (void *)D_006F8FE0;
+        }
+        func_003500B8(value2, value);
+    }
+    func_00355B04(self, arg1, arg2);
 }
 
 char *func_000E80C8(void) {

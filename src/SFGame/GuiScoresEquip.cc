@@ -12,10 +12,12 @@ extern char D_00683680[];
 extern char D_00683790[];
 extern char D_00683888[];
 extern s32 D_006F9EC8;
+void func_000DA940(void *, s32);
 void func_000DAFD8(s32);
 void func_003543E0(void *);
 void func_003545BC(void *, s32);
 void func_00355B04(void *, s32, s32);
+s32 func_00355E8C(void *, s32, s32, s32, s32);
 void func_003DC07C(void *);
 void func_003EAF08(void *);
 
@@ -30,6 +32,18 @@ SD9DA0 *func_000D9DA0(SD9DA0 *self) {
 void func_000DABF0(void *self, s32 arg1, s32 arg2) {
     func_003DC07C(D_00673490);
     func_00355B04(self, arg1, arg2);
+}
+
+struct SDAC44 { PAD(0, 0x234); s32 unk234; };
+s32 func_000DAC44(SDAC44 *self, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    s32 result;
+    if (arg2 == 2) {
+        func_000DA940(self, !self->unk234);
+        result = 1;
+    } else {
+        result = func_00355E8C(self, arg1, arg2, arg3, arg4);
+    }
+    return result;
 }
 
 char *func_000DAF70(void) {

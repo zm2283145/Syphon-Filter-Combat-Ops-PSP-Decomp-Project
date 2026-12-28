@@ -17,7 +17,7 @@ s32 func_00354960(void *);
 void func_00355E04(void *, f32);
 void func_003569A0(void *, s32, void *, s32);
 void func_003EAF08(void *);
-void func_00462E98(void *, f32, f32);
+void func_00462E98(void *);
 
 struct SED648 { void *unk0; };
 void func_000ED648(SED648 *self, s32 arg1) {
@@ -30,9 +30,9 @@ void func_000ED648(SED648 *self, s32 arg1) {
     }
 }
 
-void func_000ED6A4(f32 f0, f32 f1) {
+void func_000ED6A4(void) {
     D_00674D0C->unk20 = 1;
-    func_00462E98(D_00674D0C, f0, f1);
+    func_00462E98(D_00674D0C);
     D_00674D0C->unk20 = 0;
 }
 
@@ -77,6 +77,15 @@ void func_000ED7A0(SED7A0 *self, f32 f0) {
             self->unk4C = 0;
         }
     }
+}
+
+struct SED7FC { PAD(0, 0xC); u16 unkC; PAD(0xE, 0x4C); u8 unk4C; };
+void func_000ED7FC(SED7FC *self) {
+    if (!self->unk4C) {
+        func_003569A0(self, 6, D_00617E90, 0);
+    }
+    self->unkC = self->unkC | 2;
+    self->unk4C = 2;
 }
 
 struct SED850 { PAD(0, 0xC); u16 unkC; PAD(0xE, 0x4C); u8 unk4C; };
