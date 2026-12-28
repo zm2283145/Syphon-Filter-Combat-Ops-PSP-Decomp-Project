@@ -120,8 +120,8 @@ other forms put the instructions in another order.
 ## Draft tool
 
 ```
-python3 tools/propose.py --only 0c0000-100000 --max 2000    search, write src/ files
-python3 tools/propose.py --collect                          list the files in units.json
+python3 tools/propose.py --only 0c0000-100000 --max 2000    search, write local/propose/src/
+python3 tools/propose.py --collect                          copy them to src/ and units.json
 ```
 
 - `tools/flow.py` finds which registers each function reads, keeps and returns.
@@ -131,8 +131,8 @@ python3 tools/propose.py --collect                          list the files in un
 - `tools/propose.py` groups functions by original object file, compiles the drafts and keeps
   a function only when `match.py` finds no difference in US. Different "styles" try other
   ways to write the same code.
-- What it kept is in `local/propose/`. A new run compiles those first and searches only for
-  the rest.
+- What it kept is in `local/propose/`. A new run skips files that an earlier run finished.
+  `--again` searches them again and keeps their old matches.
 - `carry_symbols.py`, `progress.py --verify` and both rebuilds decide whether a function
   counts.
 - Draft code is correct in its bytes. Its names say nothing, its types are the simplest that

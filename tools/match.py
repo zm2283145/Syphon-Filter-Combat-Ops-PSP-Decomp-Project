@@ -19,6 +19,9 @@ yet, or when the function map does not list it as identical in EU. That is
 reported and is not an error. A function that the map lists as identical and
 that still fails in EU is an error.
 
+Some files hold functions marked "Not matched yet", because the compiler looks at
+all functions of a file. They are skipped and never counted.
+
 --save writes config/<version>/matched.tsv, which tools/progress.py checks.
 """
 import argparse
@@ -37,7 +40,16 @@ from snc import compile_file  # noqa: E402
 
 VERSIONS = ('us', 'eu')
 NAME = re.compile(r'(?:func|D)_([0-9A-F]{8})$')
+UNFINISHED = re.compile(r'/\* Not matched yet\.[^*]*\*/\s*\n[^\n;{]*?\b(\w+)\(')
 MASK = {R_26: 0xFC000000, R_HI16: 0xFFFF0000, R_LO16: 0xFFFF0000, R_32: 0}
+
+
+def symbol_file(version):
+    """{name: address} from config/<version>/symbols.txt."""
+    path = ROOT / 'config' / version / 'symbols.txt'
+    text = path.read_text() if path.exists() else ''
+    return {m[1]: int(m[2], 16) for m in
+            re.finditer(r'^(\w+)\s*=\s*0x([0-9A-Fa-f]+);', text, re.M)}
 
 
 class Version:
@@ -46,14 +58,8 @@ class Version:
         self.inventory = read(name)
         self.program = Program(target_path(name), self.inventory)
         self.by_addr = {f.addr: f for f in self.program.functions}
-        self.symbols = {}
-        path = ROOT / 'config' / name / 'symbols.txt'
-        if path.exists():
-            for line in path.read_text().splitlines():
-                m = re.match(r'(\w+)\s*=\s*0x([0-9A-Fa-f]+);', line)
-                if m:
-                    self.symbols[m[1]] = int(m[2], 16)
-
+        self.symbols = symbol_file(name)
+        self.us_names = symbol_file('us')      # names without an address in them
         self.expected = None
         if name != 'us':                # US addresses with identical code here
             table = ROOT / 'config' / 'function_map_us_eu.tsv'
@@ -61,14 +67,18 @@ class Version:
             self.expected = {int(x[0], 16) for x in rows
                              if x[0] and x[2] == 'identical'}
 
+    def known(self, symbol):
+        return symbol in self.us_names or NAME.match(symbol)
+
     def us_only(self, symbol, rel):
         """Say why a function cannot be compared with this version yet."""
         if self.expected is None:
             return None
-        if int(symbol.split('_')[1], 16) not in self.expected:
+        addr = self.us_names.get(symbol) or int(symbol.split('_')[1], 16)
+        if addr not in self.expected:
             return 'the map does not list it as identical'
         lost = [s for s in [symbol] + [r.symbol.name for r in rel.values()]
-                if NAME.match(s) and self.address(s) is None]
+                if self.known(s) and self.address(s) is None]
         return 'no address for ' + ', '.join(sorted(set(lost))) if lost else None
 
     def address(self, symbol):
@@ -246,11 +256,18 @@ def main():
     failed = False
     for name in args.version or VERSIONS:
         v = Version(name)
-        good, bad, later = [], [], []
+        good, bad, later, open_ = [], [], [], 0
         for unit in units:
+            unfinished = set(UNFINISHED.findall((ROOT / unit['source']).read_text()))
             for symbol, code in compile_unit(unit, name, args.flags).items():
-                if not NAME.match(symbol):
+                if not v.known(symbol):
                     continue            # own copy of an inline function
+                if symbol in unfinished:
+                    open_ += 1          # needed by its file, never counted
+                    if args.show and args.show.upper() in symbol:
+                        print(f'{name} {symbol}: ' + '; '.join(v.compare(symbol, code)[:4]))
+                        show(v, symbol, code.words, code.rel)
+                    continue
                 reason = v.us_only(symbol, code.rel)
                 if reason:
                     later.append(symbol)
@@ -265,7 +282,8 @@ def main():
                         show(v, symbol, code.words, code.rel)
         size = sum(v.by_addr[v.address(s)].size for s in good)
         print(f'{name}: {len(good)} match ({size} bytes), {len(bad)} do not'
-              + (f', {len(later)} US only so far' if later else ''))
+              + (f', {len(later)} US only so far' if later else '')
+              + (f', {open_} are marked as not matched yet' if open_ else ''))
         failed |= bool(bad)
         if args.save:
             rows = sorted((v.address(s), s) for s in good)

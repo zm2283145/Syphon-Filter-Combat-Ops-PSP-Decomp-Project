@@ -20,13 +20,15 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'tools'))
 from funcmap import SAME, PairMap  # noqa: E402
 from inventory import load  # noqa: E402
+from match import symbol_file  # noqa: E402
 
 
 def main():
-    names = set()
+    given = symbol_file('us')
+    names = set(given)
     files = [ROOT / unit['source'] for unit in
              json.loads((ROOT / 'config' / 'units.json').read_text())]
-    for path in files + sorted((ROOT / 'include').iterdir()):
+    for path in files + sorted((ROOT / 'include').rglob('*.h*')):
         text = path.read_text()
         names.update(re.findall(r'\b(?:func|D)_[0-9A-F]{8}\b', text))
     us, eu = load('us'), load('eu')
@@ -41,10 +43,10 @@ def main():
                 votes[ta][tb] += 1
     out, missing = [], []
     for name in sorted(names):
-        addr = int(name.split('_')[1], 16)
+        addr = given.get(name) or int(name.split('_')[1], 16)
         c = votes.get(addr, collections.Counter())
         found = None
-        if name.startswith('func_') and index.get(addr) in pm.to_b:
+        if not name.startswith('D_') and index.get(addr) in pm.to_b:
             found = eu.functions[pm.to_b[index[addr]]].addr
         if c:
             best, n = c.most_common(1)[0]
