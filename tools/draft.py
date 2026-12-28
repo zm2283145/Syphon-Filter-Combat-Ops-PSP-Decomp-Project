@@ -35,6 +35,10 @@ class Flatten(Exception):
     """Draft again: Struct.flat has a new entry."""
 
 
+class Refold(Exception):
+    """Draft again and leave the test in this block on its own."""
+
+
 class E:
     """A value. time counts the stores and calls made before it was computed."""
     __slots__ = ('op', 'args', 'val', 'time', 'mem', 'uses', 'var', 'holder', 'type', 'key',
@@ -98,6 +102,7 @@ class Struct:
     # (struct name, offset) of parts that are used both as an object of their
     # own and field by field. They stay plain fields; a cast gives the object.
     flat = set()
+    vectors = set()         # the same for a vec4 that is also used one part at a time
 
     def __init__(self, name):
         self.name, self.fields = name, {}       # offset -> [kind, payload]
@@ -143,6 +148,11 @@ class Struct:
         Flag words are read at two widths, and a few values both as a number and
         as a float. The wider type names the field, the other one is a cast.
         """
+        for name, at in self.vectors:
+            if name == self.name and at <= off < at + 16 and type != 'vec4':
+                self.fields.setdefault(at, ['scalar', 'vec4'])
+                index = (off - at) // SIZE.get(type, 4)
+                return f'(({spell(type)} *)&{prefix}unk{at:X})[{index}]', 20
         try:
             return prefix + self.scalar(off, type), 20
         except Unsupported:
@@ -192,9 +202,20 @@ class Struct:
         return f[1]
 
     def array(self, off, stride, type=None):
+        if self.fields.get(off, ' ')[0] == 'pointers' and type == 's32':
+            return self.fields[off][2]
         f = self.fields.setdefault(off, ['array', stride, type or
                                          Struct(f'{self.name}_{off:X}')])
         if f[0] != 'array' or f[1] != stride or type and f[2] != type:
+            raise Unsupported(f'{self.name}+{off:#x} is used in two ways')
+        return f[2]
+
+    def pointers(self, off):
+        """The struct that the elements of an array of pointers point at."""
+        f = self.fields.setdefault(off, ['array', 4, 's32'])
+        if f[:3] == ['array', 4, 's32']:
+            f[:] = ['pointers', 4, Struct(f'{self.name}_{off:X}')]
+        if f[0] != 'pointers':
             raise Unsupported(f'{self.name}+{off:#x} is used in two ways')
         return f[2]
 
@@ -202,8 +223,8 @@ class Struct:
         for f in self.fields.values():
             if f[0] in ('struct', 'array') and isinstance(f[-1], Struct):
                 yield f[-1], True
-            elif f[0] == 'scalar' and isinstance(f[1], Struct):
-                yield f[1], False
+            elif f[0] == 'pointers' or f[0] == 'scalar' and isinstance(f[1], Struct):
+                yield f[-1], False
         for t in self.overlays.values():
             if t.fields or t.vptr is not None:
                 yield t, False
@@ -229,7 +250,7 @@ class Struct:
         for f in self.fields.values():
             if f[0] == 'scalar':
                 n = max(n, 4 if isinstance(f[1], Struct) else SIZE.get(f[1], 4))
-            elif f[0] == 'bits':
+            elif f[0] in ('bits', 'pointers'):
                 n = max(n, 4)
             elif isinstance(f[-1], Struct):
                 n = max(n, f[-1].align())
@@ -244,6 +265,9 @@ class Struct:
                 continue
             f = self.fields[off]
             if off < at and before is not None:
+                if self.fields[before][1] == 'vec4':
+                    Struct.vectors.add((self.name, before))
+                    raise Flatten
                 self.flatten(before)
             if off < at:
                 raise Unsupported(f'{self.name}: fields overlap at {off:#x}')
@@ -266,6 +290,9 @@ class Struct:
                 n, need = f[1].size(), f[1].align()
                 text = f'{f[1].name} unk{off:X};'
                 n = max(-(-n // need) * need, 1)
+            elif f[0] == 'pointers':
+                n = need = 4
+                text = f'{f[2].name} *unk{off:X}[1];'
             else:
                 n = f[1]
                 need = SIZE[f[2]] if isinstance(f[2], str) else f[2].align()
@@ -277,7 +304,7 @@ class Struct:
                 out.append(f'PAD({num(at)}, {num(off)});')
             out.append(text)
             at = off + n
-            before = off if f[0] == 'struct' else None
+            before = off if f[0] == 'struct' or f[:2] == ['scalar', 'vec4'] else None
         end = stride if stride is not None else hi if hi < 1 << 30 else None
         if end is not None:
             if at > end:
@@ -382,6 +409,7 @@ class Draft:
         self.ret = None
         self.inside, self.leaving = [], []
         self.pointees = {}              # key of a pointer value -> Struct
+        self.alone, self.lost = set(), {}       # tests that must not be folded
 
     # -- reading the code ---------------------------------------------------
     def word(self, a):
@@ -859,6 +887,10 @@ class Draft:
                 raise Unsupported('condition')
             return c if w >> 16 & 1 else negate(c)
         x = self.reg(st, rs)
+        for e in (x, self.reg(st, rt)) if op in (4, 5, 20, 21) else (x,):
+            if e.mem and e.time != self.now and e.var is None and e.holder is not None and \
+                    e.op not in ('call', 'vcall', 'pcall', 'phi', 'cmp', 'not', 'and2', 'or2'):
+                self.name(e)            # a store has come between
         kind = {4: '==', 5: '!=', 6: '<=', 7: '>'}.get(op & 15 if op >= 20 else op)
         if op in (4, 5, 20, 21):
             y = self.reg(st, rt)
@@ -933,7 +965,7 @@ class Draft:
             st.update(st_f if r1 is None else st_t)
             return join
         node = ['if', negate(cond), arm_f, arm_t]
-        joined = {}
+        joined, after = {}, []
         for r in set(st_t) | set(st_f):
             x, y = st_t.get(r), st_f.get(r)
             if r == 'entry':
@@ -948,6 +980,11 @@ class Draft:
             if x is not None and y is not None and x.key == y.key:
                 old = st.get(r)
                 if not x.mem or x is old or y is old:
+                    if x is not old and y is not old and x.args:
+                        # Both arms computed it: compute it once after them.
+                        x = E(x.op, x.args, x.val, self.now, x.type)
+                        x.holder = out
+                        after.append(('temp', x))
                     joined[r] = x if not x.mem or x is old else y
                     continue
             if r not in self.need[join]:
@@ -972,6 +1009,7 @@ class Draft:
         st.clear()
         st.update(joined)
         out.append(tuple(node))
+        out += after
         return join
 
     @staticmethod
@@ -1025,7 +1063,7 @@ class Draft:
         """Fold a pure second test into the first when they share an exit."""
         for x, o, st_x, st_o, c in ((other, taken, st_f, st_t, negate(cond)),
                                     (taken, other, st_t, st_f, cond)):
-            if not self._pure(x) or x == taken and pre_t:
+            if x in self.alone or not self._pure(x) or x == taken and pre_t:
                 continue
             b = self.bl[x]
             if o not in (b.taken, b.next):
@@ -1054,6 +1092,7 @@ class Draft:
                 continue
             for s in junk + slot:
                 s[1].holder = 'lost'
+                self.lost[id(s[1])] = x
             both = E('and2', (c, keep), None, self.now)
             if o == taken:
                 return negate(both), taken, rest, st_o, st_rest, pre_t
@@ -1081,11 +1120,16 @@ class Draft:
     def name(self, e):
         """Keep e in a variable from the point where it was computed."""
         if e.holder == 'lost':
-            raise Unsupported('value from a folded condition')
+            raise Refold(self.lost[id(e)])
         if e.holder is None:            # a condition: keep what it is made of
             for a in e.args:
                 if a.mem and a.time != self.now and a.var is None and a.op != 'phi':
                     self.name(a)
+            return
+        x = e.args[0] if e.args else None
+        if e.op == '<<' and is_const(e.args[1]) and x.mem and x.holder is e.holder:
+            if x.var is None:           # an array index: keep the index itself
+                self.name(x)
             return
         e.var = self.variable('value', e)
 
@@ -1244,6 +1288,8 @@ class Draft:
 
     def _sltu(self, x, y, new):
         if is_const(x, 0):
+            if y.op == '^':
+                return new('cmp', y.args, '!=')
             return y if y.op in ('cmp', 'not', 'and2', 'or2') else new('cmp', (y, ZERO), '!=')
         if is_const(y, 1):
             if x.op in ('cmp', 'not', 'and2', 'or2'):
@@ -1293,7 +1339,7 @@ class Draft:
             st[rd] = new('select', (c if fn == 0x0B else negate(c), r(rs), r(rd)))
         elif fn in (0x2C, 0x2D):                        # max, min
             x, y = r(rs), r(rt)
-            st[rd] = new('select', (E('cmp', (x, y), '>' if fn == 0x2C else '<', self.now), x, y))
+            st[rd] = new('max' if fn == 0x2C else 'min', (x, y))
         elif fn == 0x18:
             st[64] = ('*', r(rs), r(rt))
         elif fn == 0x1A:
@@ -1718,6 +1764,7 @@ class Writer:
         self.param_type = {}
         self.flags = {}
         self.taken_names = collections.Counter()
+        self.plain_result = False
         self.order = []         # structs in the order they are needed
         self._scan()
 
@@ -1797,6 +1844,21 @@ class Writer:
                 raise Unsupported('small value used as an address')
             if b.op == 'sym' and b.val not in self.struct_globals:
                 return self.global_pointer(b.val)
+            idx = index_of(b, off)
+            if idx and idx[2] == 4:
+                base, _, _, at = idx
+                start = self.array_start[base.key, 4]
+                if at != start:
+                    raise Unsupported('array offset')
+                if base.op == 'sym':
+                    g = self.file.globals.get(base.val, ('table', 's32', 4))
+                    if g == ('table', 's32', 4):
+                        t = self.file.struct(('pointers', base.val), f'T{base.val:X}')
+                        g = self.file.globals[base.val] = ('pointers', t, 4)
+                    if g[0] != 'pointers':
+                        raise Unsupported('global used in two ways')
+                    return g[1]
+                return self.pointee(base).pointers(start)
             name = f'{self.name}_{len(self.order):X}'
             home, field, elem = self.place(b, off)
             if elem is not None:
@@ -1808,10 +1870,18 @@ class Writer:
             home.scalar(off - field, t)
             return t
         if e.op == 'call':
+            known = self.file.defined.get(e.val)
+            if known and isinstance(known[0], Struct):
+                return known[0]
+            # Functions such as an allocator return a different type to each caller.
+            t = self.pointees.get(id(e))
+            if t is None:
+                t = self.pointees[id(e)] = Struct(f'{self.name}_{len(self.pointees)}r')
+                self.order.append(t)
             c = self.file.callee(e.val)
-            if not isinstance(c[0], Struct):
-                c[0] = self.file.struct(('result', e.val), f'R{e.val:X}')
-            return c[0]
+            if c[0] in ('void', 's32'):
+                c[0] = 'void *'
+            return t
         if e.op == 'sym':
             return self.file.struct(('global', e.val), f'G{e.val:X}')
         if e.op == 'local':
@@ -1904,6 +1974,8 @@ class Writer:
             return self.access(a[0], e.val[0], e.val[1])
         if op == 'call':
             t = self.call(e)
+            if id(e) in self.pointees:
+                return f'({self.pointees[id(e)].name} *){t}', 12
             return t, 12 if t[0] == '(' else 15
         if op == 'vcall':
             return self.vcall(e), 15
@@ -1923,6 +1995,8 @@ class Writer:
             return '&local', 12
         if op == 'add':
             return self.sum(e)
+        if op in ('min', 'max'):
+            return f'__builtin_allegrex_{op}({self.integer(a[0], 0)}, {self.integer(a[1], 0)})', 15
         if op == 'select':
             c = self.condition(a[0])
             return f'{paren(c[0], c[1], 2)} ? {self.text(a[1], 2)} : {self.text(a[2], 1)}', 1
@@ -1997,7 +2071,7 @@ class Writer:
             return isinstance(f, Struct) or f == 'void *'
         if e.op == 'call':
             c = self.file.callee(e.val)[0]
-            return isinstance(c, Struct) or c == 'void *'
+            return id(e) in self.pointees or isinstance(c, Struct) or c == 'void *'
         if e.op == 'phi':
             return id(e) in self.pointees or id(e) in self.pointer_vars
         return e.op in ('sym', 'local') or e.op == 'add' and any(map(self.is_pointer, e.args))
@@ -2007,7 +2081,7 @@ class Writer:
         if b.op == 'sym' and b.val not in self.struct_globals:
             g = self.file.globals.get(b.val)
             return g[1] if g and g[0] == 'scalar' else None
-        if split_index(b):
+        if split_index(b) or b.op == 'add' and b.var is None and not is_const(b.args[1]):
             return None
         f = self.pointee(b).fields.get(off)
         return f[1] if f and f[0] == 'scalar' else None
@@ -2135,7 +2209,7 @@ class Writer:
         g = self.file.globals.get(addr)
         if g is None:
             g = self.file.globals[addr] = ('array', 'char')
-        if g[0] in ('array', 'table'):
+        if g[0] in ('array', 'table', 'pointers'):
             return f'D_{addr:08X}'
         return f'&D_{addr:08X}'
 
@@ -2148,6 +2222,10 @@ class Writer:
             if g[0] != 'scalar' or g[1] != t and not (
                     t == 's32' and (isinstance(g[1], Struct) or g[1] == 'void *') or
                     t == 'void *' and isinstance(g[1], Struct)):
+                if g[0] == 'scalar' and 'vec4' not in (t, g[1]):
+                    return f'*({t} *)&D_{b.val:08X}', 12
+                if g[0] == 'array':
+                    return f'*({t} *)D_{b.val:08X}', 12
                 raise Unsupported('global used in two ways')
             return f'D_{b.val:08X}', 20
         if b.op == 'sym':
@@ -2168,6 +2246,8 @@ class Writer:
                     if off:
                         raise Unsupported('table offset')
                     g = self.file.globals.setdefault(base.val, ('table', t, stride))
+                    if g[0] == 'pointers' and t == 's32':
+                        return f'D_{base.val:08X}[{self.text(i)}]', 20
                     if g != ('table', t, stride):
                         raise Unsupported('global used in two ways')
                     return f'D_{base.val:08X}[{self.text(i)}]', 20
@@ -2185,6 +2265,9 @@ class Writer:
                 return f'{self.arrow(base)}unk{start:X}[{self.text(i)}]', 20
             s = home.array(start, stride)
             return s.ref(f'{self.arrow(base)}unk{start:X}[{self.text(i)}].', off - start, t)
+        if b.op == 'add' and b.var is None and not is_const(b.args[1]) and not split_index(b):
+            t = spell(t)
+            return f'*({t} *)({self.text(b)}' + (f' + {number(off)})' if off else ')'), 12
         s = self.pointee(b)
         if b.op == 'add' and b.var is None:
             if s.overlay and (b.args[0].op == 'local' or 'fold' in self.d.style):
@@ -2266,6 +2349,9 @@ class Writer:
                     args.append('0' if is_const(x, 0) else self.text(x) if same_type
                                 else f'({want.name} *){self.text(x, 12)}')
                     continue
+                if want in ('s32', 'u8') and self.is_pointer(x):
+                    args.append(f'(s32){self.text(x, 12)}')
+                    continue
                 if want in ('s32', 'u8', 'f32') and not self.is_pointer(x) and x.op != 'sym':
                     args.append(self.text(x))
                     continue
@@ -2338,14 +2424,16 @@ class Writer:
         for e in self.d.sig:
             t = 'f32' if e.type == 'f32' else self.param_type.get(e.val, 's32')
             sig.append(spell(t, e.val))
-        ret = 'void'
+        ret, plain = 'void', self.plain_result
         for t in self.ret_types:
             if ret in ('void', t) or ret == 'number' and t != 'void':
                 ret = t
             elif t != 'number':
-                ret = 's32' if {ret, t} <= {'s32', 'bool'} else None
-                if ret is None:
-                    raise Unsupported('two result types')
+                if not {ret, t} <= {'s32', 'bool'}:
+                    if 'f32' in (ret, t) or plain:
+                        raise Unsupported('two result types')
+                    self.plain_result = True        # pointers become numbers
+                ret = 's32'
         if ret == 'number':
             ret = 's32'
         self.ret = ret
@@ -2372,6 +2460,8 @@ class Writer:
             f = self.field(e)
             return f if isinstance(f, Struct) or f == 'void *' else e.type
         if e.op == 'call':
+            if id(e) in self.pointees:
+                return self.pointees[id(e)]
             c = self.file.callee(e.val)
             if c[0] == 'void':
                 c[0] = 's32'
@@ -2601,6 +2691,10 @@ class Writer:
         return out + [f'{pad}}}']
 
     def returned(self, e):
+        if self.plain_result:
+            t = self.integer(e, 12 if self.is_pointer(e) or e.op == 'sym' else 0)
+            self.ret_types.append('s32')
+            return f'(s32){t}' if e.op in ('sym', 'local') and not t.startswith('(s32)') else t
         if e.op in ('call',):
             c = self.file.callee(e.val)
             known = self.file.defined.get(e.val)
@@ -2762,11 +2856,25 @@ extern "C" {{
 '''
 
 
+def write_function(file, addr, style):
+    """Return (Writer, text). Tests are folded into && and || where that works."""
+    alone = set()
+    for _ in range(20):
+        try:
+            d = Draft(file, addr, style)
+            d.alone = alone
+            w = Writer(d.run())
+            return w, w.render()
+        except Refold as x:
+            alone.add(x.args[0])
+    raise Unsupported('conditions')
+
+
 def write_file(program, facts, items, title, rtti=None):
     """Return (text, {address: reason}) for [(address, style)]."""
     bad = {}
     state = None
-    Struct.flat, flattened = set(), 0
+    Struct.flat, Struct.vectors, flattened = set(), set(), 0
     for attempt in range(40):
         file = File(program, facts)
         if state:                       # types found in the last pass
@@ -2787,8 +2895,7 @@ def write_file(program, facts, items, title, rtti=None):
             if addr in bad:
                 continue
             try:
-                w = Writer(Draft(file, addr, style).run())
-                text = w.render()
+                w, text = write_function(file, addr, style)
                 structs = [w.d.local] if w.d.local else []
                 structs += [t for t in w.param_type.values() if isinstance(t, Struct)]
                 structs += w.pointees.values()
@@ -2861,6 +2968,7 @@ def write_file(program, facts, items, title, rtti=None):
             continue
         kind = {'array': lambda: f'extern {g[1]} {n}[];', 'scalar': lambda: f'extern {spell(g[1], n)};',
                 'struct': lambda: f'extern {g[1].name} {n};',
+                'pointers': lambda: f'extern {g[1].name} *{n}[];',
                 'table': lambda: f'extern {g[1].name if isinstance(g[1], Struct) else g[1]} {n}[];'}
         decls.append(kind[g[0]]())
     for addr in sorted(file.used_functions):
