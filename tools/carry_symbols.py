@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Write config/eu/symbols.txt: EU addresses for the symbols that src/ uses.
+"""Write config/eu/symbols.txt: EU addresses for the symbols that src/ and
+include/ use.
 
 Names keep the US address. The EU address comes from the function map: a
 function's counterpart, or the address that equal functions use at the same
@@ -23,8 +24,10 @@ from inventory import load  # noqa: E402
 
 def main():
     names = set()
-    for unit in json.loads((ROOT / 'config' / 'units.json').read_text()):
-        text = (ROOT / unit['source']).read_text()
+    files = [ROOT / unit['source'] for unit in
+             json.loads((ROOT / 'config' / 'units.json').read_text())]
+    for path in files + sorted((ROOT / 'include').iterdir()):
+        text = path.read_text()
         names.update(re.findall(r'\b(?:func|D)_[0-9A-F]{8}\b', text))
     us, eu = load('us'), load('eu')
     pm = PairMap(us, eu)

@@ -6,7 +6,9 @@ The Dark Mirror project identified the family: SN Systems SNC (see its `docs/com
 Combat Ops matches with the public build 1.2.7503.0. That it is the exact original build is
 not proven.
 
-The default for game code is `-O2 -Xreg=2 -Xretpts=1`.
+The default for game code is `-O2 -Xreg=2 -Xretpts=1 -Xvfpumatrix=4 -Xvfpuscalar=8`. The last
+two options matter only for code that uses the vector unit (VFPU). The table below was made
+before they were added.
 
 | Flags | Matched, of 69 attempted functions |
 |---|---:|
@@ -21,6 +23,15 @@ The default for game code is `-O2 -Xreg=2 -Xretpts=1`.
   knows the called function does not touch. `func_0006B3D4` needs it: retail keeps a value in
   `$t0` across a call. Both functions must be in the same source file.
 - Nothing seen so far separates `-O2 -Xreg=2` from `-O4`.
+
+### Vector code
+
+- `include/types.h` declares `typedef int vec4 __attribute__((mode(V4SF)));`. Copying a `vec4`
+  gives `lv.q` and `sv.q`.
+- `-Xvfpumatrix=4 -Xvfpuscalar=8` makes the compiler choose the vector registers that retail
+  uses. Scalar values 5 to 8 gave the same code, so the exact original value is not known.
+- The compiler accepts inline assembly with vector operands, for example
+  `asm("vadd.q %0, %1, %2" : "=x"(r) : "x"(a), "x"(b));`. No function in `src/` uses this.
 
 Libraries elsewhere in `.text` may use other settings or another compiler.
 
@@ -89,7 +100,53 @@ records both.
 - An argument register that is skipped usually means a parameter that the function ignores.
 - The order of declarations decides which variable gets which register.
 
+- A local object of a derived class with an inlined destructor stores the address of the base
+  class table at the end. The compiler loads that address early if the source also stores it
+  right after the base constructor, although the first store is dropped. Real constructors do
+  that. Example: `func_00014904`.
+- `xor`, `sltiu 1`, `andi 0xff` before a branch is an inline function that returns `bool`,
+  such as `isCurrent` in `include/inline.h`. A test of `!(a ^ b)` does not give the `andi`.
+- Two values packed in one word are bit fields when the code is `andi mask` after `lb` or `lw`,
+  and `ori` or `andi ~mask` before the store.
+- A function that is not marked `inline` is never inlined.
+
+## Messages
+
+`include/stream.h` holds inline functions that write and read bytes, shorts, longs and floats
+at the pointer `D_0066C0E0`. 292 functions use this pointer. Written with these functions
+they match in the original order of fields. `readLong` keeps both halves in `s32` variables;
+other forms put the instructions in another order.
+
+## Draft tool
+
+```
+python3 tools/propose.py --only 0c0000-100000 --max 2000    search, write src/ files
+python3 tools/propose.py --collect                          list the files in units.json
+```
+
+- `tools/flow.py` finds which registers each function reads, keeps and returns.
+- `tools/draft.py` writes C++ for a function from the machine code. It knows structs, arrays,
+  loops, virtual calls and the inline functions above. It gives up when it does not
+  understand something.
+- `tools/propose.py` groups functions by original object file, compiles the drafts and keeps
+  a function only when `match.py` finds no difference in US. Different "styles" try other
+  ways to write the same code.
+- What it kept is in `local/propose/`. A new run compiles those first and searches only for
+  the rest.
+- `carry_symbols.py`, `progress.py --verify` and both rebuilds decide whether a function
+  counts.
+- Draft code is correct in its bytes. Its names say nothing, its types are the simplest that
+  work, and it needs to be read and cleaned up.
+
+`tools/pipeline/rtti.py` lists class names, bases and virtual tables from the run-time type
+information in `config/<version>/classes.tsv` and `virtuals.tsv`.
+
 ## Open patterns
+
+- `include/array.hh` is the growing array of `CosmosLib/Include/array.hh`. 498 functions
+  (about 520 KB) contain its code for more space. The draft in the header gives the right
+  instructions for `0x081A94` and `0x0F284C`, but retail has one more unused stack slot of
+  4 bytes. `min` is `__builtin_allegrex_min`.
 
 These drafts do not match, and are not in `src/`.
 
